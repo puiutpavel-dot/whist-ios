@@ -1,4 +1,4 @@
-Neu in 2.3:
-• Canasta: der Klassiker mit zwei Blättern, Jokern, roten Dreien und Canastas aus sieben Karten.
-• Zu zweit, zu dritt oder zu viert mit Partner.
-• Das Hauptmenü hat jetzt sieben Spiele.
+Neu in 2.4:
+• Kems: Sammle vier Gleiche durch Tauschen mit dem Tisch und rufe zuerst „Kems!“.
+• Für 2 bis 6 Spieler.
+• Das Hauptmenü hat jetzt acht Spiele.
