@@ -1,4 +1,4 @@
-Novedades de la 2.3:
-• Canasta: el clásico con dos barajas, comodines, treses rojos y canastas de siete cartas.
-• Para dos, tres o cuatro jugadores, con compañero.
-• El menú principal tiene ahora siete juegos.
+Novedades de la 2.4:
+• Kems: reúne cuatro cartas iguales cambiando con la mesa y grita «¡Kems!» el primero.
+• De 2 a 6 jugadores.
+• El menú principal tiene ahora ocho juegos.

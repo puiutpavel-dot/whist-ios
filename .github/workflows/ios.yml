@@ -26,7 +26,7 @@ concurrency:
 
 env:
   BUNDLE_ID: ro.draghicioiu.whist
-  APP_VERSION: "2.3"
+  APP_VERSION: "2.4"
   OUT_DIR: ${{ github.workspace }}/ci-out
   ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
   ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -69,7 +69,7 @@ jobs:
           # la „capturi” doar română și engleză, ca să consume mai puține minute
           SPECS: ${{ inputs.actiune == 'capturi' && 'ro:ro:ro_RO en-US:en:en_US' || '' }}
           # la „capturi” doar ecranele de verificat (meniu, Canasta, meniul Canasta)
-          SHOTS: ${{ inputs.actiune == 'capturi' && '1 20 21' || '' }}
+          SHOTS: ${{ inputs.actiune == 'capturi' && '1 22 23' || '' }}
         run: bash scripts/ci/screenshots.sh
 
       - name: Miniaturi în jurnal (previzualizare)

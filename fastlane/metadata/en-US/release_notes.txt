@@ -1,4 +1,4 @@
-New in 2.3:
-• Canasta: the classic with two decks, Jokers, red threes and canastas of seven.
-• Play with two or three players, or four with a partner.
-• The main menu now has seven games.
+New in 2.4:
+• Kems: collect four of a kind by swapping with the table and be first to shout “Kems!”.
+• For 2 to 6 players.
+• The main menu now has eight games.

@@ -1,4 +1,4 @@
-Noutăți în 2.3:
-• Canasta: jocul clasic cu două pachete, Jokeri, treiari roșii și canaste de șapte cărți.
-• Joci în doi, în trei sau în patru, în echipă cu un partener.
-• Meniul principal are acum șapte jocuri.
+Noutăți în 2.4:
+• Kems: strângi patru cărți la fel, schimbând cu cele de pe masă, și strigi primul „Kems!”.
+• Se joacă în 2 până la 6 jucători.
+• Meniul principal are acum opt jocuri.

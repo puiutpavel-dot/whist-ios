@@ -1,4 +1,4 @@
-Nouveautés de la 2.3 :
-• Canasta : le classique avec deux jeux, Jokers, trois rouges et canastas de sept cartes.
-• À deux, à trois, ou à quatre avec un partenaire.
-• Le menu principal compte maintenant sept jeux.
+Nouveautés de la 2.4 :
+• Kems : réunissez quatre cartes identiques en échangeant avec la table et criez « Kems ! » en premier.
+• De 2 à 6 joueurs.
+• Le menu principal compte maintenant huit jeux.

@@ -1,4 +1,4 @@
-Novità della 2.3:
-• Canasta: il classico con due mazzi, Jolly, tre rossi e canaste da sette carte.
-• In due, in tre o in quattro con un compagno.
-• Il menu principale ora ha sette giochi.
+Novità della 2.4:
+• Kems: raccogli quattro carte uguali scambiando con il tavolo e grida per primo «Kems!».
+• Da 2 a 6 giocatori.
+• Il menu principale ora ha otto giochi.

@@ -1,1 +1,1 @@
-whist,remi,rentz,renț,macao,canasta,avioane,carti,levate,piese,rummy,etalat,joc,romanesc,atu,joker
+whist,remi,rentz,renț,macao,canasta,kems,avioane,carti,levate,piese,rummy,etalat,joc,romanesc,atu

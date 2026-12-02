@@ -1,4 +1,4 @@
-Șapte jocuri îndrăgite, în aceeași aplicație: Whist, Remi etalat, Renț, Macao, Canasta, Avioane și Castelul. Jocurile de cărți le joci împotriva calculatorului, oricând și fără internet; Avioane și online, cu un prieten.
+Opt jocuri îndrăgite, în aceeași aplicație: Whist, Remi etalat, Renț, Macao, Canasta, Kems, Avioane și Castelul. Jocurile de cărți le joci împotriva calculatorului, oricând și fără internet; Avioane și online, cu un prieten.
 
 WHIST
 • Licitezi exact câte levate iei; ultimul nu poate închide suma.
@@ -40,6 +40,11 @@ CANASTA
 • Treiari roșii, teanc care se poate lua (și bloca), prima etalare de 50, 90 sau 120 de puncte.
 • În doi, în trei sau în patru, în echipă cu un partener.
 • Până la 1500, 3000 sau 5000 de puncte; adversari pe 3 niveluri, sfat la fiecare pas.
+
+KEMS
+• Strângi patru cărți la fel, schimbând cu cele patru de pe masă, și strigi primul „Kems!”.
+• Iei câte cărți vrei și pui tot atâtea jos; când toți spun pas, vin patru cărți noi.
+• 2–6 jucători, adversari pe 3 niveluri, sfat la fiecare tură.
 
 FĂRĂ RECLAME, FĂRĂ CONT
 Nu se colectează date. Nu există pariuri sau bani, nici reali, nici virtuali.

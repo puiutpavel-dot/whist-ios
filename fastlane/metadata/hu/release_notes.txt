@@ -1,4 +1,4 @@
-Újdonságok a 2.3-ban:
-• Canasta: a klasszikus két paklival, Jokerekkel, piros hármasokkal és hétlapos canastákkal.
-• Ketten, hárman vagy négyen, partnerrel.
-• A főmenüben most hét játék van.
+Újdonságok a 2.4-ben:
+• Kems: gyűjts négy egyforma lapot az asztallal cserélve, és kiáltsd elsőként: „Kems!”.
+• 2–6 játékos.
+• A főmenüben most nyolc játék van.

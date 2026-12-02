@@ -31,7 +31,7 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, macao, canasta, avioane, castel
+    case whist, remi, rentz, macao, canasta, kems, avioane, castel
     var id: String { rawValue }
 }
 
@@ -87,6 +87,7 @@ struct HubView: View {
                     case .castel: CastelMenuView()
                     case .macao: MacaoMenuView()
                     case .canasta: CanastaMenuView()
+                    case .kems: KemsMenuView()
                     }
                 }
                 .navigationBarTitleDisplayMode(.inline)
@@ -117,6 +118,7 @@ private struct GameTile: View {
         case .castel: return Theme.castleGradient
         case .macao: return Theme.macaoGradient
         case .canasta: return Theme.canastaGradient
+        case .kems: return Theme.kemsGradient
         }
     }
     private var title: String {
@@ -128,6 +130,7 @@ private struct GameTile: View {
         case .castel: return L("c.title")
         case .macao: return "MACAO"
         case .canasta: return "CANASTA"
+        case .kems: return "KEMS"
         }
     }
     private var desc: String { L("hub.\(game.rawValue).desc") }
@@ -137,6 +140,7 @@ private struct GameTile: View {
         case .remi: return "2–4"
         case .avioane: return "1–2"
         case .castel, .macao, .canasta: return "2–4"
+        case .kems: return "2–6"
         }
     }
 
@@ -215,6 +219,8 @@ private struct GameTile: View {
             AvioaneTileArt()
         case .castel:
             CastleTowerArt(levels: 5, cardWidth: 40).rotationEffect(.degrees(4))
+        case .kems:
+            KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:
             CanastaArt(cardWidth: 44).offset(x: -6, y: 10)
         case .macao:

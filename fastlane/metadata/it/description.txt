@@ -1,4 +1,4 @@
-Sette classici amati in Romania in un'unica app: Whist, Ramino con tessere (Remi etalat), Rentz, Macao, Canasta, Avioane e Il Castello (Castelul). I giochi di carte si giocano da soli contro il computer, quando vuoi, offline; Avioane anche online con un amico.
+Otto classici amati in Romania in un'unica app: Whist, Ramino con tessere (Remi etalat), Rentz, Macao, Canasta, Kems, Avioane e Il Castello (Castelul). I giochi di carte si giocano da soli contro il computer, quando vuoi, offline; Avioane anche online con un amico.
 
 WHIST
 • Dichiari esattamente le prese; il mazziere non può chiudere la somma.
@@ -40,6 +40,11 @@ CANASTA
 • Tre rossi, un pozzo da prendere (e congelare), prima calata da 50, 90 o 120 punti.
 • In due, in tre o in quattro con un compagno.
 • Fino a 1500, 3000 o 5000 punti; avversari su 3 livelli, un consiglio a ogni passo.
+
+KEMS
+• Raccogli quattro carte uguali scambiando con le quattro carte del tavolo e grida per primo «Kems!».
+• Prendi quante carte vuoi e mettine giù altrettante; quando tutti passano, arrivano quattro carte nuove.
+• 2–6 giocatori, avversari su 3 livelli, un consiglio a ogni turno.
 
 NIENTE PUBBLICITÀ, NIENTE ACCOUNT
 Nessun dato raccolto. Nessuna scommessa né denaro, reale o virtuale.

@@ -3,7 +3,7 @@ import SwiftUI
 /// Capturile din App Store (`-shot N -AppleLanguages "(de)"`) și testul de anduranță (`-stress`).
 /// 1 meniul · 2 Whist: licitația cu sfat · 3 Whist: levată · 4 Remi: masa · 5 Remi: etalare sugerată
 /// 6 Renț: alegerea jocului · 7 Renț: levată la Dame · 8 Renț: rândurile din Renț
-/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta
+/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems
 @MainActor
 enum AppShots {
     static var shot: Int? { WhistShots.shot }
@@ -33,6 +33,11 @@ enum AppShots {
             let e = canastaEngine()
             CanastaGameView(engine: e, selected: canastaPick(e))
         case 21: CanastaMenuView()              // doar pentru verificări
+        case 22:
+            let e = kemsEngine()
+            let pick = kemsPick(e)
+            KemsGameView(engine: e, give: pick.give, take: pick.take)
+        case 23: KemsMenuView()                 // doar pentru verificări
         default: HubView()
         }
     }
@@ -50,6 +55,28 @@ enum AppShots {
             if ok { return e }
         }
         return CastelEngine(players: 3)
+    }
+
+    /// Kems în patru: e rândul tău, ai trei la fel și a patra carte e pe masă.
+    static func kemsEngine() -> KemsEngine {
+        for _ in 0..<400 {
+            let e = KemsEngine(settings: KemsSettings(players: 4))
+            let ok = e.fastForward(maxSteps: 4000) { g in
+                guard g.phase == .playing, g.current == g.human, g.turnCount >= 4 else { return false }
+                let pick = kemsPick(g)
+                guard pick.take.count == 1, let t = pick.take.first else { return false }
+                return g.players[g.human].hand.filter { $0.rank == t.rank }.count == 3
+            }
+            if ok { return e }
+        }
+        return KemsEngine(settings: KemsSettings(players: 4))
+    }
+
+    /// Schimbul pe care l-ai face acum.
+    static func kemsPick(_ e: KemsEngine) -> (give: [Card], take: [Card]) {
+        guard e.phase == .playing, e.current == e.human,
+              case .swap(let give, let take) = KemsBot.choose(for: e.human, engine: e, mistakes: false) else { return ([], []) }
+        return (give, take)
     }
 
     /// Canasta în patru, la mijlocul rundei: e rândul tău, ai tras, iar pe masă sunt etalări de ambele părți.
@@ -125,7 +152,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -320,6 +347,42 @@ enum AppShots {
         }
         return errors.isEmpty ? "CANASTA OK: \(games) partide, \(hands) runde (\(outs) închise), \(steps) pași"
                               : "CANASTA FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func kemsStress() -> String {
+        var games = 0, rounds = 0, steps = 0, draws = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for players in 2...KemsRules.maxPlayers {
+            for diff in MacaoDifficulty.allCases {
+                for k in 0..<8 {
+                    let target = [1, 3, 5][k % 3]
+                    let e = KemsEngine(settings: KemsSettings(players: players, targetWins: target, difficulty: diff))
+                    let done = e.fastForward(maxSteps: 2_000_000) { g in
+                        steps += 1
+                        if g.table.count != KemsRules.tableSize { fail("\(g.table.count) cărți pe masă") }
+                        if g.players.contains(where: { $0.hand.count != KemsRules.handSize }) { fail("mână cu alt număr de cărți") }
+                        let seen = g.table + g.stock + g.players.flatMap(\.hand)
+                        if Set(seen).count != seen.count || seen.count > 52 { fail("cărți dublate") }
+                        if g.phase == .playing {
+                            if g.players.contains(where: { !$0.isHuman && KemsRules.isKems($0.hand) }) && !KemsRules.isKems(g.players[g.human].hand) {
+                                fail("adversar cu Kems nestrigat")
+                            }
+                            if !g.isLegal(KemsBot.choose(for: g.current, engine: g, mistakes: false), for: g.current) { fail("sfat nepermis") }
+                        }
+                        return g.phase == .gameOver
+                    }
+                    games += 1; rounds += e.history.count
+                    draws += e.history.filter { $0.winner == nil }.count
+                    if !done { fail("partidă neterminată: \(players)p") }
+                    for h in e.history {
+                        if let w = h.winner, !KemsRules.isKems(h.hands[w]) { fail("câștigător fără patru la fel") }
+                    }
+                }
+            }
+        }
+        return errors.isEmpty ? "KEMS OK: \(games) partide, \(rounds) runde (\(draws) fără câștigător), \(steps) mutări"
+                              : "KEMS FAIL: \(games) partide\n" + errors.joined(separator: "\n")
     }
 
     private static func remiStress() -> String {
