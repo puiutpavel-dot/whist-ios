@@ -3,3 +3,4 @@ Nouveautés de la 2.5 — six nouveaux jeux :
 • Tabinet et 66 (Soixante-six).
 • Păcălici (le Pouilleux) et Război (la Bataille), pour les petits.
 • Le menu principal compte maintenant quatorze jeux.
+• Golden Goal : un vrai match par jour et 15 marches jusqu'au million.

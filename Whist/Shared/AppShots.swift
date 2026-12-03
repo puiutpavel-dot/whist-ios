@@ -49,6 +49,7 @@ enum AppShots {
             TabinetGameView(engine: e, card: pick.card, picked: pick.set)
         case 30: S66GameView(engine: s66Engine())
         case 31: CruceGameView(engine: cruceEngine(bidding: true))
+        case 32: GoldenGoalRootView()           // meciul zilei, luat de pe internet
         default: HubView()
         }
     }

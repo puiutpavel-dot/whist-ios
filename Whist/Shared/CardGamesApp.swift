@@ -31,7 +31,7 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel
+    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal
     var id: String { rawValue }
 }
 
@@ -88,6 +88,7 @@ struct HubView: View {
                     case .macao: MacaoMenuView()
                     case .canasta: CanastaMenuView()
                     case .kems: KemsMenuView()
+                    case .goldengoal: GoldenGoalRootView()
                     case .cruce: CruceMenuView()
                     case .tabinet: TabinetMenuView()
                     case .s66: S66MenuView()
@@ -125,6 +126,7 @@ private struct GameTile: View {
         case .macao: return Theme.macaoGradient
         case .canasta: return Theme.canastaGradient
         case .kems: return Theme.kemsGradient
+        case .goldengoal: return Theme.goldenGoalGradient
         case .cruce: return Theme.cruceGradient
         case .tabinet: return Theme.tabinetGradient
         case .s66: return Theme.s66Gradient
@@ -143,6 +145,7 @@ private struct GameTile: View {
         case .macao: return "MACAO"
         case .canasta: return "CANASTA"
         case .kems: return "KEMS"
+        case .goldengoal: return "GOLDEN GOAL"
         case .cruce: return L("u.title")
         case .tabinet: return L("t.title")
         case .s66: return "66"
@@ -160,6 +163,7 @@ private struct GameTile: View {
         case .castel, .macao, .canasta, .septica, .razboi, .pacalici, .tabinet: return "2–4"
         case .cruce: return "4"
         case .s66: return "2"
+        case .goldengoal: return "1"
         case .kems: return "2–6"
         }
     }
@@ -251,6 +255,8 @@ private struct GameTile: View {
             TabinetArt(cardWidth: 48).offset(x: -8, y: 8)
         case .s66:
             S66Art(cardWidth: 52).offset(x: -8, y: 8)
+        case .goldengoal:
+            GoldenGoalArt(size: 84).offset(x: -18, y: 14)
         case .kems:
             KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:
