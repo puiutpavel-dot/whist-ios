@@ -5,7 +5,7 @@ def same(text):
     return (text,) * 7
 
 
-S = {
+SIMPLE = {
     # ================= ȘEPTICĂ =================
     "hub.septica.desc": ("Șeptarii taie orice. Strânge zecii și așii, levată cu levată.",
                          "Sevens cut anything. Collect the tens and aces, trick by trick.",
