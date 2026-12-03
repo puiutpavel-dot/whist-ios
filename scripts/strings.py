@@ -17,6 +17,7 @@ from strings_macao import M  # noqa: E402
 from strings_canasta import K  # noqa: E402
 from strings_kems import Q  # noqa: E402
 from strings_simple import SIMPLE  # noqa: E402
+from strings_trick import TRICK  # noqa: E402
 
 LANGS = ["ro", "en", "de", "fr", "it", "es", "hu"]
 
@@ -700,7 +701,7 @@ S = {
 
 
 def main():
-    for extra in (W, R, H, C, M, K, Q, SIMPLE):
+    for extra in (W, R, H, C, M, K, Q, SIMPLE, TRICK):
         dup = set(extra) & set(S)
         assert not dup, dup
         S.update(extra)

@@ -1,4 +1,4 @@
-Eleven classics loved in Romania in one app: Whist, tile Rummy (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane and Castelul (The Castle). Play the card games solo against the computer, anytime, offline; play Avioane online with a friend too.
+Fourteen classics loved in Romania in one app: Whist, tile Rummy (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Cruce, Tabinet, 66, Păcălici, Război, Avioane and Castelul (The Castle). Play the card games solo against the computer, anytime, offline; play Avioane online with a friend too.
 
 WHIST
 • Bid exactly how many tricks you'll take; the dealer can't make the bids add up.
@@ -50,6 +50,11 @@ KEMS
 • Șeptică: sevens cut, tens and aces score; for two, three or four in teams, with a tip on every card.
 • Păcălici (Old Maid): make pairs and draw unseen cards from the others; whoever keeps Păcălici loses.
 • Război (War): the higher card takes them all, and a tie means war; with an auto mode.
+
+CRUCE, TABINET, 66
+• Cruce: four players in teams; bid, pick trumps with your first card and declare king-queen pairs.
+• Tabinet: take the table cards that add up to your card; with sweeps and full scoring.
+• 66 (Sixty-six): for two, with 24 cards, first to 66 points, with declarations of 20 and 40.
 
 NO ADS, NO ACCOUNT
 No data collected. No betting or money, real or virtual.

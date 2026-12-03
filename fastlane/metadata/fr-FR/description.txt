@@ -1,4 +1,4 @@
-Onze classiques aimés en Roumanie dans une seule app : Whist, Rami aux tuiles (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane et Le Château (Castelul). Les jeux de cartes se jouent seul contre l'ordinateur, à tout moment, hors ligne ; Avioane aussi en ligne avec un ami.
+Quatorze classiques aimés en Roumanie dans une seule app : Whist, Rami aux tuiles (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Cruce, Tabinet, 66, Păcălici, Război, Avioane et Le Château (Castelul). Les jeux de cartes se jouent seul contre l'ordinateur, à tout moment, hors ligne ; Avioane aussi en ligne avec un ami.
 
 WHIST
 • Annoncez exactement vos plis ; le donneur ne peut pas fermer la somme.
@@ -50,6 +50,11 @@ KEMS
 • Șeptică : les sept coupent, les dix et les as rapportent ; à deux, trois ou quatre en équipes, avec un conseil à chaque carte.
 • Păcălici (le Pouilleux) : formez des paires et tirez des cartes cachées ; celui qui garde Păcălici a perdu.
 • Război (la Bataille) : la carte la plus forte prend tout, et l'égalité déclenche la bataille ; avec un mode automatique.
+
+CRUCE, TABINET, 66
+• Cruce : à quatre, en équipes ; enchérissez, choisissez l'atout avec votre première carte et annoncez roi-dame.
+• Tabinet : prenez les cartes de la table dont la somme vaut votre carte ; avec tables et score complet.
+• 66 (Soixante-six) : à deux, avec 24 cartes, jusqu'à 66 points, avec annonces de 20 et 40.
 
 SANS PUB, SANS COMPTE
 Aucune donnée collectée. Ni paris ni argent, réel ou virtuel.

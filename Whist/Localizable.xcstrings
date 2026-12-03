@@ -9448,6 +9448,53 @@
         }
       }
     },
+    "hub.cruce.desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În patru, pe echipe: licitezi, alegi atuul cu prima carte și strângi puncte din levate."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four players in teams: bid, pick trumps with your first card and score points in tricks."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viert im Team: bieten, mit der ersten Karte Trumpf wählen und in Stichen Punkte sammeln."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À quatre, en équipes : enchérissez, choisissez l'atout avec votre première carte et marquez en plis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In quattro, a coppie: dichiari, scegli la briscola con la prima carta e fai punti con le prese."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuatro jugadores por parejas: subastas, eliges triunfo con tu primera carta y puntúas en bazas."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Négyen, csapatban: licitálsz, az első lapoddal adut választasz, és ütésekből gyűjtesz pontot."
+          }
+        }
+      }
+    },
     "hub.footer": {
       "extractionState": "manual",
       "localizations": {
@@ -9871,6 +9918,53 @@
         }
       }
     },
+    "hub.s66.desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În doi, cu 24 de cărți: strânge primul 66 de puncte. Popa și dama fac 20 sau 40."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For two, with 24 cards: be first to 66 points. King and queen score 20 or 40."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu zweit mit 24 Karten: Erreiche zuerst 66 Punkte. König und Dame bringen 20 oder 40."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À deux, avec 24 cartes : atteignez 66 points le premier. Roi et dame valent 20 ou 40."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In due, con 24 carte: arriva per primo a 66 punti. Re e donna valgono 20 o 40."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para dos, con 24 cartas: llega el primero a 66 puntos. Rey y dama valen 20 o 40."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketten, 24 lappal: érj el elsőként 66 pontot. A király és a dáma 20-at vagy 40-et ér."
+          }
+        }
+      }
+    },
     "hub.septica.desc": {
       "extractionState": "manual",
       "localizations": {
@@ -9961,6 +10055,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Román klasszikusok egy asztalnál"
+          }
+        }
+      }
+    },
+    "hub.tabinet.desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ia de pe masă cărțile care fac, adunate, cât cartea ta. Tot ce iei dintr-odată e tablă!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the table cards that add up to your card. Clear the table for a bonus!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm die Tischkarten, deren Summe deiner Karte entspricht. Tisch leer räumen gibt Bonus!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenez les cartes de la table dont la somme vaut votre carte. Table vidée, point bonus !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendi dal tavolo le carte che sommate valgono la tua. Tavolo vuoto, punto in più!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma de la mesa las cartas que suman lo que tu carta. ¡Mesa limpia, punto extra!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedd el az asztalról azokat a lapokat, amelyek összege a lapoddal egyenlő. Üres asztal: bónusz!"
           }
         }
       }
@@ -27825,6 +27966,1463 @@
         }
       }
     },
+    "t.act.lay": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune pe masă"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lay on the table"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf den Tisch legen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poser sur la table"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti in tavola"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar en la mesa"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asztalra tesz"
+          }
+        }
+      }
+    },
+    "t.act.take": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nehmen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomar"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elvisz"
+          }
+        }
+      }
+    },
+    "t.emptyTable": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa e goală."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The table is empty."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Tisch ist leer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La table est vide."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tavolo è vuoto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mesa está vacía."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az asztal üres."
+          }
+        }
+      }
+    },
+    "t.event.capture": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: cu %2$@ a luat %3$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: took %3$@ with %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: mit %2$@ genommen: %3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : avec %2$@ a pris %3$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: con %2$@ ha preso %3$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: con %2$@ tomó %3$@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ezzel: %2$@ elvitte: %3$@"
+          }
+        }
+      }
+    },
+    "t.event.lay": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: a pus %2$@ pe masă"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: laid %2$@ on the table"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ auf den Tisch gelegt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : %2$@ posé sur la table"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ messo in tavola"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: dejó %2$@ en la mesa"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: letette: %2$@"
+          }
+        }
+      }
+    },
+    "t.event.table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: TABLĂ!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: SWEEP!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: TABELLE!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : TABLE !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: SCOPA!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: ¡MESA LIMPIA!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: TÁBLA!"
+          }
+        }
+      }
+    },
+    "t.hint.sum": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cărțile alese fac %1$ld; cartea ta ia %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected cards make %1$ld; your card takes %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gewählten Karten ergeben %1$ld; deine Karte nimmt %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les cartes choisies font %1$ld ; votre carte prend %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le carte scelte fanno %1$ld; la tua carta prende %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cartas elegidas suman %1$ld; tu carta toma %2$@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kijelölt lapok összege %1$ld; a lapod ennyit visz: %2$@."
+          }
+        }
+      }
+    },
+    "t.menu.solo": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare pentru el"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone for themselves"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder für sich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chacun pour soi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ognuno per sé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada uno por su cuenta"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindenki magának"
+          }
+        }
+      }
+    },
+    "t.menu.tagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aduni cărțile de pe masă și le iei cu una din mână"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add up the table cards and take them with one of yours"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tischkarten addieren und mit einer Handkarte nehmen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additionnez les cartes de la table et prenez-les avec l'une des vôtres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somma le carte del tavolo e prendile con una delle tue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma las cartas de la mesa y tómalas con una de las tuyas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add össze az asztal lapjait, és vidd el őket egy lapoddal"
+          }
+        }
+      }
+    },
+    "t.menu.team": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În echipă cu Mihai"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partnered with Mihai"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Team mit Mihai"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En équipe avec Mihai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In coppia con Mihai"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pareja con Mihai"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csapatban Mihaijal"
+          }
+        }
+      }
+    },
+    "t.mine": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai luat %1$ld cărți · table: %2$ld · total: %3$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You took %1$ld cards · sweeps: %2$ld · total: %3$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast %1$ld Karten · Tabellen: %2$ld · gesamt: %3$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez %1$ld cartes · tables : %2$ld · total : %3$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai preso %1$ld carte · scope: %2$ld · totale: %3$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has tomado %1$ld cartas · mesas: %2$ld · total: %3$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld lapot vittél · tábla: %2$ld · összesen: %3$ld"
+          }
+        }
+      }
+    },
+    "t.r.cards.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cărțile și valorile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards and values"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karten und Werte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartes et valeurs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte e valori"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartas y valores"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lapok és értékek"
+          }
+        }
+      }
+    },
+    "t.r.cards.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 de cărți, în doi, în trei sau în patru (două echipe). Pe masă se pun 4 cărți cu fața în sus. Cărțile de la 2 la 10 valorează cât scrie pe ele, valetul 12, dama 13, popa 14. Asul din mână ia 1 sau 11; pe masă valorează 1."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 cards, for two, three or four players (two teams). Four cards are placed face up on the table. Cards 2 to 10 are worth their number, the jack 12, the queen 13, the king 14. An ace from your hand takes 1 or 11; on the table it counts as 1."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 Karten, zu zweit, zu dritt oder zu viert (zwei Teams). Vier Karten liegen offen auf dem Tisch. Die Karten 2 bis 10 zählen ihren Wert, der Bube 12, die Dame 13, der König 14. Ein Ass aus der Hand nimmt 1 oder 11; auf dem Tisch zählt es 1."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 cartes, à deux, trois ou quatre (deux équipes). Quatre cartes sont posées face visible sur la table. Les cartes de 2 à 10 valent leur nombre, le valet 12, la dame 13, le roi 14. Un as de votre main prend 1 ou 11 ; sur la table il vaut 1."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 carte, in due, tre o quattro (due coppie). Sul tavolo si mettono 4 carte scoperte. Le carte dal 2 al 10 valgono il loro numero, il fante 12, la donna 13, il re 14. Un asso dalla mano prende 1 o 11; sul tavolo vale 1."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 cartas, para dos, tres o cuatro (dos parejas). Se ponen 4 cartas boca arriba en la mesa. Las cartas del 2 al 10 valen su número, la sota 12, la dama 13, el rey 14. Un as de tu mano toma 1 u 11; en la mesa vale 1."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "52 lap, ketten, hárman vagy négyen (két csapat). Négy lap kerül felfordítva az asztalra. A 2–10 lapok a számukat érik, a bubi 12-t, a dáma 13-at, a király 14-et. A kézből kijátszott ász 1-et vagy 11-et visz; az asztalon 1-et ér."
+          }
+        }
+      }
+    },
+    "t.r.goal.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The goal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scopo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El objetivo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cél"
+          }
+        }
+      }
+    },
+    "t.r.goal.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iei cât mai multe cărți de pe masă, mai ales pe cele care aduc puncte. Câștigă cine ajunge primul la punctajul ales din meniu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take as many cards from the table as you can, above all the ones that score. The first to reach the target chosen in the menu wins."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm möglichst viele Karten vom Tisch, vor allem die mit Punkten. Wer zuerst die im Menü gewählte Punktzahl erreicht, gewinnt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenez le plus de cartes possible sur la table, surtout celles qui rapportent. Le premier à atteindre le total choisi dans le menu gagne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendi più carte possibile dal tavolo, soprattutto quelle che danno punti. Vince chi raggiunge per primo il punteggio scelto nel menu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma de la mesa todas las cartas que puedas, sobre todo las que puntúan. Gana quien llega primero a la puntuación elegida en el menú."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigyél el minél több lapot az asztalról, főleg a pontot érőket. Az nyer, aki előbb éri el a menüben választott pontszámot."
+          }
+        }
+      }
+    },
+    "t.r.score.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punctajul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoring"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wertung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le score"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il punteggio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La puntuación"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontozás"
+          }
+        }
+      }
+    },
+    "t.r.score.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare as, popă, damă, valet și zece luat face 1 punct; zecele de caro încă unul; doiul de treflă 1 punct. Cine are cele mai multe cărți primește 3 puncte (la egalitate, nimeni). Fiecare tablă face 1 punct."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each ace, king, queen, jack and ten you take is worth 1 point; the ten of diamonds one more; the two of clubs 1 point. Whoever has the most cards gets 3 points (nobody on a tie). Each sweep is worth 1 point."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes geholte Ass, jeder König, jede Dame, jeder Bube und jede Zehn zählt 1 Punkt; die Karo-Zehn einen mehr; die Kreuz-Zwei 1 Punkt. Wer die meisten Karten hat, bekommt 3 Punkte (bei Gleichstand niemand). Jede Tabelle zählt 1 Punkt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque as, roi, dame, valet et dix pris vaut 1 point ; le dix de carreau un de plus ; le deux de trèfle 1 point. Celui qui a le plus de cartes reçoit 3 points (personne en cas d'égalité). Chaque table vaut 1 point."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni asso, re, donna, fante e dieci preso vale 1 punto; il dieci di quadri uno in più; il due di fiori 1 punto. Chi ha più carte riceve 3 punti (nessuno in caso di parità). Ogni scopa vale 1 punto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada as, rey, dama, sota y diez que tomas vale 1 punto; el diez de diamantes uno más; el dos de tréboles 1 punto. Quien tiene más cartas recibe 3 puntos (nadie si hay empate). Cada mesa limpia vale 1 punto."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden elvitt ász, király, dáma, bubi és tízes 1 pontot ér; a káró tízes még egyet; a treff kettes 1 pontot. Akinek a legtöbb lapja van, 3 pontot kap (egyenlőségnél senki). Minden tábla 1 pont."
+          }
+        }
+      }
+    },
+    "t.r.table.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabla"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sweep"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tabelle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La table"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La scopa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mesa limpia"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tábla"
+          }
+        }
+      }
+    },
+    "t.r.table.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă iei toate cărțile de pe masă dintr-o mișcare, ai făcut tablă: un punct în plus. La sfârșitul rundei, cărțile rămase pe masă merg la cel care a luat ultimul."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you take every card on the table in one move, that is a sweep: one extra point. At the end of the round, the cards left on the table go to whoever took last."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimmst du mit einem Zug alle Karten vom Tisch, ist das eine Tabelle: ein Punkt extra. Am Rundenende gehen die übrigen Tischkarten an den, der zuletzt genommen hat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous prenez toutes les cartes de la table en un coup, c'est une table : un point de plus. À la fin de la manche, les cartes restées sur la table vont à celui qui a pris en dernier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se prendi tutte le carte del tavolo in una mossa, hai fatto scopa: un punto in più. A fine round le carte rimaste sul tavolo vanno a chi ha preso per ultimo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tomas todas las cartas de la mesa en una jugada, es mesa limpia: un punto más. Al final de la ronda, las cartas que quedan en la mesa van a quien tomó el último."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha egy lépésben minden lapot elviszel az asztalról, az tábla: plusz egy pont. A kör végén az asztalon maradt lapok ahhoz kerülnek, aki utoljára vitt."
+          }
+        }
+      }
+    },
+    "t.r.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reguli Tabinet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabinet rules"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabinet-Regeln"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles du Tabinet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole del Tabinet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas del Tabinet"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabinet-szabályok"
+          }
+        }
+      }
+    },
+    "t.r.turn.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rândul tău"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your turn"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Zug"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre tour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo turno"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu turno"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A te köröd"
+          }
+        }
+      }
+    },
+    "t.r.turn.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atingi o carte din mână și cărțile de pe masă pe care vrei să le iei, apoi apeși „Ia”. Poți lua o carte de aceeași valoare sau mai multe care fac, adunate, valoarea cărții tale; poți lua și mai multe grupuri deodată. Dacă nu iei nimic, apeși „Pune pe masă” și cartea rămâne acolo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a card in your hand and the table cards you want to take, then tap “Take”. You may take one card of the same value or several that add up to your card's value; you can take several groups at once. If you take nothing, tap “Lay on the table” and the card stays there."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe eine Handkarte und die Tischkarten an, die du nehmen willst, dann „Nehmen“. Du darfst eine Karte gleichen Werts nehmen oder mehrere, deren Summe dem Wert deiner Karte entspricht; auch mehrere Gruppen auf einmal. Nimmst du nichts, tippe „Auf den Tisch legen“, und die Karte bleibt dort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez une carte de votre main et les cartes de la table à prendre, puis « Prendre ». Vous pouvez prendre une carte de même valeur ou plusieurs dont la somme vaut votre carte ; plusieurs groupes à la fois sont possibles. Si vous ne prenez rien, touchez « Poser sur la table » et la carte y reste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca una carta in mano e le carte del tavolo che vuoi prendere, poi «Prendi». Puoi prendere una carta dello stesso valore o più carte che sommate valgono la tua; anche più gruppi insieme. Se non prendi nulla, tocca «Metti in tavola» e la carta resta lì."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una carta de tu mano y las cartas de la mesa que quieres tomar, y luego «Tomar». Puedes tomar una carta del mismo valor o varias que sumen el valor de la tuya; también varios grupos a la vez. Si no tomas nada, toca «Dejar en la mesa» y la carta se queda allí."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppints egy kézben lévő lapra és az elvinni kívánt asztali lapokra, majd az „Elvisz” gombra. Elvihetsz egy azonos értékű lapot vagy többet, amelyek összege a lapod értéke; egyszerre több csoportot is. Ha semmit sem viszel, koppints az „Asztalra tesz” gombra, és a lap ott marad."
+          }
+        }
+      }
+    },
+    "t.sum.cards": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cărți luate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards taken"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geholte Karten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartes prises"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte prese"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartas tomadas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elvitt lapok"
+          }
+        }
+      }
+    },
+    "t.sum.most": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele mai multe cărți"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most cards"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meiste Karten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus de cartes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più carte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más cartas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legtöbb lap"
+          }
+        }
+      }
+    },
+    "t.sum.points": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puncte din cărți"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card points"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenpunkte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points des cartes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punti delle carte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos de cartas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lappontok"
+          }
+        }
+      }
+    },
+    "t.sum.tables": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweeps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabellen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesas limpias"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Táblák"
+          }
+        }
+      }
+    },
+    "t.summary.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RUNDA %ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROUND %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RUNDE %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MANCHE %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROUND %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RONDA %ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld. KÖR"
+          }
+        }
+      }
+    },
+    "t.taken": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luate: %1$ld · table: %2$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken: %1$ld · sweeps: %2$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geholt: %1$ld · Tabellen: %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prises : %1$ld · tables : %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prese: %1$ld · scope: %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomadas: %1$ld · mesas: %2$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elvitt: %1$ld · tábla: %2$ld"
+          }
+        }
+      }
+    },
+    "t.tip.lay": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nimic de luat, pune %@ pe masă"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nothing to take, lay %@ down"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nichts zu holen, lege %@ ab"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rien à prendre, posez %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niente da prendere, metti giù %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nada que tomar, deja %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nincs mit elvinni, tedd le: %@"
+          }
+        }
+      }
+    },
+    "t.tip.take": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cu %1$@ ia %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "with %1$@ take %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mit %1$@ nimm %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avec %1$@ prenez %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con %1$@ prendi %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con %1$@ toma %2$@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ezzel: %1$@ vidd el: %2$@"
+          }
+        }
+      }
+    },
+    "t.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TABINET"
+          }
+        }
+      }
+    },
     "tile.joker": {
       "extractionState": "manual",
       "localizations": {
@@ -27962,6 +29560,1322 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ %1$ld"
+          }
+        }
+      }
+    },
+    "u.bid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licitat: %ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bid: %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebot: %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enchère : %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dichiarato: %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subasta: %ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licit: %ld"
+          }
+        }
+      }
+    },
+    "u.bidding": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LICITAȚIE"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIDDING"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REIZEN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENCHÈRES"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DICHIARAZIONE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SUBASTA"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LICIT"
+          }
+        }
+      }
+    },
+    "u.contract": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ joacă de %2$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ plays for %2$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ spielt auf %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ joue pour %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gioca per %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ juega a %2$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$ld-re játszik"
+          }
+        }
+      }
+    },
+    "u.event.bid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ licitează %2$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bids %2$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bietet %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ annonce %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dichiara %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ subasta %2$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ licitje: %2$ld"
+          }
+        }
+      }
+    },
+    "u.event.pass": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: pas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: pass"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: passt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : passe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: passo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: paso"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: passz"
+          }
+        }
+      }
+    },
+    "u.menu.tagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licitezi, alegi atuul și joci cu partenerul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bid, choose trumps and play with your partner"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bieten, Trumpf wählen und mit dem Partner spielen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enchérissez, choisissez l'atout et jouez avec votre partenaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dichiara, scegli la briscola e gioca con il compagno"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subasta, elige triunfo y juega con tu compañero"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licitálj, válassz adut, és játssz a partnereddel"
+          }
+        }
+      }
+    },
+    "u.menu.team": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patru jucători, două echipe: tu și Mihai contra Anei și Ioanei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four players, two teams: you and Mihai against Ana and Ioana."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier Spieler, zwei Teams: du und Mihai gegen Ana und Ioana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre joueurs, deux équipes : vous et Mihai contre Ana et Ioana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quattro giocatori, due coppie: tu e Mihai contro Ana e Ioana."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuatro jugadores, dos parejas: tú y Mihai contra Ana e Ioana."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Négy játékos, két csapat: te és Mihai Ana és Ioana ellen."
+          }
+        }
+      }
+    },
+    "u.pass": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passz"
+          }
+        }
+      }
+    },
+    "u.r.bid.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licitația"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bidding"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Reizen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les enchères"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dichiarazione"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La subasta"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A licit"
+          }
+        }
+      }
+    },
+    "u.r.bid.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare vorbește o singură dată: spune pas sau licitează mai mult decât cel dinainte, de la 1 la 6 puncte de joc. Cine a licitat cel mai mult începe, iar culoarea primei lui cărți devine atu. Dacă toți spun pas, cel care a împărțit joacă de 1."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone speaks once: pass, or bid higher than the previous bid, from 1 to 6 game points. The highest bidder leads, and the suit of their first card becomes trumps. If everyone passes, the dealer plays for 1."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder spricht einmal: passen oder höher bieten als zuvor, von 1 bis 6 Spielpunkten. Der Höchstbietende spielt aus, und die Farbe seiner ersten Karte wird Trumpf. Passen alle, spielt der Geber auf 1."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chacun parle une seule fois : il passe ou surenchérit, de 1 à 6 points de jeu. Le meilleur enchérisseur entame, et la couleur de sa première carte devient l'atout. Si tout le monde passe, le donneur joue pour 1."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ognuno parla una sola volta: passa o dichiara più del precedente, da 1 a 6 punti partita. Chi ha dichiarato di più inizia, e il seme della sua prima carta diventa briscola. Se tutti passano, il mazziere gioca per 1."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada uno habla una sola vez: pasa o subasta más que el anterior, de 1 a 6 puntos de juego. Quien subasta más sale, y el palo de su primera carta será triunfo. Si todos pasan, quien repartió juega a 1."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindenki egyszer szól: passzol, vagy az előzőnél többet licitál, 1-től 6 játékpontig. A legmagasabb licitáló kezd, és az első lapjának színe lesz az adu. Ha mindenki passzol, az osztó 1-re játszik."
+          }
+        }
+      }
+    },
+    "u.r.cards.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cărțile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cards"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Karten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les cartes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le carte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cartas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A lapok"
+          }
+        }
+      }
+    },
+    "u.r.cards.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 de cărți, de la 9 la As, câte 6 la fiecare. Asul face 11 puncte, zecele 10, popa 4, dama 3, valetul 2, nouăle 0. Zecele bate popa."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cards, 9 to Ace, six each. The ace is worth 11 points, the ten 10, the king 4, the queen 3, the jack 2, the nine 0. The ten beats the king."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 Karten, 9 bis Ass, je sechs. Das Ass zählt 11 Punkte, die Zehn 10, der König 4, die Dame 3, der Bube 2, die Neun 0. Die Zehn schlägt den König."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cartes, du 9 à l'As, six chacun. L'as vaut 11 points, le dix 10, le roi 4, la dame 3, le valet 2, le neuf 0. Le dix bat le roi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 carte, dal 9 all'Asso, sei a testa. L'asso vale 11 punti, il dieci 10, il re 4, la donna 3, il fante 2, il nove 0. Il dieci batte il re."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cartas, del 9 al As, seis cada uno. El as vale 11 puntos, el diez 10, el rey 4, la dama 3, la sota 2, el nueve 0. El diez gana al rey."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 lap, 9-estől ászig, fejenként hat. Az ász 11 pontot ér, a tízes 10-et, a király 4-et, a dáma 3-at, a bubi 2-t, a kilences 0-t. A tízes üti a királyt."
+          }
+        }
+      }
+    },
+    "u.r.goal.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The goal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scopo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El objetivo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cél"
+          }
+        }
+      }
+    },
+    "u.r.goal.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joci în echipă cu jucătorul din fața ta. Strângeți puncte din levate și anunțuri; fiecare 33 de puncte fac un punct de joc. Câștigă echipa care ajunge prima la punctajul ales din meniu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You play as a team with the player opposite you. Score points from tricks and declarations; every 33 points make one game point. The first team to reach the target chosen in the menu wins."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du spielst im Team mit dem Spieler gegenüber. Ihr sammelt Punkte aus Stichen und Meldungen; je 33 Punkte ergeben einen Spielpunkt. Das Team, das zuerst die im Menü gewählte Punktzahl erreicht, gewinnt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous jouez en équipe avec le joueur en face. Marquez des points avec les plis et les annonces ; chaque tranche de 33 points donne un point de jeu. La première équipe à atteindre le total choisi dans le menu gagne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giochi in coppia con il giocatore di fronte. Fate punti con prese e dichiarazioni; ogni 33 punti fanno un punto partita. Vince la coppia che raggiunge per prima il punteggio scelto nel menu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juegas en pareja con el jugador de enfrente. Sumáis puntos con bazas y cantes; cada 33 puntos hacen un punto de juego. Gana la pareja que llega primero a la puntuación elegida en el menú."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A veled szemben ülővel alkotsz csapatot. Ütésekből és bemondásokból gyűjtötök pontot; minden 33 pont egy játékpont. Az a csapat nyer, amelyik előbb éri el a menüben választott pontszámot."
+          }
+        }
+      }
+    },
+    "u.r.marriage.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anunțurile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declarations"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les annonces"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dichiarazioni"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cantes"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bemondások"
+          }
+        }
+      }
+    },
+    "u.r.marriage.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popa și dama de aceeași culoare fac 20 de puncte, iar la atu 40. Anunțul se face singur când ești primul la levată și pui una dintre ele."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and queen of the same suit score 20 points, 40 in trumps. The declaration is made automatically when you lead one of them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "König und Dame derselben Farbe bringen 20 Punkte, in Trumpf 40. Die Meldung erfolgt automatisch, wenn du eine der beiden ausspielst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roi et dame de même couleur valent 20 points, 40 à l'atout. L'annonce se fait automatiquement quand vous entamez avec l'une des deux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re e donna dello stesso seme valgono 20 punti, 40 a briscola. La dichiarazione avviene da sola quando inizi la presa con una delle due."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rey y dama del mismo palo valen 20 puntos, 40 en triunfo. El cante se hace solo cuando sales con una de las dos."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az azonos színű király és dáma 20 pontot ér, aduban 40-et. A bemondás automatikus, amikor az egyikkel te kezded az ütést."
+          }
+        }
+      }
+    },
+    "u.r.play.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levatele"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tricks"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Stiche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le prese"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las bazas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ütések"
+          }
+        }
+      }
+    },
+    "u.r.play.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trebuie să răspunzi la culoarea primei cărți. Dacă nu ai, ești obligat să pui atu; dacă n-ai nici atu, pui orice. Levata o ia cel mai mare atu sau, fără atu, cea mai mare carte din culoarea cerută. Cine ia levata începe următoarea."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You must follow the suit of the first card. If you cannot, you must play a trump; with no trumps either, play anything. The trick goes to the highest trump or, with no trumps, the highest card of the suit led. The winner leads the next trick."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst die Farbe der ersten Karte bedienen. Kannst du nicht, musst du trumpfen; ohne Trumpf spielst du beliebig. Den Stich holt der höchste Trumpf oder, ohne Trumpf, die höchste Karte der ausgespielten Farbe. Wer den Stich holt, spielt als Nächster aus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous devez fournir la couleur de la première carte. Sinon, vous êtes obligé de couper ; sans atout, posez n'importe quoi. Le pli revient au plus fort atout ou, sans atout, à la plus forte carte de la couleur demandée. Le gagnant entame le pli suivant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devi rispondere al seme della prima carta. Se non puoi, sei obbligato a giocare briscola; senza briscola giochi qualsiasi carta. La presa va alla briscola più alta o, senza briscole, alla carta più alta del seme richiesto. Chi prende inizia la successiva."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debes seguir el palo de la primera carta. Si no puedes, estás obligado a jugar triunfo; sin triunfo, juegas cualquier carta. La baza es del triunfo más alto o, sin triunfos, de la carta más alta del palo pedido. Quien gana sale en la siguiente."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az első lap színét követned kell. Ha nem tudod, adut kell tenned; ha adud sincs, bármit letehetsz. Az ütést a legnagyobb adu viszi, adu nélkül a hívott szín legnagyobb lapja. Aki elviszi, az kezdi a következőt."
+          }
+        }
+      }
+    },
+    "u.r.score.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punctajul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoring"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wertung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le score"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il punteggio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La puntuación"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontozás"
+          }
+        }
+      }
+    },
+    "u.r.score.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sfârșitul rundei, fiecare echipă își împarte punctele la 33 și trece pe tabelă câtul. Echipa care a licitat trebuie să facă măcar cât a licitat; dacă nu reușește, i se scade licitația de pe tabelă."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At the end of the round each team divides its points by 33 and scores the whole number. The bidding team must make at least its bid; if it falls short, the bid is subtracted from its score."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Rundenende teilt jedes Team seine Punkte durch 33 und schreibt das ganzzahlige Ergebnis an. Das bietende Team muss mindestens sein Gebot schaffen; sonst wird ihm das Gebot abgezogen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À la fin de la manche, chaque équipe divise ses points par 33 et marque le nombre entier obtenu. L'équipe qui a enchéri doit faire au moins son enchère ; sinon, celle-ci est retirée de son score."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fine round ogni coppia divide i suoi punti per 33 e segna il numero intero. La coppia che ha dichiarato deve fare almeno quanto dichiarato; altrimenti la dichiarazione le viene sottratta."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al final de la ronda, cada pareja divide sus puntos entre 33 y anota el número entero. La pareja que subastó debe hacer al menos lo subastado; si no, se le resta la subasta."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kör végén minden csapat elosztja a pontjait 33-mal, és az egész részt írja fel. A licitáló csapatnak legalább a licitjét teljesítenie kell; ha nem sikerül, a licitet levonják tőle."
+          }
+        }
+      }
+    },
+    "u.r.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reguli Cruce"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cruce rules"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cruce-Regeln"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles de la Cruce"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole della Cruce"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas de la Cruce"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cruce-szabályok"
+          }
+        }
+      }
+    },
+    "u.score": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelă: noi %1$ld · ei %2$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score: us %1$ld · them %2$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand: wir %1$ld · sie %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score : nous %1$ld · eux %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punteggio: noi %1$ld · loro %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcador: nosotros %1$ld · ellos %2$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Állás: mi %1$ld · ők %2$ld"
+          }
+        }
+      }
+    },
+    "u.summary.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LICITAȚIE CĂZUTĂ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BID FAILED"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GEBOT VERFEHLT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTRAT CHUTÉ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DICHIARAZIONE FALLITA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SUBASTA FALLIDA"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BUKOTT LICIT"
+          }
+        }
+      }
+    },
+    "u.summary.made": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LICITAȚIE FĂCUTĂ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BID MADE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GEBOT ERFÜLLT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTRAT RÉUSSI"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DICHIARAZIONE RIUSCITA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SUBASTA CUMPLIDA"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TELJESÍTETT LICIT"
+          }
+        }
+      }
+    },
+    "u.tip.bid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "licitează %ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bid %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "biete %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "annoncez %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dichiara %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "subasta %ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "licitálj %ld-t"
+          }
+        }
+      }
+    },
+    "u.tip.pass": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mâna e slabă, spune pas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "weak hand, pass"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "schwaches Blatt, passe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "main faible, passez"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mano debole, passa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mano floja, pasa"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gyenge lap, passzolj"
+          }
+        }
+      }
+    },
+    "u.tip.trump": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pune %@: culoarea ei devine atu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "play %@: its suit becomes trumps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spiele %@: ihre Farbe wird Trumpf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "posez %@ : sa couleur devient l'atout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gioca %@: il suo seme diventa briscola"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "juega %@: su palo será triunfo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tedd le: %@, a színe lesz az adu"
+          }
+        }
+      }
+    },
+    "u.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CRUCE"
           }
         }
       }
@@ -33461,6 +36375,1228 @@
           "stringUnit": {
             "state": "translated",
             "value": "NYERTÉL!"
+          }
+        }
+      }
+    },
+    "x.closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la culoare!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "follow suit!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbzwang!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fournir !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rispondi al seme!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡sigue el palo!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "színre színt!"
+          }
+        }
+      }
+    },
+    "x.event.marriage": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: anunț de %2$ld!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: declares %2$ld!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: meldet %2$ld!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : annonce de %2$ld !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: dichiara %2$ld!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: ¡canta %2$ld!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$ld-as bemondás!"
+          }
+        }
+      }
+    },
+    "x.event.swap": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: a schimbat 9 de atu cu atuul de sub pachet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: swapped the trump 9 for the turned-up trump"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: Trumpf-9 gegen die offene Trumpfkarte getauscht"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : 9 d'atout échangé contre l'atout retourné"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: 9 di briscola scambiato con la briscola scoperta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: cambió el 9 de triunfo por el triunfo descubierto"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: az adu 9-est kicserélte a felfordított adura"
+          }
+        }
+      }
+    },
+    "x.event.trick": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ia levata"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ takes the trick"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ holt den Stich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ remporte le pli"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ prende la presa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se lleva la baza"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viszi az ütést"
+          }
+        }
+      }
+    },
+    "x.game": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joc: %ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game: %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiel: %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu : %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partita: %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juego: %ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Játék: %ld"
+          }
+        }
+      }
+    },
+    "x.menu.tagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șaizeci și șase: în doi, până la 66 de puncte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sixty-six: for two, first to 66 points"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sechsundsechzig: zu zweit, bis 66 Punkte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soixante-six : à deux, jusqu'à 66 points"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessantasei: in due, fino a 66 punti"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesenta y seis: para dos, hasta 66 puntos"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatvanhat: ketten, 66 pontig"
+          }
+        }
+      }
+    },
+    "x.menu.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puncte de joc pentru victorie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game points to win"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielpunkte zum Sieg"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points de jeu pour gagner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punti partita per vincere"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos de juego para ganar"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Játékpont a győzelemhez"
+          }
+        }
+      }
+    },
+    "x.menu.targetText": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O rundă câștigată aduce 1 punct de joc, 2 dacă adversarul are sub 33 de puncte și 3 dacă n-a luat nicio levată."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A round won earns 1 game point, 2 if the opponent has under 33 points and 3 if they took no trick."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine gewonnene Runde bringt 1 Spielpunkt, 2, wenn der Gegner unter 33 Punkten bleibt, und 3, wenn er keinen Stich hat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une manche gagnée rapporte 1 point de jeu, 2 si l'adversaire a moins de 33 points et 3 s'il n'a fait aucun pli."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un round vinto vale 1 punto partita, 2 se l'avversario ha meno di 33 punti e 3 se non ha fatto prese."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ronda ganada vale 1 punto de juego, 2 si el rival tiene menos de 33 puntos y 3 si no hizo ninguna baza."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy megnyert kör 1 játékpontot ér, 2-t, ha az ellenfélnek 33 pontnál kevesebbje van, és 3-at, ha nem vitt ütést."
+          }
+        }
+      }
+    },
+    "x.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "orice carte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "any card"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "freie Wahl"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "carte libre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "carta libera"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "carta libre"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bármelyik lap"
+          }
+        }
+      }
+    },
+    "x.r.cards.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cărțile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cards"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Karten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les cartes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le carte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cartas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A lapok"
+          }
+        }
+      }
+    },
+    "x.r.cards.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 de cărți, de la 9 la As. Asul face 11 puncte, zecele 10, popa 4, dama 3, valetul 2, nouăle 0. Zecele bate popa. Fiecare are 6 cărți; cartea întoarsă sub pachet arată atuul."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cards, 9 to Ace. The ace is worth 11 points, the ten 10, the king 4, the queen 3, the jack 2, the nine 0. The ten beats the king. Each player holds 6 cards; the card turned up under the stock shows the trump."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 Karten, 9 bis Ass. Das Ass zählt 11 Punkte, die Zehn 10, der König 4, die Dame 3, der Bube 2, die Neun 0. Die Zehn schlägt den König. Jeder hat 6 Karten; die offene Karte unter dem Stapel zeigt den Trumpf."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cartes, du 9 à l'As. L'as vaut 11 points, le dix 10, le roi 4, la dame 3, le valet 2, le neuf 0. Le dix bat le roi. Chacun a 6 cartes ; la carte retournée sous le talon indique l'atout."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 carte, dal 9 all'Asso. L'asso vale 11 punti, il dieci 10, il re 4, la donna 3, il fante 2, il nove 0. Il dieci batte il re. Ognuno ha 6 carte; la carta scoperta sotto il mazzo indica la briscola."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 cartas, del 9 al As. El as vale 11 puntos, el diez 10, el rey 4, la dama 3, la sota 2, el nueve 0. El diez gana al rey. Cada uno tiene 6 cartas; la carta descubierta bajo el mazo marca el triunfo."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 lap, 9-estől ászig. Az ász 11 pontot ér, a tízes 10-et, a király 4-et, a dáma 3-at, a bubi 2-t, a kilences 0-t. A tízes üti a királyt. Mindenkinél 6 lap van; a pakli alatti felfordított lap mutatja az adut."
+          }
+        }
+      }
+    },
+    "x.r.goal.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The goal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scopo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El objetivo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cél"
+          }
+        }
+      }
+    },
+    "x.r.goal.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câștigă runda cine strânge primul 66 de puncte din levate și anunțuri. Ultima levată mai aduce 10 puncte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first to reach 66 points from tricks and declarations wins the round. The last trick is worth 10 more points."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Runde gewinnt, wer zuerst 66 Punkte aus Stichen und Meldungen erreicht. Der letzte Stich bringt 10 Punkte extra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le premier à atteindre 66 points avec ses plis et ses annonces gagne la manche. Le dernier pli vaut 10 points de plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vince il round chi arriva per primo a 66 punti tra prese e dichiarazioni. L'ultima presa vale altri 10 punti."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana la ronda quien llega primero a 66 puntos entre bazas y cantes. La última baza vale 10 puntos más."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kört az nyeri, aki ütésekből és bemondásokból elsőként ér el 66 pontot. Az utolsó ütés további 10 pontot ér."
+          }
+        }
+      }
+    },
+    "x.r.marriage.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anunțurile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declarations"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les annonces"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dichiarazioni"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cantes"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bemondások"
+          }
+        }
+      }
+    },
+    "x.r.marriage.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popa și dama de aceeași culoare fac 20 de puncte, iar la atu 40. Anunțul se face singur când ești primul la levată și pui una dintre ele."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and queen of the same suit score 20 points, 40 in trumps. The declaration is made automatically when you lead one of them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "König und Dame derselben Farbe bringen 20 Punkte, in Trumpf 40. Die Meldung erfolgt automatisch, wenn du eine der beiden ausspielst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roi et dame de même couleur valent 20 points, 40 à l'atout. L'annonce se fait automatiquement quand vous entamez avec l'une des deux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re e donna dello stesso seme valgono 20 punti, 40 a briscola. La dichiarazione avviene da sola quando inizi la presa con una delle due."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rey y dama del mismo palo valen 20 puntos, 40 en triunfo. El cante se hace solo cuando sales con una de las dos."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az azonos színű király és dáma 20 pontot ér, aduban 40-et. A bemondás automatikus, amikor az egyikkel te kezded az ütést."
+          }
+        }
+      }
+    },
+    "x.r.play.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jocul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Spiel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il gioco"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El juego"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A játék"
+          }
+        }
+      }
+    },
+    "x.r.play.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cât mai sunt cărți în pachet pui orice carte, iar după fiecare levată trageți câte una. Când pachetul se termină, trebuie să răspunzi la culoare cu o carte mai mare dacă ai, altfel cu atu. Cine are 9 de atu îl schimbă singur cu atuul de sub pachet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While cards remain in the stock you may play any card, and after each trick you both draw one. Once the stock is gone you must follow suit with a higher card if you can, otherwise trump. Whoever holds the trump 9 swaps it automatically for the turned-up trump."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solange Karten im Stapel sind, darfst du jede Karte spielen, und nach jedem Stich zieht ihr je eine. Ist der Stapel leer, musst du Farbe bedienen, möglichst höher, sonst trumpfen. Wer die Trumpf-9 hat, tauscht sie automatisch gegen die offene Trumpfkarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tant qu'il reste des cartes au talon, vous posez n'importe quelle carte et chacun pioche après chaque pli. Une fois le talon épuisé, vous devez fournir la couleur en montant si possible, sinon couper. Celui qui a le 9 d'atout l'échange automatiquement contre l'atout retourné."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finché ci sono carte nel mazzo giochi qualsiasi carta e dopo ogni presa ne pescate una ciascuno. Quando il mazzo finisce devi rispondere al seme con una carta più alta se puoi, altrimenti con briscola. Chi ha il 9 di briscola lo scambia da solo con la briscola scoperta."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras queden cartas en el mazo juegas cualquier carta y tras cada baza robáis una cada uno. Cuando se acaba el mazo debes seguir el palo con una carta mayor si puedes; si no, con triunfo. Quien tiene el 9 de triunfo lo cambia solo por el triunfo descubierto."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amíg van lap a pakliban, bármit letehetsz, és minden ütés után mindketten húztok egyet. Ha a pakli elfogy, színre színt kell tenned, ha tudsz, nagyobbat, különben adut. Akinél az adu 9-es van, automatikusan kicseréli a felfordított adura."
+          }
+        }
+      }
+    },
+    "x.r.score.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The match"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Partie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partida"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A játszma"
+          }
+        }
+      }
+    },
+    "x.r.score.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runda se oprește singură când cineva ajunge la 66. Câștigătorul ia 1 punct de joc, 2 dacă adversarul are sub 33 și 3 dacă n-a luat nicio levată. Partida se joacă până la 3, 5 sau 7 puncte de joc. Pachetul nu se poate „închide” în această versiune."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The round stops by itself when someone reaches 66. The winner gets 1 game point, 2 if the opponent is under 33 and 3 if they took no trick. The match is played to 3, 5 or 7 game points. Closing the stock is not available in this version."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Runde endet von selbst, sobald jemand 66 erreicht. Der Sieger bekommt 1 Spielpunkt, 2, wenn der Gegner unter 33 bleibt, und 3, wenn er keinen Stich hat. Gespielt wird bis 3, 5 oder 7 Spielpunkte. Das Zudrehen des Stapels gibt es in dieser Version nicht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La manche s'arrête d'elle-même quand quelqu'un atteint 66. Le vainqueur reçoit 1 point de jeu, 2 si l'adversaire a moins de 33 et 3 s'il n'a fait aucun pli. La partie se joue en 3, 5 ou 7 points de jeu. La fermeture du talon n'existe pas dans cette version."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il round si ferma da solo quando qualcuno arriva a 66. Il vincitore prende 1 punto partita, 2 se l'avversario è sotto 33 e 3 se non ha fatto prese. Si gioca fino a 3, 5 o 7 punti partita. In questa versione non si può chiudere il mazzo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ronda se detiene sola cuando alguien llega a 66. El ganador recibe 1 punto de juego, 2 si el rival tiene menos de 33 y 3 si no hizo ninguna baza. La partida se juega a 3, 5 o 7 puntos de juego. En esta versión no se puede cerrar el mazo."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kör magától véget ér, amikor valaki eléri a 66-ot. A győztes 1 játékpontot kap, 2-t, ha az ellenfél 33 alatt van, és 3-at, ha nem vitt ütést. A játszma 3, 5 vagy 7 játékpontig tart. A pakli betakarása ebben a változatban nincs."
+          }
+        }
+      }
+    },
+    "x.r.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reguli 66"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "66 rules"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "66-Regeln"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles du 66"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole del 66"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas del 66"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 66 szabályai"
+          }
+        }
+      }
+    },
+    "x.stock": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pachet: %ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock: %ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapel: %ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talon : %ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mazzo: %ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mazo: %ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakli: %ld"
+          }
+        }
+      }
+    },
+    "x.summary.gp": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld puncte de joc"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld game points"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld Spielpunkte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld points de jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld punti partita"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld puntos de juego"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%ld játékpont"
+          }
+        }
+      }
+    },
+    "x.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Până la %ld puncte de joc"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First to %ld game points"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis %ld Spielpunkte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à %ld points de jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fino a %ld punti partita"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta %ld puntos de juego"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld játékpontig"
+          }
+        }
+      }
+    },
+    "x.tip.marriage": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pune %@ și anunță perechea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "play %@ and declare the pair"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spiele %@ und melde das Paar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "posez %@ et annoncez la paire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gioca %@ e dichiara la coppia"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "juega %@ y canta la pareja"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tedd le: %@, és mondd be a párt"
+          }
+        }
+      }
+    },
+    "x.trump": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trump"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trumpf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briscola"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triunfo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adu"
+          }
+        }
+      }
+    },
+    "x.yourPoints": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punctele tale: %1$ld · Joc: %2$ld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your points: %1$ld · Game: %2$ld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Punkte: %1$ld · Spiel: %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos points : %1$ld · Jeu : %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi punti: %1$ld · Partita: %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus puntos: %1$ld · Juego: %2$ld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontjaid: %1$ld · Játék: %2$ld"
           }
         }
       }

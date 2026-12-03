@@ -1,4 +1,4 @@
-Unsprezece jocuri îndrăgite, în aceeași aplicație: Whist, Remi etalat, Renț, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane și Castelul. Jocurile de cărți le joci împotriva calculatorului, oricând și fără internet; Avioane și online, cu un prieten.
+Paisprezece jocuri îndrăgite, în aceeași aplicație: Whist, Remi etalat, Renț, Macao, Canasta, Kems, Șeptică, Cruce, Tabinet, 66, Păcălici, Război, Avioane și Castelul. Jocurile de cărți le joci împotriva calculatorului, oricând și fără internet; Avioane și online, cu un prieten.
 
 WHIST
 • Licitezi exact câte levate iei; ultimul nu poate închide suma.
@@ -50,6 +50,11 @@ KEMS
 • Șeptică: șeptarii taie, zecii și așii aduc puncte; în doi, în trei sau în patru pe echipe, cu sfat la fiecare carte.
 • Păcălici: faci perechi și tragi cărți nevăzute de la ceilalți; pierde cine rămâne cu Păcălici.
 • Război: cartea mai mare le ia pe toate, iar la egalitate e război; cu mod automat.
+
+CRUCE, TABINET, 66
+• Cruce: în patru, pe echipe; licitezi, alegi atuul cu prima carte și anunți popa cu dama.
+• Tabinet: iei de pe masă cărțile care fac, adunate, cât cartea ta; cu table și punctaj complet.
+• 66: în doi, cu 24 de cărți, până la 66 de puncte, cu anunțuri de 20 și 40.
 
 FĂRĂ RECLAME, FĂRĂ CONT
 Nu se colectează date. Nu există pariuri sau bani, nici reali, nici virtuali.

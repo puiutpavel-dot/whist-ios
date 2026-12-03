@@ -1,4 +1,4 @@
-Tizenegy, Romániában kedvelt klasszikus egy alkalmazásban: Whist, lapkás römi (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane és A vár (Castelul). A kártyajátékokat egyedül játszod a gép ellen, bármikor, internet nélkül; az Avioane-t online is, egy baráttal.
+Tizennégy, Romániában kedvelt klasszikus egy alkalmazásban: Whist, lapkás römi (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Cruce, Tabinet, 66, Păcălici, Război, Avioane és A vár (Castelul). A kártyajátékokat egyedül játszod a gép ellen, bármikor, internet nélkül; az Avioane-t online is, egy baráttal.
 
 WHIST
 • Pontosan bemondod az ütéseidet; az osztó nem zárhatja az összeget.
@@ -50,6 +50,11 @@ KEMS
 • Șeptică (Zsírozás): a hetesek ütnek, a tízesek és ászok pontot érnek; ketten, hárman vagy négyen csapatban, tanáccsal minden lapnál.
 • Păcălici (Fekete Péter): párosíts, és húzz rejtett lapokat a többiektől; akinél Păcălici marad, veszít.
 • Război (Háború): a nagyobb lap mindent visz, egyenlőnél háború jön; automata móddal.
+
+CRUCE, TABINET, 66
+• Cruce: négyen, csapatban; licitálsz, az első lapoddal adut választasz, és bemondod a király–dáma párt.
+• Tabinet: vidd el az asztalról azokat a lapokat, amelyek összege a lapoddal egyenlő; táblákkal és teljes pontozással.
+• 66 (Hatvanhat): ketten, 24 lappal, 66 pontig, 20-as és 40-es bemondásokkal.
 
 REKLÁM ÉS FIÓK NÉLKÜL
 Nincs adatgyűjtés. Nincs fogadás vagy pénz, sem valódi, sem virtuális.

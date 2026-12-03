@@ -1,4 +1,4 @@
-Once clásicos queridos en Rumanía en una sola app: Whist, Rummy de fichas (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane y El Castillo (Castelul). Las cartas se juegan solo contra el ordenador, cuando quieras, sin conexión; Avioane también online con un amigo.
+Catorce clásicos queridos en Rumanía en una sola app: Whist, Rummy de fichas (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Cruce, Tabinet, 66, Păcălici, Război, Avioane y El Castillo (Castelul). Las cartas se juegan solo contra el ordenador, cuando quieras, sin conexión; Avioane también online con un amigo.
 
 WHIST
 • Apuestas exactamente tus bazas; el que reparte no puede cerrar la suma.
@@ -50,6 +50,11 @@ KEMS
 • Șeptică: los sietes cortan, dieces y ases puntúan; para dos, tres o cuatro por parejas, con un consejo en cada carta.
 • Păcălici (el Burro): haz parejas y roba cartas ocultas de los demás; pierde quien se queda con Păcălici.
 • Război (la Guerra): la carta más alta se lo lleva todo y el empate es guerra; con modo automático.
+
+CRUCE, TABINET, 66
+• Cruce: cuatro jugadores por parejas; subastas, eliges triunfo con tu primera carta y cantas rey y dama.
+• Tabinet: toma de la mesa las cartas que suman lo que tu carta; con mesas limpias y puntuación completa.
+• 66 (Sesenta y seis): para dos, con 24 cartas, hasta 66 puntos, con cantes de 20 y 40.
 
 SIN ANUNCIOS, SIN CUENTA
 No se recogen datos. Sin apuestas ni dinero, real o virtual.

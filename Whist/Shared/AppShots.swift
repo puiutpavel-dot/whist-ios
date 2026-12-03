@@ -42,6 +42,13 @@ enum AppShots {
         case 25: RazboiGameView(engine: razboiEngine())
         case 26: PacaliciGameView(engine: pacaliciEngine())
         case 27: SepticaMenuView()              // doar pentru verificări
+        case 28: CruceGameView(engine: cruceEngine())
+        case 29:
+            let e = tabinetEngine()
+            let pick = tabinetPick(e)
+            TabinetGameView(engine: e, card: pick.card, picked: pick.set)
+        case 30: S66GameView(engine: s66Engine())
+        case 31: CruceGameView(engine: cruceEngine(bidding: true))
         default: HubView()
         }
     }
@@ -59,6 +66,53 @@ enum AppShots {
             if ok { return e }
         }
         return CastelEngine(players: 3)
+    }
+
+    /// Cruce: e rândul tău, a treia carte din levată, cu atuul ales și câteva puncte strânse.
+    static func cruceEngine(bidding: Bool = false) -> CruceEngine {
+        for _ in 0..<400 {
+            let e = CruceEngine()
+            let ok = e.fastForward(maxSteps: 2000) { g in
+                guard g.current == g.human else { return false }
+                if bidding { return g.phase == .bidding && g.round >= 1 && g.highBid >= 1 }
+                return g.phase == .playing && g.stage == .play && g.trick.count == 2 && g.points[0] + g.points[1] >= 30
+                    && g.players[0].hand.count == 4 && g.highBid >= 2
+            }
+            if ok { return e }
+        }
+        return CruceEngine()
+    }
+
+    /// Tabinet în doi: e rândul tău și poți lua două cărți de pe masă cu una din mână.
+    static func tabinetEngine() -> TabinetEngine {
+        for _ in 0..<400 {
+            let e = TabinetEngine()
+            let ok = e.fastForward(maxSteps: 400) { g in
+                guard g.phase == .playing, g.current == g.human, g.captured[0].count >= 6, g.captured[1].count >= 4 else { return false }
+                return (4...6).contains(g.players[0].hand.count) && (4...7).contains(g.table.count) && tabinetPick(g).set.count == 2
+            }
+            if ok { return e }
+        }
+        return TabinetEngine()
+    }
+
+    static func tabinetPick(_ e: TabinetEngine) -> (card: Card?, set: [Card]) {
+        guard e.phase == .playing, e.current == e.human,
+              case .capture(let c, let set) = TabinetBot.choose(for: e.human, engine: e, mistakes: false) else { return (nil, []) }
+        return (c, set)
+    }
+
+    /// 66: răspunzi la o carte, cu pachetul încă deschis și un anunț deja făcut.
+    static func s66Engine() -> S66Engine {
+        for _ in 0..<400 {
+            let e = S66Engine()
+            let ok = e.fastForward(maxSteps: 400) { g in
+                g.phase == .playing && g.stage == .play && g.current == g.human && g.trick.count == 1
+                    && g.stock.count >= 4 && g.points[0] >= 20 && g.points[1] >= 10 && g.round >= 1
+            }
+            if ok { return e }
+        }
+        return S66Engine()
     }
 
     /// Șeptică în patru: ai început levata, adversarii au tăiat-o și poți continua cu o tăietură.
@@ -195,7 +249,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -505,6 +559,92 @@ enum AppShots {
         }
         return errors.isEmpty ? "PACALICI OK: \(games) partide, \(steps) trageri"
                               : "PACALICI FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func cruceStress() -> String {
+        var games = 0, hands = 0, steps = 0, failed = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for diff in MacaoDifficulty.allCases {
+            for k in 0..<20 {
+                let e = CruceEngine(settings: CruceSettings(target: [11, 15, 21][k % 3], difficulty: diff))
+                let done = e.fastForward(maxSteps: 400_000) { g in
+                    steps += 1
+                    if g.phase == .playing && g.stage == .play {
+                        let legal = g.legal(for: g.current)
+                        if legal.isEmpty { fail("nicio carte permisă") }
+                        if !legal.contains(CruceBot.choose(for: g.current, engine: g, mistakes: false)) { fail("sfat nepermis") }
+                        if g.trick.isEmpty && Set(g.players.map(\.hand.count)).count != 1 { fail("mâini inegale") }
+                    }
+                    return g.phase == .gameOver
+                }
+                games += 1; hands += e.history.count
+                failed += e.history.filter { $0.game[e.team(of: $0.bidder)] < 0 }.count
+                if !done { fail("partidă neterminată") }
+                for h in e.history where h.points[0] + h.points[1] < 120 { fail("\(h.points[0] + h.points[1]) puncte într-o rundă") }
+            }
+        }
+        return errors.isEmpty ? "CRUCE OK: \(games) partide, \(hands) runde (\(failed) licitații căzute), \(steps) pași"
+                              : "CRUCE FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func tabinetStress() -> String {
+        var games = 0, hands = 0, steps = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for players in 2...4 {
+            for diff in MacaoDifficulty.allCases {
+                for k in 0..<4 {
+                    let e = TabinetEngine(settings: TabinetSettings(players: players, target: [31, 51, 101][k % 3], difficulty: diff))
+                    let done = e.fastForward(maxSteps: 400_000) { g in
+                        steps += 1
+                        if g.phase == .playing {
+                            if g.cardsInPlay != 52 { fail("\(g.cardsInPlay) cărți în joc în loc de 52") }
+                            if g.players[g.current].hand.isEmpty { fail("la rând e cineva fără cărți") }
+                            if !g.isLegal(TabinetBot.choose(for: g.current, engine: g, mistakes: false), for: g.current) { fail("sfat nepermis") }
+                        } else if !g.results.isEmpty {
+                            let r = g.results
+                            if r.reduce(0, { $0 + $1.cardPoints }) != 22 { fail("\(r.reduce(0, { $0 + $1.cardPoints })) puncte din cărți în loc de 22") }
+                            if r.reduce(0, { $0 + $1.cards }) != 52 { fail("cărți luate: \(r.reduce(0, { $0 + $1.cards }))") }
+                        }
+                        return g.phase == .gameOver
+                    }
+                    games += 1; hands += e.round + 1
+                    if !done { fail("partidă neterminată: \(players)p") }
+                }
+            }
+        }
+        return errors.isEmpty ? "TABINET OK: \(games) partide, \(hands) runde, \(steps) mutări"
+                              : "TABINET FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func s66Stress() -> String {
+        var games = 0, hands = 0, steps = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for diff in MacaoDifficulty.allCases {
+            for k in 0..<30 {
+                let e = S66Engine(settings: S66Settings(target: [3, 5, 7][k % 3], difficulty: diff))
+                let done = e.fastForward(maxSteps: 200_000) { g in
+                    steps += 1
+                    if g.phase == .playing {
+                        if g.hands[0].count + g.hands[1].count + g.stock.count + g.trick.count > 24 { fail("prea multe cărți") }
+                        if g.stage == .play {
+                            let legal = g.legal(for: g.current)
+                            if legal.isEmpty { fail("nicio carte permisă") }
+                            if !legal.contains(S66Bot.choose(for: g.current, engine: g, mistakes: false)) { fail("sfat nepermis") }
+                            if g.trick.isEmpty && g.hands[0].count != g.hands[1].count { fail("mâini inegale") }
+                        }
+                    }
+                    return g.phase == .gameOver
+                }
+                games += 1; hands += e.history.count
+                if !done { fail("partidă neterminată") }
+                if e.history.contains(where: { !(1...3).contains($0.gamePoints) }) { fail("puncte de joc greșite") }
+            }
+        }
+        return errors.isEmpty ? "66 OK: \(games) partide, \(hands) runde, \(steps) pași"
+                              : "66 FAIL: \(games) partide\n" + errors.joined(separator: "\n")
     }
 
     private static func remiStress() -> String {

@@ -31,7 +31,7 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, septica, macao, canasta, kems, pacalici, razboi, avioane, castel
+    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel
     var id: String { rawValue }
 }
 
@@ -88,6 +88,9 @@ struct HubView: View {
                     case .macao: MacaoMenuView()
                     case .canasta: CanastaMenuView()
                     case .kems: KemsMenuView()
+                    case .cruce: CruceMenuView()
+                    case .tabinet: TabinetMenuView()
+                    case .s66: S66MenuView()
                     case .septica: SepticaMenuView()
                     case .razboi: RazboiMenuView()
                     case .pacalici: PacaliciMenuView()
@@ -122,6 +125,9 @@ private struct GameTile: View {
         case .macao: return Theme.macaoGradient
         case .canasta: return Theme.canastaGradient
         case .kems: return Theme.kemsGradient
+        case .cruce: return Theme.cruceGradient
+        case .tabinet: return Theme.tabinetGradient
+        case .s66: return Theme.s66Gradient
         case .septica: return Theme.septicaGradient
         case .razboi: return Theme.razboiGradient
         case .pacalici: return Theme.pacaliciGradient
@@ -137,6 +143,9 @@ private struct GameTile: View {
         case .macao: return "MACAO"
         case .canasta: return "CANASTA"
         case .kems: return "KEMS"
+        case .cruce: return L("u.title")
+        case .tabinet: return L("t.title")
+        case .s66: return "66"
         case .septica: return L("s.title")
         case .razboi: return L("z.title")
         case .pacalici: return L("p.title")
@@ -148,7 +157,9 @@ private struct GameTile: View {
         case .whist, .rentz: return "3–6"
         case .remi: return "2–4"
         case .avioane: return "1–2"
-        case .castel, .macao, .canasta, .septica, .razboi, .pacalici: return "2–4"
+        case .castel, .macao, .canasta, .septica, .razboi, .pacalici, .tabinet: return "2–4"
+        case .cruce: return "4"
+        case .s66: return "2"
         case .kems: return "2–6"
         }
     }
@@ -234,6 +245,12 @@ private struct GameTile: View {
             RazboiArt(cardWidth: 50).offset(x: -6, y: 8)
         case .pacalici:
             PacaliciArt(cardWidth: 48).offset(x: -26, y: 8)
+        case .cruce:
+            CruceArt(cardWidth: 50).offset(x: -22, y: 6)
+        case .tabinet:
+            TabinetArt(cardWidth: 48).offset(x: -8, y: 8)
+        case .s66:
+            S66Art(cardWidth: 52).offset(x: -8, y: 8)
         case .kems:
             KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:
