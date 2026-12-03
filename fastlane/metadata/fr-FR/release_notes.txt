@@ -1,4 +1,6 @@
-Nouveautés de la 2.4 :
-• Kems : réunissez quatre cartes identiques en échangeant avec la table et criez « Kems ! » en premier.
-• De 2 à 6 joueurs.
-• Le menu principal compte maintenant huit jeux.
+Nouveautés de la 2.5 — six nouveaux jeux :
+• Șeptică et Cruce, à deux ou en équipes.
+• Tabinet et 66 (Soixante-six).
+• Păcălici (le Pouilleux) et Război (la Bataille), pour les petits.
+• Le menu principal compte maintenant quatorze jeux.
+• Golden Goal : un vrai match par jour et 15 marches jusqu'au million.
