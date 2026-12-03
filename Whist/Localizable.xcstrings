@@ -26280,43 +26280,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ ia levata: %2$ld puncte"
+            "value": "Levata: %1$@ · %2$ld puncte"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ takes the trick: %2$ld points"
+            "value": "Trick: %1$@ · %2$ld points"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ holt den Stich: %2$ld Punkte"
+            "value": "Stich: %1$@ · %2$ld Punkte"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ remporte le pli : %2$ld points"
+            "value": "Pli : %1$@ · %2$ld points"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ prende la presa: %2$ld punti"
+            "value": "Presa: %1$@ · %2$ld punti"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ se lleva la baza: %2$ld puntos"
+            "value": "Baza: %1$@ · %2$ld puntos"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ viszi az ütést: %2$ld pont"
+            "value": "Ütés: %1$@ · %2$ld pont"
           }
         }
       }
@@ -29664,43 +29664,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ joacă de %2$ld"
+            "value": "Licitație: %1$@, %2$ld"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ plays for %2$ld"
+            "value": "Bid: %1$@, %2$ld"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ spielt auf %2$ld"
+            "value": "Gebot: %1$@, %2$ld"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ joue pour %2$ld"
+            "value": "Enchère : %1$@, %2$ld"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ gioca per %2$ld"
+            "value": "Dichiarazione: %1$@, %2$ld"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ juega a %2$ld"
+            "value": "Subasta: %1$@, %2$ld"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ %2$ld-re játszik"
+            "value": "Licit: %1$@, %2$ld"
           }
         }
       }
@@ -29711,43 +29711,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ licitează %2$ld"
+            "value": "%1$@: licitează %2$ld"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ bids %2$ld"
+            "value": "%1$@: bid %2$ld"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ bietet %2$ld"
+            "value": "%1$@: Gebot %2$ld"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ annonce %2$ld"
+            "value": "%1$@ : enchère %2$ld"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ dichiara %2$ld"
+            "value": "%1$@: dichiara %2$ld"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ subasta %2$ld"
+            "value": "%1$@: subasta %2$ld"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ licitje: %2$ld"
+            "value": "%1$@: licit %2$ld"
           }
         }
       }
@@ -36526,43 +36526,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ia levata"
+            "value": "Levata: %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ takes the trick"
+            "value": "Trick: %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ holt den Stich"
+            "value": "Stich: %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ remporte le pli"
+            "value": "Pli : %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ prende la presa"
+            "value": "Presa: %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ se lleva la baza"
+            "value": "Baza: %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ viszi az ütést"
+            "value": "Ütés: %@"
           }
         }
       }
@@ -37842,43 +37842,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ ia %2$ld cărți"
+            "value": "%1$@: +%2$ld cărți"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ takes %2$ld cards"
+            "value": "%1$@: +%2$ld cards"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ nimmt %2$ld Karten"
+            "value": "%1$@: +%2$ld Karten"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ prend %2$ld cartes"
+            "value": "%1$@ : +%2$ld cartes"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ prende %2$ld carte"
+            "value": "%1$@: +%2$ld carte"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ se lleva %2$ld cartas"
+            "value": "%1$@: +%2$ld cartas"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ %2$ld lapot visz"
+            "value": "%1$@: +%2$ld lap"
           }
         }
       }
