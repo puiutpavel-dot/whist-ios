@@ -1,4 +1,5 @@
-New in 2.4:
-• Kems: collect four of a kind by swapping with the table and be first to shout “Kems!”.
-• For 2 to 6 players.
-• The main menu now has eight games.
+New in 2.5:
+• Șeptică: for two, three or four in teams.
+• Păcălici (Old Maid): make pairs and shed your cards.
+• Război (War): the higher card takes them all.
+• The main menu now has eleven games.

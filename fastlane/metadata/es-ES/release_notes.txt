@@ -1,4 +1,5 @@
-Novedades de la 2.4:
-• Kems: reúne cuatro cartas iguales cambiando con la mesa y grita «¡Kems!» el primero.
-• De 2 a 6 jugadores.
-• El menú principal tiene ahora ocho juegos.
+Novedades de la 2.5:
+• Șeptică: para dos, tres o cuatro por parejas.
+• Păcălici (el Burro): haz parejas y quédate sin cartas.
+• Război (la Guerra): la carta más alta se lo lleva todo.
+• El menú principal tiene ahora once juegos.

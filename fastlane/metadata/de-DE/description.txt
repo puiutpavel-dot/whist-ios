@@ -1,4 +1,4 @@
-Acht in Rumänien beliebte Klassiker in einer App: Whist, Rommé mit Steinen (Remi etalat), Rentz, Macao, Canasta, Kems, Avioane und Die Burg (Castelul). Die Kartenspiele spielst du allein gegen den Computer, jederzeit und offline; Avioane auch online mit Freunden.
+Elf in Rumänien beliebte Klassiker in einer App: Whist, Rommé mit Steinen (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane und Die Burg (Castelul). Die Kartenspiele spielst du allein gegen den Computer, jederzeit und offline; Avioane auch online mit Freunden.
 
 WHIST
 • Sag genau deine Stiche an; der Geber darf die Summe nicht schließen.
@@ -45,6 +45,11 @@ KEMS
 • Sammle vier Gleiche, indem du mit den vier Tischkarten tauschst, und rufe zuerst „Kems!“.
 • Nimm so viele Karten, wie du willst, und lege ebenso viele ab; passen alle, kommen vier neue Karten.
 • 2–6 Spieler, Gegner in 3 Stufen, ein Tipp in jedem Zug.
+
+ȘEPTICĂ, PĂCĂLICI, RĂZBOI
+• Șeptică: Siebenen stechen, Zehnen und Asse zählen; zu zweit, zu dritt oder zu viert im Team, mit Tipp zu jeder Karte.
+• Păcălici (Schwarzer Peter): Paare bilden und verdeckte Karten ziehen; wer Păcălici behält, verliert.
+• Război (Krieg): Die höhere Karte nimmt alle, bei Gleichstand gibt es Krieg; mit Automatik.
 
 KEINE WERBUNG, KEIN KONTO
 Keine Daten. Keine Wetten, kein Geld – weder echt noch virtuell.

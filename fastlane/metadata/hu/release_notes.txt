@@ -1,4 +1,5 @@
-Újdonságok a 2.4-ben:
-• Kems: gyűjts négy egyforma lapot az asztallal cserélve, és kiáltsd elsőként: „Kems!”.
-• 2–6 játékos.
-• A főmenüben most nyolc játék van.
+Újdonságok a 2.5-ben:
+• Șeptică (Zsírozás): ketten, hárman vagy négyen csapatban.
+• Păcălici (Fekete Péter): párosíts, és szabadulj meg a lapjaidtól.
+• Război (Háború): a nagyobb lap mindent visz.
+• A főmenüben most tizenegy játék van.

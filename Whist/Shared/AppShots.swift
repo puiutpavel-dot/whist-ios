@@ -3,7 +3,7 @@ import SwiftUI
 /// Capturile din App Store (`-shot N -AppleLanguages "(de)"`) și testul de anduranță (`-stress`).
 /// 1 meniul · 2 Whist: licitația cu sfat · 3 Whist: levată · 4 Remi: masa · 5 Remi: etalare sugerată
 /// 6 Renț: alegerea jocului · 7 Renț: levată la Dame · 8 Renț: rândurile din Renț
-/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems
+/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică
 @MainActor
 enum AppShots {
     static var shot: Int? { WhistShots.shot }
@@ -38,6 +38,10 @@ enum AppShots {
             let pick = kemsPick(e)
             KemsGameView(engine: e, give: pick.give, take: pick.take)
         case 23: KemsMenuView()                 // doar pentru verificări
+        case 24: SepticaGameView(engine: septicaEngine())
+        case 25: RazboiGameView(engine: razboiEngine())
+        case 26: PacaliciGameView(engine: pacaliciEngine())
+        case 27: SepticaMenuView()              // doar pentru verificări
         default: HubView()
         }
     }
@@ -55,6 +59,45 @@ enum AppShots {
             if ok { return e }
         }
         return CastelEngine(players: 3)
+    }
+
+    /// Șeptică în patru: ai început levata, adversarii au tăiat-o și poți continua cu o tăietură.
+    static func septicaEngine() -> SepticaEngine {
+        for _ in 0..<400 {
+            let e = SepticaEngine(settings: SepticaSettings(players: 4))
+            let ok = e.fastForward(maxSteps: 3000) { g in
+                g.phase == .playing && g.stage == .decide && g.current == g.human && g.trickPoints >= 2
+                    && g.points.reduce(0, +) >= 2 && !g.stock.isEmpty
+            }
+            if ok { return e }
+        }
+        return SepticaEngine(settings: SepticaSettings(players: 4))
+    }
+
+    /// Război în doi, în plin război: trei cărți cu fața în jos și una cu fața în sus de fiecare parte.
+    static func razboiEngine() -> RazboiEngine {
+        for _ in 0..<400 {
+            let e = RazboiEngine(settings: RazboiSettings(players: 2))
+            let ok = e.fastForward(maxSteps: 400) { g in
+                g.stage == .reveal && g.battles >= 6 && g.shown.allSatisfy { $0.count == 5 } && g.lastWinner == g.human
+            }
+            if ok { return e }
+        }
+        return RazboiEngine(settings: RazboiSettings(players: 2))
+    }
+
+    /// Păcălici în trei: e rândul tău să tragi și au mai rămas puține cărți.
+    static func pacaliciEngine() -> PacaliciEngine {
+        for _ in 0..<400 {
+            let e = PacaliciEngine(players: 3)
+            let ok = e.fastForward(maxSteps: 300) { g in
+                guard g.phase == .playing, g.current == g.human, g.turns >= 4, !g.lastPair.isEmpty else { return false }
+                let mine = g.players[g.human].hand
+                return (4...7).contains(mine.count) && !mine.contains(where: PacaliciRules.isFool) && g.active.count == 3
+            }
+            if ok { return e }
+        }
+        return PacaliciEngine(players: 3)
     }
 
     /// Kems în patru: e rândul tău, ai trei la fel și a patra carte e pe masă.
@@ -152,7 +195,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -383,6 +426,85 @@ enum AppShots {
         }
         return errors.isEmpty ? "KEMS OK: \(games) partide, \(rounds) runde (\(draws) fără câștigător), \(steps) mutări"
                               : "KEMS FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func septicaStress() -> String {
+        var games = 0, hands = 0, steps = 0, draws = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for players in 2...4 {
+            for diff in MacaoDifficulty.allCases {
+                for k in 0..<10 {
+                    let target = [1, 3, 5][k % 3]
+                    let e = SepticaEngine(settings: SepticaSettings(players: players, targetWins: target, difficulty: diff))
+                    let total = SepticaRules.deck(players: players).count
+                    let done = e.fastForward(maxSteps: 400_000) { g in
+                        steps += 1
+                        if g.phase == .playing {
+                            let sizes = Set(g.players.map(\.hand.count))
+                            if g.trick.isEmpty && sizes.count != 1 { fail("mâini inegale la începutul levatei") }
+                            if g.stage != .collect && g.players[g.current].hand.isEmpty { fail("la rând e cineva fără cărți") }
+                            if g.stage != .collect && !g.isLegal(SepticaBot.choose(for: g.current, engine: g, mistakes: false), for: g.current) { fail("sfat nepermis") }
+                            if g.players.reduce(0, { $0 + $1.hand.count }) + g.stock.count + g.trick.count > total { fail("prea multe cărți") }
+                        } else if let last = g.history.last, last.points.reduce(0, +) != 8 {
+                            fail("\(last.points.reduce(0, +)) puncte într-o rundă în loc de 8")
+                        }
+                        return g.phase == .gameOver
+                    }
+                    games += 1; hands += e.history.count
+                    draws += e.history.filter { $0.winner == nil }.count
+                    if !done { fail("partidă neterminată: \(players)p") }
+                }
+            }
+        }
+        return errors.isEmpty ? "SEPTICA OK: \(games) partide, \(hands) runde (\(draws) egale), \(steps) pași"
+                              : "SEPTICA FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func razboiStress() -> String {
+        var games = 0, steps = 0, wars = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for players in 2...4 {
+            for limit in [50, 100, 0] {
+                for _ in 0..<10 {
+                    let e = RazboiEngine(settings: RazboiSettings(players: players, limit: limit))
+                    let total = e.cardsInPlay
+                    let done = e.fastForward(maxSteps: 400_000) { g in
+                        steps += 1
+                        if g.cardsInPlay != total { fail("\(g.cardsInPlay) cărți în joc în loc de \(total)") }
+                        return g.phase == .gameOver
+                    }
+                    games += 1; wars += e.wars
+                    if !done || e.winner == nil { fail("partidă neterminată: \(players)p, limită \(limit)") }
+                }
+            }
+        }
+        return errors.isEmpty ? "RAZBOI OK: \(games) partide, \(wars) războaie, \(steps) pași"
+                              : "RAZBOI FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    private static func pacaliciStress() -> String {
+        var games = 0, steps = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for players in 2...4 {
+            for _ in 0..<60 {
+                let e = PacaliciEngine(players: players)
+                let done = e.fastForward(maxSteps: 50_000) { g in
+                    steps += 1
+                    if g.cardsInPlay != 53 { fail("\(g.cardsInPlay) cărți în joc în loc de 53") }
+                    if g.phase == .playing && g.players[g.current].hand.isEmpty { fail("la rând e cineva fără cărți") }
+                    return g.phase == .gameOver
+                }
+                games += 1
+                if !done { fail("partidă neterminată: \(players)p") }
+                if e.loser == nil { fail("nimeni n-a rămas cu Păcălici") }
+                if let l = e.loser, e.players[l].hand.count != 1 { fail("Păcălici cu \(e.players[l].hand.count) cărți") }
+            }
+        }
+        return errors.isEmpty ? "PACALICI OK: \(games) partide, \(steps) trageri"
+                              : "PACALICI FAIL: \(games) partide\n" + errors.joined(separator: "\n")
     }
 
     private static func remiStress() -> String {

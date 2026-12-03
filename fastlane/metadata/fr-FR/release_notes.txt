@@ -1,4 +1,5 @@
-Nouveautés de la 2.4 :
-• Kems : réunissez quatre cartes identiques en échangeant avec la table et criez « Kems ! » en premier.
-• De 2 à 6 joueurs.
-• Le menu principal compte maintenant huit jeux.
+Nouveautés de la 2.5 :
+• Șeptică : à deux, trois ou quatre en équipes.
+• Păcălici (le Pouilleux) : formez des paires et videz votre main.
+• Război (la Bataille) : la carte la plus forte prend tout.
+• Le menu principal compte maintenant onze jeux.

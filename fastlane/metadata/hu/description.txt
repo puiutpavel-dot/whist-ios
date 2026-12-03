@@ -1,4 +1,4 @@
-Nyolc, Romániában kedvelt klasszikus egy alkalmazásban: Whist, lapkás römi (Remi etalat), Rentz, Macao, Canasta, Kems, Avioane és A vár (Castelul). A kártyajátékokat egyedül játszod a gép ellen, bármikor, internet nélkül; az Avioane-t online is, egy baráttal.
+Tizenegy, Romániában kedvelt klasszikus egy alkalmazásban: Whist, lapkás römi (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane és A vár (Castelul). A kártyajátékokat egyedül játszod a gép ellen, bármikor, internet nélkül; az Avioane-t online is, egy baráttal.
 
 WHIST
 • Pontosan bemondod az ütéseidet; az osztó nem zárhatja az összeget.
@@ -45,6 +45,11 @@ KEMS
 • Gyűjts négy egyforma lapot az asztalon lévő néggyel cserélve, és kiáltsd elsőként: „Kems!”.
 • Annyi lapot veszel el, amennyit akarsz, és ugyanannyit teszel le; ha mindenki passzol, négy új lap jön.
 • 2–6 játékos, 3 nehézségi szint, tanács minden körben.
+
+ȘEPTICĂ, PĂCĂLICI, RĂZBOI
+• Șeptică (Zsírozás): a hetesek ütnek, a tízesek és ászok pontot érnek; ketten, hárman vagy négyen csapatban, tanáccsal minden lapnál.
+• Păcălici (Fekete Péter): párosíts, és húzz rejtett lapokat a többiektől; akinél Păcălici marad, veszít.
+• Război (Háború): a nagyobb lap mindent visz, egyenlőnél háború jön; automata móddal.
 
 REKLÁM ÉS FIÓK NÉLKÜL
 Nincs adatgyűjtés. Nincs fogadás vagy pénz, sem valódi, sem virtuális.

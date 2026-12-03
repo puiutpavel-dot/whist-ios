@@ -1,4 +1,5 @@
-Neu in 2.4:
-• Kems: Sammle vier Gleiche durch Tauschen mit dem Tisch und rufe zuerst „Kems!“.
-• Für 2 bis 6 Spieler.
-• Das Hauptmenü hat jetzt acht Spiele.
+Neu in 2.5:
+• Șeptică: zu zweit, zu dritt oder zu viert im Team.
+• Păcălici (Schwarzer Peter): Paare bilden und Karten loswerden.
+• Război (Krieg): Die höhere Karte nimmt alle.
+• Das Hauptmenü hat jetzt elf Spiele.

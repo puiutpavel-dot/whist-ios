@@ -1,4 +1,4 @@
-Eight classics loved in Romania in one app: Whist, tile Rummy (Remi etalat), Rentz, Macao, Canasta, Kems, Avioane and Castelul (The Castle). Play the card games solo against the computer, anytime, offline; play Avioane online with a friend too.
+Eleven classics loved in Romania in one app: Whist, tile Rummy (Remi etalat), Rentz, Macao, Canasta, Kems, Șeptică, Păcălici, Război, Avioane and Castelul (The Castle). Play the card games solo against the computer, anytime, offline; play Avioane online with a friend too.
 
 WHIST
 • Bid exactly how many tricks you'll take; the dealer can't make the bids add up.
@@ -45,6 +45,11 @@ KEMS
 • Collect four of a kind by swapping with the four cards on the table, and be first to shout “Kems!”.
 • Take as many cards as you like and put the same number down; when everyone passes, four new cards arrive.
 • 2–6 players, opponents on 3 levels, a tip every turn.
+
+ȘEPTICĂ, PĂCĂLICI, RĂZBOI
+• Șeptică: sevens cut, tens and aces score; for two, three or four in teams, with a tip on every card.
+• Păcălici (Old Maid): make pairs and draw unseen cards from the others; whoever keeps Păcălici loses.
+• Război (War): the higher card takes them all, and a tie means war; with an auto mode.
 
 NO ADS, NO ACCOUNT
 No data collected. No betting or money, real or virtual.
