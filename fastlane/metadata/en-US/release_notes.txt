@@ -1,4 +1,3 @@
-New in 2.6 — a new game:
-• Wall Breaker: fire footballs at a wall of numbered bricks.
-• 23 levels, one for every finals tournament from 1930 to 2026.
-• After each win you learn how that edition's final ended.
+New in 2.7 — two new games:
+• Tic-tac-toe: against the computer on three levels, or two players on one phone.
+• Mill (Nine Men's Morris): nine pieces each, line up three and take one of your opponent's.

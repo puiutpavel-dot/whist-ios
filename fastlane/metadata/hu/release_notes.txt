@@ -1,4 +1,3 @@
-Újdonságok a 2.6-ban — egy új játék:
-• Faltörő: lődd a labdákat a számozott téglákból álló falra.
-• 23 pálya, egy minden döntő tornához 1930-tól 2026-ig.
-• Minden győzelem után megtudod, hogyan végződött a torna döntője.
+Újdonságok a 2.7-ben — két új játék:
+• Amőba: a gép ellen három szinten, vagy ketten egy telefonon.
+• Malom: kilenc bábu, három egy sorban, és levehetsz egyet az ellenféltől.

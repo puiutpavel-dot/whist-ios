@@ -1,4 +1,3 @@
-Novedades de la 2.6 — un juego nuevo:
-• Rompe el muro: dispara balones contra un muro de ladrillos numerados.
-• 23 niveles, uno por cada fase final de 1930 a 2026.
-• Tras cada victoria descubres cómo acabó la final de esa edición.
+Novedades de la 2.7 — dos juegos nuevos:
+• Tres en raya: contra el ordenador en tres niveles, o dos jugadores en el mismo teléfono.
+• Molino: nueve fichas, alinea tres y quita una al rival.

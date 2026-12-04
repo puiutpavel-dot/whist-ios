@@ -1,4 +1,3 @@
-Nouveautés de la 2.6 — un nouveau jeu :
-• Casse-mur : tirez des ballons sur un mur de briques numérotées.
-• 23 niveaux, un pour chaque phase finale de 1930 à 2026.
-• Après chaque victoire, découvrez l'issue de la finale de l'édition.
+Nouveautés de la 2.7 — deux nouveaux jeux :
+• Morpion : contre l'ordinateur sur trois niveaux, ou à deux sur le même téléphone.
+• Moulin : neuf pions, alignez-en trois et prenez un pion adverse.
