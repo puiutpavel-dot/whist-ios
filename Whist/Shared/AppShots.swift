@@ -3,7 +3,7 @@ import SwiftUI
 /// Capturile din App Store (`-shot N -AppleLanguages "(de)"`) și testul de anduranță (`-stress`).
 /// 1 meniul · 2 Whist: licitația cu sfat · 3 Whist: levată · 4 Remi: masa · 5 Remi: etalare sugerată
 /// 6 Renț: alegerea jocului · 7 Renț: levată la Dame · 8 Renț: rândurile din Renț
-/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică
+/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică · 33 Sparge zidul · 34 meniul Sparge zidul
 @MainActor
 enum AppShots {
     static var shot: Int? { WhistShots.shot }
@@ -50,6 +50,8 @@ enum AppShots {
         case 30: S66GameView(engine: s66Engine())
         case 31: CruceGameView(engine: cruceEngine(bidding: true))
         case 32: GoldenGoalRootView()           // meciul zilei, luat de pe internet
+        case 33: WallGameView(level: 9, seed: 1974, aim: 1.15)   // Sparge zidul: țintire
+        case 34: WallMenuView()                 // doar pentru verificări
         default: HubView()
         }
     }
@@ -250,7 +252,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -514,6 +516,32 @@ enum AppShots {
         }
         return errors.isEmpty ? "SEPTICA OK: \(games) partide, \(hands) runde (\(draws) egale), \(steps) pași"
                               : "SEPTICA FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    /// Sparge zidul: un robot trage la întâmplare; fiecare salvă și fiecare partidă trebuie să se termine.
+    private static func wallStress() -> String {
+        var games = 0, won = 0, shots = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        for level in [0, 6, 12, 18, WallEngine.levelCount - 1] {
+            for k in 0..<2 {
+                let e = WallEngine(level: level, seed: UInt64(level * 10 + k + 1))
+                var rng = WallRandom(seed: UInt64(1000 + level * 10 + k))
+                let start = e.ballCount
+                while e.phase == .aiming, e.shots < 300 {
+                    e.shoot(angle: Double.random(in: 0.35...(Double.pi - 0.35), using: &rng))
+                    if !e.finishTurn() { fail("salvă neterminată: nivelul \(level)"); break }
+                }
+                games += 1; shots += e.shots
+                if e.phase == .won { won += 1 }
+                else if e.phase != .lost { fail("partidă neterminată: nivelul \(level), faza \(e.phase)") }
+                if e.phase == .won, e.stars < 1 { fail("fără stele la victorie: nivelul \(level)") }
+                if e.ballCount < start { fail("mingi pierdute: nivelul \(level)") }
+                if e.wavesSpawned > e.totalWaves { fail("prea multe rânduri: nivelul \(level)") }
+            }
+        }
+        return errors.isEmpty ? "ZIDUL OK: \(games) partide, \(won) câștigate, \(shots) salve"
+                              : "ZIDUL FAIL: \(games) partide\n" + errors.joined(separator: "\n")
     }
 
     private static func razboiStress() -> String {

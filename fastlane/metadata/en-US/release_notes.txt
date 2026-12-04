@@ -1,6 +1,4 @@
-New in 2.5 — six new games:
-• Șeptică and Cruce, for two or in teams.
-• Tabinet and 66 (Sixty-six).
-• Păcălici (Old Maid) and Război (War), for the little ones.
-• The main menu now has fourteen games.
-• Golden Goal: one real match a day and 15 steps to a million points.
+New in 2.6 — a new game:
+• Wall Breaker: fire footballs at a wall of numbered bricks.
+• 23 levels, one for every finals tournament from 1930 to 2026.
+• After each win you learn how that edition's final ended.

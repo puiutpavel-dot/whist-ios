@@ -1,6 +1,4 @@
-Novità della 2.5 — sei nuovi giochi:
-• Șeptică e Cruce, in due o a coppie.
-• Tabinet e 66 (Sessantasei).
-• Păcălici (l'Asino) e Război (la Guerra), per i più piccoli.
-• Il menu principale ora ha quattordici giochi.
-• Golden Goal: una partita vera al giorno e 15 gradini fino al milione.
+Novità della 2.6 — un nuovo gioco:
+• Rompi il muro: tira i palloni contro un muro di mattoni numerati.
+• 23 livelli, uno per ogni fase finale dal 1930 al 2026.
+• Dopo ogni vittoria scopri com'è finita la finale di quell'edizione.

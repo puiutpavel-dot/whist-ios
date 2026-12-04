@@ -1,6 +1,4 @@
-Újdonságok a 2.5-ben — hat új játék:
-• Șeptică és Cruce, ketten vagy csapatban.
-• Tabinet és 66 (Hatvanhat).
-• Păcălici (Fekete Péter) és Război (Háború) a kicsiknek.
-• A főmenüben most tizennégy játék van.
-• Golden Goal: napi egy valódi meccs és 15 lépcső a millióig.
+Újdonságok a 2.6-ban — egy új játék:
+• Faltörő: lődd a labdákat a számozott téglákból álló falra.
+• 23 pálya, egy minden döntő tornához 1930-tól 2026-ig.
+• Minden győzelem után megtudod, hogyan végződött a torna döntője.
