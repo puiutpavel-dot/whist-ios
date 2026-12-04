@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Trimite la App Review
+      - name: Starea versiunilor (doar citire)
         run: |
           pip install -q pyjwt cryptography
-          python scripts/asc_submit.py
+          python scripts/asc_status.py   # doar citire, pe branch-ul temporar stare-asc
