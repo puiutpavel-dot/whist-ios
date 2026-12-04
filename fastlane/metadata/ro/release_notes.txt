@@ -1,6 +1,4 @@
-Noutăți în 2.5 — șase jocuri noi:
-• Șeptică și Cruce, în doi sau pe echipe.
-• Tabinet și 66.
-• Păcălici și Război, pentru cei mici.
-• Meniul principal are acum paisprezece jocuri.
-• Golden Goal: un meci real pe zi și 15 trepte până la un milion de puncte.
+Noutăți în 2.6 — un joc nou:
+• Sparge zidul: tragi cu mingile într-un zid de cărămizi numerotate.
+• 23 de niveluri, câte unul pentru fiecare turneu final din 1930 până în 2026.
+• După fiecare victorie afli cum s-a terminat finala ediției.
