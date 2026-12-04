@@ -3,7 +3,7 @@ import SwiftUI
 /// Capturile din App Store (`-shot N -AppleLanguages "(de)"`) și testul de anduranță (`-stress`).
 /// 1 meniul · 2 Whist: licitația cu sfat · 3 Whist: levată · 4 Remi: masa · 5 Remi: etalare sugerată
 /// 6 Renț: alegerea jocului · 7 Renț: levată la Dame · 8 Renț: rândurile din Renț
-/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică · 33 Sparge zidul · 34 meniul Sparge zidul
+/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică · 33 Sparge zidul · 34 meniul Sparge zidul · 35 X și 0 · 36 meniul X și 0 · 37 Țintar · 38 meniul Țintar
 @MainActor
 enum AppShots {
     static var shot: Int? { WhistShots.shot }
@@ -52,6 +52,10 @@ enum AppShots {
         case 32: GoldenGoalRootView()           // meciul zilei, luat de pe internet
         case 33: WallGameView(level: 9, seed: 1974, aim: 1.15)   // Sparge zidul: țintire
         case 34: WallMenuView()                 // doar pentru verificări
+        case 35: XOGameView(engine: XOEngine.demo())   // X și 0: mijloc de rundă
+        case 36: XOMenuView()                   // doar pentru verificări
+        case 37: TintarGameView(engine: TintarEngine.demo())   // Țintar: mijloc de partidă
+        case 38: TintarMenuView()               // doar pentru verificări
         default: HubView()
         }
     }
@@ -252,7 +256,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress(), xoStress(), tintarStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -516,6 +520,71 @@ enum AppShots {
         }
         return errors.isEmpty ? "SEPTICA OK: \(games) partide, \(hands) runde (\(draws) egale), \(steps) pași"
                               : "SEPTICA FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    /// Țintar: roboți de niveluri diferite joacă între ei; fiecare partidă trebuie să se termine cu reguli respectate.
+    private static func tintarStress() -> String {
+        var games = 0, plies = 0, draws = 0, hardWins = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        var rng = WallRandom(seed: 24)
+        // (nivelul albului, nivelul roșului, câte partide)
+        for (a, b, count) in [(0, 0, 20), (1, 0, 10), (1, 1, 10), (2, 0, 2)] {
+            for _ in 0..<count {
+                var s = TintarState()
+                var n = 0
+                while s.outcome == .ongoing, n < 3000 {
+                    let legal = s.legal()
+                    guard let m = TintarBot.choose(s, level: s.turn == 0 ? a : b, using: &rng), legal.contains(m) else {
+                        fail("mutare greșită la \(a)-\(b), tura \(s.plies)"); break
+                    }
+                    s.apply(m)
+                    n += 1
+                    for p in 0...1 where s.hand[p] < 0 || s.total(p) > 9 { fail("număr greșit de piese: jucătorul \(p)") }
+                    if s.board.contains(where: { $0 < -1 || $0 > 1 }) { fail("tablă stricată") }
+                }
+                games += 1; plies += s.plies
+                switch s.outcome {
+                case .ongoing: fail("partidă neterminată la \(a)-\(b) după \(n) mutări")
+                case .draw: draws += 1
+                case .win(let w):
+                    if a == 2, w == 0 { hardWins += 1 }
+                    if s.hand[1 - w] == 0, s.count(1 - w) >= 3, !s.legal().isEmpty { fail("câștigător fără motiv") }
+                }
+            }
+        }
+        return errors.isEmpty ? "TINTAR OK: \(games) partide, \(plies) ture, \(draws) remize, nivelul greu a câștigat \(hardWins) din 2"
+                              : "TINTAR FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    /// X și 0: robotul de la fiecare nivel joacă împotriva unor mutări la întâmplare; cel greu nu are voie să piardă.
+    private static func xoStress() -> String {
+        var games = 0, botWins = 0, draws = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        var rng = WallRandom(seed: 2026)
+        for level in 0...2 {
+            for g in 0..<300 {
+                var b = [XOMark?](repeating: nil, count: 9)
+                var turn: XOMark = g % 2 == 0 ? .x : .o
+                var n = 0
+                while !XORules.isOver(b) {
+                    let m = turn == .o ? XOBot.move(b, as: .o, level: level, using: &rng)
+                                       : XORules.empty(b).randomElement(using: &rng)
+                    guard let m, b[m] == nil else { fail("mutare greșită: nivelul \(level)"); break }
+                    b[m] = turn
+                    turn = turn.other
+                    n += 1
+                    if n > 9 { fail("prea multe mutări: nivelul \(level)"); break }
+                }
+                games += 1
+                let w = XORules.winner(b)?.mark
+                if w == .o { botWins += 1 } else if w == nil { draws += 1 }
+                if level == 2, w == .x { fail("robotul greu a pierdut o rundă") }
+            }
+        }
+        return errors.isEmpty ? "X SI 0 OK: \(games) runde, \(botWins) câștigate de robot, \(draws) remize"
+                              : "X SI 0 FAIL: \(games) runde\n" + errors.joined(separator: "\n")
     }
 
     /// Sparge zidul: un robot trage la întâmplare; fiecare salvă și fiecare partidă trebuie să se termine.

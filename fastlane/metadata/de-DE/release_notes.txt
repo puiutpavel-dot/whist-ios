@@ -1,4 +1,3 @@
-Neu in 2.6 – ein neues Spiel:
-• Mauerbrecher: Schieß Bälle auf eine Mauer aus nummerierten Steinen.
-• 23 Level, eines für jede Endrunde von 1930 bis 2026.
-• Nach jedem Sieg erfährst du, wie das Finale des Turniers ausging.
+Neu in 2.7 – zwei neue Spiele:
+• Tic-Tac-Toe: gegen den Computer auf drei Stufen oder zu zweit an einem Handy.
+• Mühle: neun Steine, drei in einer Reihe, und du nimmst einen gegnerischen Stein.

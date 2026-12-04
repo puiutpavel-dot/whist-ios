@@ -31,7 +31,7 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul
+    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul, xo, tintar
     var id: String { rawValue }
 }
 
@@ -90,6 +90,8 @@ struct HubView: View {
                     case .kems: KemsMenuView()
                     case .goldengoal: GoldenGoalRootView()
                     case .zidul: WallMenuView()
+                    case .xo: XOMenuView()
+                    case .tintar: TintarMenuView()
                     case .cruce: CruceMenuView()
                     case .tabinet: TabinetMenuView()
                     case .s66: S66MenuView()
@@ -129,6 +131,8 @@ private struct GameTile: View {
         case .kems: return Theme.kemsGradient
         case .goldengoal: return Theme.goldenGoalGradient
         case .zidul: return Theme.wallGradient
+        case .xo: return Theme.xoGradient
+        case .tintar: return Theme.tintarGradient
         case .cruce: return Theme.cruceGradient
         case .tabinet: return Theme.tabinetGradient
         case .s66: return Theme.s66Gradient
@@ -149,6 +153,8 @@ private struct GameTile: View {
         case .kems: return "KEMS"
         case .goldengoal: return "GOLDEN GOAL"
         case .zidul: return L("wb.title")
+        case .xo: return L("xo.title")
+        case .tintar: return L("tn.title")
         case .cruce: return L("u.title")
         case .tabinet: return L("t.title")
         case .s66: return "66"
@@ -162,7 +168,7 @@ private struct GameTile: View {
         switch game {
         case .whist, .rentz: return "3–6"
         case .remi: return "2–4"
-        case .avioane: return "1–2"
+        case .avioane, .xo, .tintar: return "1–2"
         case .castel, .macao, .canasta, .septica, .razboi, .pacalici, .tabinet: return "2–4"
         case .cruce: return "4"
         case .s66: return "2"
@@ -262,6 +268,10 @@ private struct GameTile: View {
             GoldenGoalArt(size: 84).offset(x: -18, y: 14)
         case .zidul:
             WallArt(cell: 28).offset(x: -10, y: 14)
+        case .xo:
+            XOArt(cell: 40).offset(x: -12, y: 12)
+        case .tintar:
+            TintarArt(size: 132).offset(x: -8, y: 6)
         case .kems:
             KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:

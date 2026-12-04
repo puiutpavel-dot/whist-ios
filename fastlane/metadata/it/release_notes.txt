@@ -1,4 +1,3 @@
-Novità della 2.6 — un nuovo gioco:
-• Rompi il muro: tira i palloni contro un muro di mattoni numerati.
-• 23 livelli, uno per ogni fase finale dal 1930 al 2026.
-• Dopo ogni vittoria scopri com'è finita la finale di quell'edizione.
+Novità della 2.7 — due nuovi giochi:
+• Tris: contro il computer su tre livelli, o in due sullo stesso telefono.
+• Mulino: nove pedine, tre in fila e ne togli una all'avversario.

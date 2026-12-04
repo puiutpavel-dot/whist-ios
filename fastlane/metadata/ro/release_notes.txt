@@ -1,4 +1,3 @@
-Noutăți în 2.6 — un joc nou:
-• Sparge zidul: tragi cu mingile într-un zid de cărămizi numerotate.
-• 23 de niveluri, câte unul pentru fiecare turneu final din 1930 până în 2026.
-• După fiecare victorie afli cum s-a terminat finala ediției.
+Noutăți în 2.7 — două jocuri noi:
+• X și 0: cu calculatorul, pe trei niveluri, sau în doi pe același telefon.
+• Țintar (Moară): nouă piese, trei în linie și iei o piesă adversarului.
