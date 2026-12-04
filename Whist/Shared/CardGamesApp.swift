@@ -261,7 +261,7 @@ private struct GameTile: View {
         case .goldengoal:
             GoldenGoalArt(size: 84).offset(x: -18, y: 14)
         case .zidul:
-            WallArt(cell: 28).offset(x: -8, y: 10)
+            WallArt(cell: 28).offset(x: -10, y: 14)
         case .kems:
             KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:

@@ -143,9 +143,9 @@ struct WallMenuView: View {
                     ZStack(alignment: .bottomLeading) {
                         RoundedRectangle(cornerRadius: 26, style: .continuous)
                             .fill(LinearGradient(colors: Theme.wallGradient, startPoint: .topTrailing, endPoint: .bottomLeading))
-                        WallArt(cell: 30)
+                        WallArt(cell: 26)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                            .padding(.trailing, 24).padding(.top, 24)
+                            .padding(.trailing, 28).padding(.top, 32)
                         VStack(alignment: .leading, spacing: 6) {
                             GoldTag(text: L("w.menu.new.tag"))
                             Text(verbatim: L("wb.title")).font(Theme.display(54)).foregroundStyle(.white)
@@ -282,11 +282,13 @@ struct WallArt: View {
                     }
                 }
             }
+            // mingea, pe rândul de sub zid
             Image(systemName: "soccerball")
-                .font(.system(size: cell * 0.9, weight: .bold))
+                .font(.system(size: cell * 0.8, weight: .bold))
                 .foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.4), radius: 4, y: 2)
-                .padding(.trailing, cell * 1.6).padding(.top, 6)
+                .frame(width: cell, height: cell)
+                .padding(.trailing, cell + 3)
         }
         .rotationEffect(.degrees(-6))
     }
