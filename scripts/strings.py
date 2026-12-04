@@ -21,6 +21,7 @@ from strings_trick import TRICK  # noqa: E402
 from strings_goldengoal import GG  # noqa: E402
 from strings_wall import WB  # noqa: E402
 from strings_xo import XO  # noqa: E402
+from strings_tintar import TN  # noqa: E402
 
 LANGS = ["ro", "en", "de", "fr", "it", "es", "hu"]
 
@@ -704,7 +705,7 @@ S = {
 
 
 def main():
-    for extra in (W, R, H, C, M, K, Q, SIMPLE, TRICK, GG, WB, XO):
+    for extra in (W, R, H, C, M, K, Q, SIMPLE, TRICK, GG, WB, XO, TN):
         dup = set(extra) & set(S)
         assert not dup, dup
         S.update(extra)
