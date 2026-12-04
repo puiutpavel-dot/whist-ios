@@ -1,0 +1,456 @@
+import Foundation
+
+/// „Sparge zidul” — joc de îndemânare cu mingi și cărămizi, câte un nivel pentru fiecare turneu final
+/// de fotbal din 1930 până în 2026. Tragi o salvă de mingi, fiecare lovitură scade un punct din cărămidă,
+/// iar după fiecare salvă zidul coboară un rând. Câștigi când ai spart tot zidul; pierzi dacă ajunge jos.
+///
+/// Motorul e separat de ecran: lucrează în „unități de teren” (o cărămidă = 1 × 1) și nu știe de SwiftUI,
+/// ca să poată fi rulat și de testul de anduranță.
+
+// MARK: - Edițiile (date istorice)
+
+struct WallEdition {
+    enum Extra { case none, extraTime, penalties(String), finalGroup }
+
+    let year: Int
+    /// Coduri de țară ISO (sau ENG / FRG / TCH pentru echipele fără cod de țară actual).
+    let hosts: [String]
+    let champion: String
+    let runnerUp: String
+    let score: String
+    let extra: Extra
+
+    static let all: [WallEdition] = [
+        WallEdition(year: 1930, hosts: ["UY"], champion: "UY", runnerUp: "AR", score: "4–2", extra: .none),
+        WallEdition(year: 1934, hosts: ["IT"], champion: "IT", runnerUp: "TCH", score: "2–1", extra: .extraTime),
+        WallEdition(year: 1938, hosts: ["FR"], champion: "IT", runnerUp: "HU", score: "4–2", extra: .none),
+        WallEdition(year: 1950, hosts: ["BR"], champion: "UY", runnerUp: "BR", score: "2–1", extra: .finalGroup),
+        WallEdition(year: 1954, hosts: ["CH"], champion: "FRG", runnerUp: "HU", score: "3–2", extra: .none),
+        WallEdition(year: 1958, hosts: ["SE"], champion: "BR", runnerUp: "SE", score: "5–2", extra: .none),
+        WallEdition(year: 1962, hosts: ["CL"], champion: "BR", runnerUp: "TCH", score: "3–1", extra: .none),
+        WallEdition(year: 1966, hosts: ["ENG"], champion: "ENG", runnerUp: "FRG", score: "4–2", extra: .extraTime),
+        WallEdition(year: 1970, hosts: ["MX"], champion: "BR", runnerUp: "IT", score: "4–1", extra: .none),
+        WallEdition(year: 1974, hosts: ["FRG"], champion: "FRG", runnerUp: "NL", score: "2–1", extra: .none),
+        WallEdition(year: 1978, hosts: ["AR"], champion: "AR", runnerUp: "NL", score: "3–1", extra: .extraTime),
+        WallEdition(year: 1982, hosts: ["ES"], champion: "IT", runnerUp: "FRG", score: "3–1", extra: .none),
+        WallEdition(year: 1986, hosts: ["MX"], champion: "AR", runnerUp: "FRG", score: "3–2", extra: .none),
+        WallEdition(year: 1990, hosts: ["IT"], champion: "FRG", runnerUp: "AR", score: "1–0", extra: .none),
+        WallEdition(year: 1994, hosts: ["US"], champion: "BR", runnerUp: "IT", score: "0–0", extra: .penalties("3–2")),
+        WallEdition(year: 1998, hosts: ["FR"], champion: "FR", runnerUp: "BR", score: "3–0", extra: .none),
+        WallEdition(year: 2002, hosts: ["KR", "JP"], champion: "BR", runnerUp: "DE", score: "2–0", extra: .none),
+        WallEdition(year: 2006, hosts: ["DE"], champion: "IT", runnerUp: "FR", score: "1–1", extra: .penalties("5–3")),
+        WallEdition(year: 2010, hosts: ["ZA"], champion: "ES", runnerUp: "NL", score: "1–0", extra: .extraTime),
+        WallEdition(year: 2014, hosts: ["BR"], champion: "DE", runnerUp: "AR", score: "1–0", extra: .extraTime),
+        WallEdition(year: 2018, hosts: ["RU"], champion: "FR", runnerUp: "HR", score: "4–2", extra: .none),
+        WallEdition(year: 2022, hosts: ["QA"], champion: "AR", runnerUp: "FR", score: "3–3", extra: .penalties("4–2")),
+        WallEdition(year: 2026, hosts: ["CA", "MX", "US"], champion: "ES", runnerUp: "AR", score: "1–0", extra: .extraTime),
+    ]
+}
+
+// MARK: - Piesele de pe teren
+
+struct WallBlock: Identifiable {
+    enum Kind { case brick, keeper, extraBall }
+    let id: Int
+    var col: Int
+    var row: Int
+    var hp: Int
+    let maxHp: Int
+    let kind: Kind
+    /// Momentul ultimei lovituri (timpul motorului), pentru licărirea de pe ecran.
+    var hitAt: Double = -10
+}
+
+struct WallBall {
+    var x: Double
+    var y: Double
+    var vx: Double
+    var vy: Double
+    var active: Bool
+}
+
+struct WallBurst: Identifiable {
+    let id: Int
+    let x: Double
+    let y: Double
+    let at: Double
+    let gold: Bool
+}
+
+/// Generator simplu cu sămânță, ca nivelurile din capturi și din test să fie mereu aceleași.
+struct WallRandom: RandomNumberGenerator {
+    private var state: UInt64
+    init(seed: UInt64) { state = seed == 0 ? 0x9E37_79B9_7F4A_7C15 : seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+}
+
+// MARK: - Motorul
+
+final class WallEngine {
+    enum Phase: Equatable { case aiming, flying, won, lost }
+
+    // Terenul, în unități (o cărămidă = 1 × 1)
+    static let cols = 7
+    static let rows = 9
+    static let width = Double(cols)
+    /// Linia de pe care pleacă și pe care aterizează mingile.
+    static let launchY = Double(rows) + 0.55
+    static let height = Double(rows) + 1.0
+    static let radius = 0.17
+    static let speed = 15.0
+    static let step = 1.0 / 120.0
+    static let launchGap = 0.075
+    /// Unghiul minim față de orizontală, ca mingea să nu rămână la nesfârșit între pereți.
+    static let minAngle = 0.16
+    static let levelCount = WallEdition.all.count
+
+    let level: Int
+    let edition: WallEdition
+    let totalWaves: Int
+
+    private(set) var phase: Phase = .aiming
+    private(set) var blocks: [WallBlock] = []
+    private(set) var balls: [WallBall] = []
+    private(set) var bursts: [WallBurst] = []
+    private(set) var launcherX = WallEngine.width / 2
+    private(set) var ballCount: Int
+    private(set) var wavesSpawned = 0
+    private(set) var shots = 0
+    private(set) var bricksBroken = 0
+    /// Cel mai de jos rând atins de zid (pentru stele).
+    private(set) var lowestRow = 0
+    private(set) var time = 0.0
+    /// Câte mingi mai sunt de lansat în salva curentă.
+    private(set) var toLaunch = 0
+
+    private var rng: WallRandom
+    private var nextId = 1
+    private var pendingBalls = 0
+    private var aimX = 0.0
+    private var aimY = -1.0
+    private var launchClock = 0.0
+    private var turnClock = 0.0
+    private var landedX: Double?
+    private var carry = 0.0
+    /// Indexul cărămizii din fiecare căsuță (-1 = liber), refăcut când se schimbă zidul.
+    private var grid = [Int](repeating: -1, count: WallEngine.cols * WallEngine.rows)
+
+    init(level: Int, seed: UInt64? = nil) {
+        let l = max(0, min(WallEngine.levelCount - 1, level))
+        self.level = l
+        edition = WallEdition.all[l]
+        totalWaves = WallEngine.waves(for: l)
+        ballCount = WallEngine.startBalls(for: l)
+        rng = WallRandom(seed: seed ?? UInt64.random(in: 1...UInt64.max))
+        // zidul pornește cu trei rânduri
+        for _ in 0..<3 { descend() }
+    }
+
+    // MARK: Dificultate
+
+    static func waves(for level: Int) -> Int { 8 + level / 2 }
+    static func startBalls(for level: Int) -> Int { 5 + level * 2 }
+
+    /// Stelele câștigate: cu cât zidul a coborât mai puțin, cu atât mai multe.
+    var stars: Int {
+        guard phase == .won else { return 0 }
+        if lowestRow <= WallEngine.rows - 4 { return 3 }
+        if lowestRow <= WallEngine.rows - 3 { return 2 }
+        return 1
+    }
+
+    var bricksLeft: Int { blocks.reduce(0) { $0 + ($1.kind == .extraBall ? 0 : 1) } }
+    var wavesLeft: Int { totalWaves - wavesSpawned }
+    /// Mingile pe care le vei avea la salva următoare.
+    var nextBallCount: Int { ballCount + pendingBalls }
+
+    // MARK: Comenzi
+
+    /// Unghiul de tragere pentru un punct atins pe teren (nil dacă punctul e sub linia de lansare).
+    func angle(toward x: Double, _ y: Double) -> Double? {
+        let dx = x - launcherX
+        let dy = WallEngine.launchY - y
+        guard dy > 0.05 || abs(dx) > 0.05 else { return nil }
+        return WallEngine.clamp(angle: atan2(max(dy, 0.0001), dx))
+    }
+
+    static func clamp(angle: Double) -> Double {
+        min(Double.pi - minAngle, max(minAngle, angle))
+    }
+
+    /// Lansează salva. `angle` e măsurat de la orizontală (0 = spre dreapta, π/2 = drept în sus).
+    func shoot(angle: Double) {
+        guard phase == .aiming else { return }
+        let a = WallEngine.clamp(angle: angle)
+        aimX = cos(a)
+        aimY = -sin(a)
+        toLaunch = ballCount
+        balls.removeAll(keepingCapacity: true)
+        launchClock = WallEngine.launchGap
+        turnClock = 0
+        landedX = nil
+        shots += 1
+        phase = .flying
+    }
+
+    /// Avansează jocul cu `dt` secunde (în pași ficși, ca fizica să nu depindă de numărul de cadre).
+    func advance(_ dt: Double) {
+        guard phase == .flying else {
+            time += dt
+            trimBursts()
+            return
+        }
+        carry += min(dt, 0.25)
+        while carry >= WallEngine.step, phase == .flying {
+            carry -= WallEngine.step
+            tick()
+        }
+        trimBursts()
+    }
+
+    /// Duce salva curentă până la capăt, fără animație (test de anduranță).
+    func finishTurn(maxSteps: Int = 200_000) -> Bool {
+        var n = 0
+        while phase == .flying {
+            tick()
+            n += 1
+            if n >= maxSteps { return false }
+        }
+        return true
+    }
+
+    // MARK: Un pas de fizică
+
+    private func tick() {
+        let dt = WallEngine.step
+        time += dt
+        turnClock += dt
+
+        if toLaunch > 0 {
+            launchClock += dt
+            if launchClock >= WallEngine.launchGap {
+                launchClock = 0
+                toLaunch -= 1
+                balls.append(WallBall(x: launcherX, y: WallEngine.launchY - WallEngine.radius,
+                                      vx: aimX * WallEngine.speed, vy: aimY * WallEngine.speed, active: true))
+            }
+        }
+
+        // după 14 secunde mingile sunt trase ușor în jos, ca salva să se termine sigur
+        let pull = turnClock > 14 ? 10.0 * dt : 0
+        let r = WallEngine.radius
+        var anyActive = false
+
+        for i in balls.indices where balls[i].active {
+            var b = balls[i]
+            if pull > 0 { b.vy = min(b.vy + pull, WallEngine.speed * 1.2) }
+            b.x += b.vx * dt
+            b.y += b.vy * dt
+
+            if b.x < r { b.x = r; b.vx = abs(b.vx) }
+            if b.x > WallEngine.width - r { b.x = WallEngine.width - r; b.vx = -abs(b.vx) }
+            if b.y < r { b.y = r; b.vy = abs(b.vy) }
+
+            if b.y >= WallEngine.launchY - r, b.vy > 0 {
+                b.active = false
+                b.y = WallEngine.launchY - r
+                if landedX == nil { landedX = min(WallEngine.width - 0.5, max(0.5, b.x)) }
+                balls[i] = b
+                continue
+            }
+
+            collide(&b)
+
+            // o minge aproape orizontală primește puțină înclinare
+            let minV = WallEngine.speed * 0.09
+            if abs(b.vy) < minV {
+                b.vy = b.vy < 0 ? -minV : minV
+            }
+            balls[i] = b
+            anyActive = true
+        }
+
+        if bricksLeft == 0, wavesLeft == 0 {
+            phase = .won
+            return
+        }
+        if toLaunch == 0, !anyActive { endTurn() }
+    }
+
+    /// Ciocnirea unei mingi cu cărămizile din căsuțele pe care le atinge.
+    private func collide(_ b: inout WallBall) {
+        let r = WallEngine.radius
+        let c0 = max(0, Int(floor(b.x - r))), c1 = min(WallEngine.cols - 1, Int(floor(b.x + r)))
+        let r0 = max(0, Int(floor(b.y - r))), r1 = min(WallEngine.rows - 1, Int(floor(b.y + r)))
+        guard c0 <= c1, r0 <= r1 else { return }
+        for row in r0...r1 {
+            for col in c0...c1 {
+                let idx = grid[row * WallEngine.cols + col]
+                guard idx >= 0 else { continue }
+                let block = blocks[idx]
+
+                if block.kind == .extraBall {
+                    let dx = b.x - (Double(col) + 0.5), dy = b.y - (Double(row) + 0.5)
+                    if dx * dx + dy * dy < (0.3 + r) * (0.3 + r) {
+                        pendingBalls += 1
+                        addBurst(x: Double(col) + 0.5, y: Double(row) + 0.5, gold: true)
+                        remove(at: idx)
+                        return
+                    }
+                    continue
+                }
+
+                let inset = 0.04
+                let left = Double(col) + inset, right = Double(col) + 1 - inset
+                let top = Double(row) + inset, bottom = Double(row) + 1 - inset
+                let px = min(right, max(left, b.x)), py = min(bottom, max(top, b.y))
+                var nx = b.x - px, ny = b.y - py
+                let d2 = nx * nx + ny * ny
+                guard d2 < r * r else { continue }
+
+                if d2 < 1e-9 {
+                    // centrul mingii e în cărămidă: o scoatem pe drumul cel mai scurt
+                    let toL = b.x - left, toR = right - b.x, toT = b.y - top, toB = bottom - b.y
+                    let m = min(toL, toR, toT, toB)
+                    if m == toL { b.x = left - r; b.vx = -abs(b.vx) }
+                    else if m == toR { b.x = right + r; b.vx = abs(b.vx) }
+                    else if m == toT { b.y = top - r; b.vy = -abs(b.vy) }
+                    else { b.y = bottom + r; b.vy = abs(b.vy) }
+                } else {
+                    let d = d2.squareRoot()
+                    nx /= d; ny /= d
+                    b.x += nx * (r - d)
+                    b.y += ny * (r - d)
+                    if abs(nx) > abs(ny) {
+                        b.vx = nx > 0 ? abs(b.vx) : -abs(b.vx)
+                    } else {
+                        b.vy = ny > 0 ? abs(b.vy) : -abs(b.vy)
+                    }
+                }
+
+                blocks[idx].hp -= 1
+                blocks[idx].hitAt = time
+                if blocks[idx].hp <= 0 {
+                    bricksBroken += 1
+                    addBurst(x: Double(col) + 0.5, y: Double(row) + 0.5, gold: block.kind == .keeper)
+                    remove(at: idx)
+                }
+                return
+            }
+        }
+    }
+
+    // MARK: Sfârșit de salvă
+
+    private func endTurn() {
+        balls.removeAll(keepingCapacity: true)
+        if let x = landedX { launcherX = x }
+        ballCount += pendingBalls
+        pendingBalls = 0
+        if bricksLeft == 0, wavesLeft == 0 {
+            phase = .won
+            return
+        }
+        descend()
+        if blocks.contains(where: { $0.kind != .extraBall && $0.row >= WallEngine.rows - 1 }) {
+            phase = .lost
+        } else {
+            phase = .aiming
+        }
+    }
+
+    /// Zidul coboară un rând și, dacă mai sunt rânduri de adus, apare unul nou sus.
+    private func descend() {
+        for i in blocks.indices { blocks[i].row += 1 }
+        // mingile-bonus care au ajuns jos se pierd
+        blocks.removeAll { $0.kind == .extraBall && $0.row >= WallEngine.rows - 1 }
+        if wavesSpawned < totalWaves { spawnRow() }
+        lowestRow = max(lowestRow, blocks.filter { $0.kind != .extraBall }.map(\.row).max() ?? 0)
+        rebuildGrid()
+    }
+
+    private func spawnRow() {
+        wavesSpawned += 1
+        let wave = wavesSpawned
+        let last = wave == totalWaves
+        let density = min(0.62, 0.42 + 0.012 * Double(level))
+        var filled = (0..<WallEngine.cols).map { _ in Double.random(in: 0..<1, using: &rng) < density }
+        if !filled.contains(true) { filled[Int.random(in: 0..<WallEngine.cols, using: &rng)] = true }
+        if !filled.contains(false) { filled[Int.random(in: 0..<WallEngine.cols, using: &rng)] = false }
+
+        // cărămizile cresc odată cu rândul și cu nivelul (valori alese prin simulare: primele niveluri iertătoare)
+        let base = max(1, Int(((0.45 + 0.008 * Double(level)) * Double(WallEngine.startBalls(for: level) + wave)).rounded()))
+        let taken = filled.indices.filter({ filled[$0] })
+        let keeperCol: Int? = last ? taken.randomElement(using: &rng) : nil
+        for col in 0..<WallEngine.cols where filled[col] {
+            let hp: Int
+            let kind: WallBlock.Kind
+            if col == keeperCol {
+                hp = base * 2
+                kind = .keeper
+            } else {
+                hp = max(1, Int((Double(base) * Double.random(in: 0.55...1.0, using: &rng)).rounded()))
+                kind = .brick
+            }
+            blocks.append(WallBlock(id: nextId, col: col, row: 1, hp: hp, maxHp: hp, kind: kind))
+            nextId += 1
+        }
+        // o minge în plus, într-o căsuță liberă (nu pe ultimul rând: n-ai mai avea când s-o folosești)
+        let free = filled.indices.filter({ !filled[$0] })
+        if !last, let col = free.randomElement(using: &rng) {
+            blocks.append(WallBlock(id: nextId, col: col, row: 1, hp: 1, maxHp: 1, kind: .extraBall))
+            nextId += 1
+        }
+    }
+
+    // MARK: Utilitare
+
+    private func remove(at index: Int) {
+        blocks.remove(at: index)
+        rebuildGrid()
+    }
+
+    private func rebuildGrid() {
+        for i in grid.indices { grid[i] = -1 }
+        for (i, b) in blocks.enumerated() where b.row >= 0 && b.row < WallEngine.rows {
+            grid[b.row * WallEngine.cols + b.col] = i
+        }
+    }
+
+    private func addBurst(x: Double, y: Double, gold: Bool) {
+        bursts.append(WallBurst(id: nextId, x: x, y: y, at: time, gold: gold))
+        nextId += 1
+    }
+
+    private func trimBursts() {
+        if !bursts.isEmpty { bursts.removeAll { time - $0.at > 0.5 } }
+    }
+}
+
+// MARK: - Progresul salvat
+
+enum WallProgress {
+    private static let key = "wall.stars"
+
+    static var stars: [Int] {
+        let saved = UserDefaults.standard.array(forKey: key) as? [Int] ?? []
+        return (0..<WallEngine.levelCount).map { $0 < saved.count ? saved[$0] : 0 }
+    }
+
+    static func record(level: Int, stars new: Int) {
+        var all = stars
+        guard all.indices.contains(level), new > all[level] else { return }
+        all[level] = new
+        UserDefaults.standard.set(all, forKey: key)
+    }
+
+    static func isUnlocked(_ level: Int, in stars: [Int]) -> Bool {
+        level == 0 || (stars.indices.contains(level - 1) && stars[level - 1] > 0)
+    }
+}
