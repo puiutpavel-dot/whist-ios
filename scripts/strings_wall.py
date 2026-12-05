@@ -98,3 +98,96 @@ WB = {
         "Ganas cuando todo el muro está roto y pierdes si un ladrillo llega a la línea roja. Consigues hasta tres estrellas: cuanto menos haya bajado el muro, más recibes. Cada victoria desbloquea la siguiente edición.",
         "Akkor nyersz, ha az egész falat áttörted, és veszítesz, ha egy tégla eléri a piros vonalat. Legfeljebb három csillagot kapsz: minél kevésbé jött le a fal, annál többet. Minden győzelem megnyitja a következő tornát."),
 }
+
+# ── Versiunea cu un nivel pentru fiecare meci ──────────────────────────────────────────────────────────────
+
+for _old in ("wb.fact.final", "wb.fact.group", "wb.fact.host"):
+    WB.pop(_old)
+
+# ultima propoziție din regula despre victorie: acum se deschide meciul următor, nu ediția următoare
+_END = (
+    ("Fiecare victorie deschide ediția următoare.", "Fiecare victorie deschide meciul următor din ediție; toate edițiile sunt deschise de la început."),
+    ("Every win unlocks the next edition.", "Every win unlocks the next match of that edition; all editions are open from the start."),
+    ("Jeder Sieg schaltet das nächste Turnier frei.", "Jeder Sieg schaltet das nächste Spiel des Turniers frei; alle Turniere sind von Anfang an offen."),
+    ("Chaque victoire débloque l'édition suivante.", "Chaque victoire débloque le match suivant de l'édition ; toutes les éditions sont ouvertes dès le départ."),
+    ("Ogni vittoria sblocca l'edizione successiva.", "Ogni vittoria sblocca la partita successiva dell'edizione; tutte le edizioni sono aperte fin dall'inizio."),
+    ("Cada victoria desbloquea la siguiente edición.", "Cada victoria desbloquea el siguiente partido de la edición; todas las ediciones están abiertas desde el principio."),
+    ("Minden győzelem megnyitja a következő tornát.", "Minden győzelem megnyitja a torna következő meccsét; minden torna kezdettől elérhető."),
+)
+assert all(old in text for (old, _), text in zip(_END, WB["wb.r.end.x"]))
+WB["wb.r.end.x"] = tuple(text.replace(old, new) for (old, new), text in zip(_END, WB["wb.r.end.x"]))
+
+WB.update({
+    "hub.zidul.desc": (
+        "Spargi zidul meci cu meci: peste 1.000 de meciuri ale turneelor finale, din 1930 până în 2026.",
+        "Break the wall match by match: over 1,000 finals-tournament matches from 1930 to 2026.",
+        "Brich die Mauer Spiel für Spiel: über 1.000 Endrunden-Spiele von 1930 bis 2026.",
+        "Cassez le mur match après match : plus de 1 000 matchs de phases finales, de 1930 à 2026.",
+        "Rompi il muro partita dopo partita: oltre 1.000 partite delle fasi finali dal 1930 al 2026.",
+        "Rompe el muro partido a partido: más de 1.000 partidos de fases finales de 1930 a 2026.",
+        "Törd át a falat meccsről meccsre: több mint 1000 döntő tornás mérkőzés 1930-tól 2026-ig."),
+    "wb.menu.tagline": (
+        "Fiecare meci e un nivel. Scorul urcă pe măsură ce spargi zidul.",
+        "Every match is a level. The score ticks up as you break the wall.",
+        "Jedes Spiel ist ein Level. Der Spielstand läuft mit, während du die Mauer brichst.",
+        "Chaque match est un niveau. Le score évolue à mesure que vous cassez le mur.",
+        "Ogni partita è un livello. Il punteggio avanza mentre abbatti il muro.",
+        "Cada partido es un nivel. El marcador avanza mientras rompes el muro.",
+        "Minden meccs egy pálya. Az eredmény úgy alakul, ahogy töröd a falat."),
+    "wb.menu.play": ("Joacă meciul", "Play the match", "Spiel starten", "Jouer le match", "Gioca la partita", "Jugar el partido", "Meccs indítása"),
+    "wb.stat.levels": ("Meciuri câștigate", "Matches won", "Gewonnene Spiele", "Matchs gagnés", "Partite vinte", "Partidos ganados", "Megnyert meccsek"),
+    "wb.next": ("Meciul următor", "Next match", "Nächstes Spiel", "Match suivant", "Partita successiva", "Siguiente partido", "Következő meccs"),
+    "wb.menu": ("Înapoi la meciuri", "Back to matches", "Zurück zu den Spielen", "Retour aux matchs", "Torna alle partite", "Volver a los partidos", "Vissza a meccsekhez"),
+    "wb.fulltime": ("Final de meci", "Full time", "Abpfiff", "Fin du match", "Fine partita", "Final del partido", "Vége"),
+    "wb.kickoff": (
+        "Meciul a început. Sparge zidul ca să treacă timpul.",
+        "Kick-off. Break the wall to run the clock.",
+        "Anpfiff. Brich die Mauer, damit die Uhr läuft.",
+        "Coup d'envoi. Cassez le mur pour faire tourner le chrono.",
+        "Calcio d'inizio. Abbatti il muro per far scorrere il tempo.",
+        "Saque inicial. Rompe el muro para que corra el reloj.",
+        "Kezdőrúgás. Törd a falat, hogy teljen az idő."),
+    "wb.ed.progress": (
+        "%1$ld din %2$ld meciuri câștigate", "%1$ld of %2$ld matches won", "%1$ld von %2$ld Spielen gewonnen",
+        "%1$ld matchs gagnés sur %2$ld", "%1$ld partite vinte su %2$ld", "%1$ld de %2$ld partidos ganados",
+        "Megnyert meccsek: %1$ld / %2$ld"),
+    "wb.stage.groups": ("Faza grupelor", "Group stage", "Gruppenphase", "Phase de groupes", "Fase a gironi", "Fase de grupos", "Csoportkör"),
+    "wb.stage.g": ("Grupa %@", "Group %@", "Gruppe %@", "Groupe %@", "Girone %@", "Grupo %@", "%@ csoport"),
+    "wb.stage.g2s": ("A doua fază a grupelor", "Second group stage", "Zweite Gruppenphase", "Deuxième phase de groupes", "Seconda fase a gironi", "Segunda fase de grupos", "Második csoportkör"),
+    "wb.stage.g2": ("Faza a doua · Grupa %@", "Second stage · Group %@", "Zweite Runde · Gruppe %@", "Deuxième phase · Groupe %@", "Seconda fase · Girone %@", "Segunda fase · Grupo %@", "Második kör · %@ csoport"),
+    "wb.stage.fr": ("Grupa finală", "Final group", "Finalrunde", "Poule finale", "Girone finale", "Liguilla final", "Döntő csoport"),
+    "wb.stage.r32": ("Șaisprezecimi", "Round of 32", "Sechzehntelfinale", "Seizièmes de finale", "Sedicesimi di finale", "Dieciseisavos de final", "Legjobb 32"),
+    "wb.stage.r16": ("Optimi", "Round of 16", "Achtelfinale", "Huitièmes de finale", "Ottavi di finale", "Octavos de final", "Nyolcaddöntő"),
+    "wb.stage.qf": ("Sferturi", "Quarter-finals", "Viertelfinale", "Quarts de finale", "Quarti di finale", "Cuartos de final", "Negyeddöntő"),
+    "wb.stage.sf": ("Semifinale", "Semi-finals", "Halbfinale", "Demi-finales", "Semifinali", "Semifinales", "Elődöntő"),
+    "wb.stage.p3": ("Finala mică", "Third-place match", "Spiel um Platz 3", "Match pour la 3e place", "Finale per il 3º posto", "Partido por el tercer puesto", "Bronzmérkőzés"),
+    "wb.stage.f": ("Finala", "Final", "Finale", "Finale", "Finale", "Final", "Döntő"),
+    "wb.stage.replay": ("%@ · rejucare", "%@ · replay", "%@ · Wiederholungsspiel", "%@ · match rejoué", "%@ · ripetizione", "%@ · desempate", "%@ · megismételt mérkőzés"),
+    "wb.team.sco": ("Scoția", "Scotland", "Schottland", "Écosse", "Scozia", "Escocia", "Skócia"),
+    "wb.team.wal": ("Țara Galilor", "Wales", "Wales", "Pays de Galles", "Galles", "Gales", "Wales"),
+    "wb.team.nir": ("Irlanda de Nord", "Northern Ireland", "Nordirland", "Irlande du Nord", "Irlanda del Nord", "Irlanda del Norte", "Észak-Írország"),
+    "wb.team.gdr": ("RDG", "East Germany", "DDR", "RDA", "Germania Est", "RDA", "NDK"),
+    "wb.team.urs": ("URSS", "Soviet Union", "Sowjetunion", "URSS", "URSS", "URSS", "Szovjetunió"),
+    "wb.team.yug": ("Iugoslavia", "Yugoslavia", "Jugoslawien", "Yougoslavie", "Jugoslavia", "Yugoslavia", "Jugoszlávia"),
+    "wb.team.zai": ("Zair", "Zaire", "Zaire", "Zaïre", "Zaire", "Zaire", "Zaire"),
+    "wb.team.dei": ("Indiile Olandeze de Est", "Dutch East Indies", "Niederländisch-Indien", "Indes néerlandaises", "Indie orientali olandesi", "Indias Orientales Neerlandesas", "Holland Kelet-India"),
+    "wb.team.scg": ("Serbia și Muntenegru", "Serbia and Montenegro", "Serbien und Montenegro", "Serbie-et-Monténégro", "Serbia e Montenegro", "Serbia y Montenegro", "Szerbia és Montenegró"),
+    "wb.r.match.t": ("Meciul", "The match", "Das Spiel", "Le match", "La partita", "El partido", "A meccs"),
+    "wb.r.match.x": (
+        "Fiecare nivel e un meci adevărat. Cu cât spargi mai mult din zid, cu atât trece timpul de joc, iar golurile apar pe tabelă la minutul lor. Scorul final îl vezi când ai spart tot zidul.",
+        "Every level is a real match. The more of the wall you break, the further the match clock runs, and the goals appear on the scoreboard at their minute. You see the final score once the whole wall is down.",
+        "Jedes Level ist ein echtes Spiel. Je mehr Mauer du brichst, desto weiter läuft die Spieluhr, und die Tore erscheinen zu ihrer Minute auf der Anzeigetafel. Das Endergebnis siehst du, wenn die ganze Mauer weg ist.",
+        "Chaque niveau est un vrai match. Plus vous cassez le mur, plus le chrono avance, et les buts s'affichent à leur minute. Le score final apparaît une fois tout le mur brisé.",
+        "Ogni livello è una partita vera. Più muro abbatti, più avanza il cronometro, e i gol compaiono sul tabellone al loro minuto. Il risultato finale lo vedi quando hai abbattuto tutto il muro.",
+        "Cada nivel es un partido real. Cuanto más muro rompes, más avanza el reloj, y los goles aparecen en el marcador en su minuto. El resultado final lo ves cuando has roto todo el muro.",
+        "Minden pálya egy valódi mérkőzés. Minél többet törsz le a falból, annál tovább halad a játékidő, és a gólok a saját percükben jelennek meg az eredményjelzőn. A végeredményt akkor látod, ha az egész falat áttörted."),
+    "wb.r.data.t": ("Sursa datelor", "Data source", "Datenquelle", "Source des données", "Fonte dei dati", "Fuente de los datos", "Adatforrás"),
+    "wb.r.data.x": (
+        "Rezultatele și minutele golurilor din 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licență CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), cu date selectate și reordonate. 2026: openfootball, domeniu public.",
+        "Results and goal minutes for 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licence (github.com/jfjelstul/worldcup), with data selected and reordered. 2026: openfootball, public domain.",
+        "Ergebnisse und Torminuten 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., Lizenz CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), Daten ausgewählt und neu geordnet. 2026: openfootball, gemeinfrei.",
+        "Résultats et minutes des buts 1930–2022 : Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licence CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), données sélectionnées et réordonnées. 2026 : openfootball, domaine public.",
+        "Risultati e minuti dei gol 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licenza CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), dati selezionati e riordinati. 2026: openfootball, pubblico dominio.",
+        "Resultados y minutos de los goles 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licencia CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), datos seleccionados y reordenados. 2026: openfootball, dominio público.",
+        "Eredmények és gólpercek 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licenc (github.com/jfjelstul/worldcup), válogatott és átrendezett adatok. 2026: openfootball, közkincs."),
+})

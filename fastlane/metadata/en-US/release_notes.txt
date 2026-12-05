@@ -1,3 +1,4 @@
 New in 2.7 — two new games:
 • Tic-tac-toe: against the computer on three levels, or two players on one phone.
 • Mill (Nine Men's Morris): nine pieces each, line up three and take one of your opponent's.
+• Wall Breaker: every match from 1930–2026 is now a level, with team flags and a score that ticks up as you break the wall.

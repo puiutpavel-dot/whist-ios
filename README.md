@@ -32,3 +32,12 @@ Fișierele din folderul `Whist/` sunt sincronizate automat cu proiectul — oric
 | `GameView.swift` | Masa de joc, licitație, mâna ta, rezumatul mâinii |
 | `ScoreboardView.swift` | Tabela de scor clasică + ecranul de reguli |
 | `ScreenshotMode.swift` | Mod demo pentru capturile App Store (`-shot N`) |
+
+## Sparge zidul: sursa datelor despre meciuri
+
+`Whist/Zidul/WallMatchData.swift` e generat de `scripts/build_wall_matches.py` și conține toate meciurile turneelor finale din 1930–2026 (an, fază, echipe, scor, minutele golurilor; fără nume de jucători).
+
+- **1930–2022:** [Fjelstul World Cup Database](https://www.github.com/jfjelstul/worldcup), © 2023 Joshua C. Fjelstul, Ph.D., licență [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode). Modificări: doar turneele masculine, selecție de câmpuri, coduri de echipă proprii, ordine cronologică. Fișierul de date generat se distribuie tot sub CC-BY-SA 4.0.
+- **2026:** [openfootball/worldcup.json](https://github.com/openfootball/worldcup.json) (domeniu public).
+
+Aceeași mențiune apare în aplicație, la regulile jocului („Sursa datelor”).

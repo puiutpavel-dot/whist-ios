@@ -1,3 +1,4 @@
 Novedades de la 2.7 — dos juegos nuevos:
 • Tres en raya: contra el ordenador en tres niveles, o dos jugadores en el mismo teléfono.
 • Molino: nueve fichas, alinea tres y quita una al rival.
+• Rompe el muro: cada partido de 1930 a 2026 es ahora un nivel, con banderas y un marcador que avanza mientras juegas.

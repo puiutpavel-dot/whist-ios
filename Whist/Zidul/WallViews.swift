@@ -10,25 +10,27 @@ extension Theme {
 }
 
 enum WallText {
+    /// Echipele fără cod de țară actual au nume propriu în texte (wb.team.<cod>).
+    private static let special: Set<String> = ["ENG", "SCO", "WAL", "NIR", "FRG", "GDR", "TCH", "URS", "YUG", "ZAI", "DEI", "SCG"]
+
     /// Numele echipei în limba telefonului. Țările actuale vin din sistem; echipele istorice au text propriu.
     static func team(_ code: String) -> String {
-        switch code {
-        case "ENG": return L("wb.team.eng")
-        case "FRG": return L("wb.team.frg")
-        case "TCH": return L("wb.team.tch")
-        default: return Locale.current.localizedString(forRegionCode: code) ?? code
-        }
+        if special.contains(code) { return L("wb.team.\(code.lowercased())") }
+        return Locale.current.localizedString(forRegionCode: code) ?? code
     }
 
-    static func flag(_ code: String) -> String {
+    /// Steagul ca emoji, sau nil pentru echipele care nu au unul (se desenează o emblemă cu inițiale).
+    static func flag(_ code: String) -> String? {
         switch code {
         case "ENG": return "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+        case "SCO": return "🏴󠁧󠁢󠁳󠁣󠁴󠁿"
+        case "WAL": return "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
         case "FRG": return "🇩🇪"
-        case "TCH": return ""
         default:
+            guard code.count == 2 else { return nil }
             var s = ""
             for u in code.uppercased().unicodeScalars {
-                guard let r = UnicodeScalar(127_397 + u.value) else { return "" }
+                guard let r = UnicodeScalar(127_397 + u.value) else { return nil }
                 s.unicodeScalars.append(r)
             }
             return s
@@ -40,21 +42,124 @@ enum WallText {
     }
 
     static func hostFlags(_ e: WallEdition) -> String {
-        e.hosts.map(flag).joined(separator: " ")
+        e.hosts.compactMap(flag).joined(separator: " ")
     }
 
-    /// „Uruguay 4–2 Argentina”
-    static func finalLine(_ e: WallEdition) -> String {
-        "\(team(e.champion)) \(e.score) \(team(e.runnerUp))"
-    }
-
-    static func finalNote(_ e: WallEdition) -> String? {
-        switch e.extra {
-        case .none: return nil
-        case .extraTime: return L("wb.fact.aet")
-        case .penalties(let p): return L("wb.fact.pens", p)
-        case .finalGroup: return L("wb.fact.group")
+    /// „Grupa A”, „Sferturi”, „Finala” …
+    static func stage(_ m: WallMatch) -> String {
+        let name: String
+        switch m.stage {
+        case .group: name = m.group.isEmpty ? L("wb.stage.groups") : L("wb.stage.g", m.group)
+        case .secondGroup: name = m.group.isEmpty ? L("wb.stage.g2s") : L("wb.stage.g2", m.group)
+        case .finalRound: name = L("wb.stage.fr")
+        case .r32: name = L("wb.stage.r32")
+        case .r16: name = L("wb.stage.r16")
+        case .quarter: name = L("wb.stage.qf")
+        case .semi: name = L("wb.stage.sf")
+        case .third: name = L("wb.stage.p3")
+        case .final: name = L("wb.stage.f")
         }
+        return m.replay ? L("wb.stage.replay", name) : name
+    }
+
+    /// Titlul secțiunii din lista de meciuri (faza, fără litera grupei).
+    static func section(_ m: WallMatch) -> String {
+        switch m.stage {
+        case .group: return L("wb.stage.groups")
+        case .secondGroup: return L("wb.stage.g2s")
+        default: return stage(m)
+        }
+    }
+
+    /// „după prelungiri” / „4–2 la loviturile de departajare”, dacă e cazul.
+    static func note(_ m: WallMatch) -> String? {
+        switch m.extra {
+        case 1: return L("wb.fact.aet")
+        case 2: return L("wb.fact.pens", "\(m.homePens)–\(m.awayPens)")
+        default: return nil
+        }
+    }
+}
+
+/// Steagul unei echipe, rotund. Echipele fără steag emoji primesc o emblemă cu codul lor.
+struct WallFlag: View {
+    let code: String
+    var size: CGFloat = 40
+
+    var body: some View {
+        ZStack {
+            Circle().fill(LinearGradient(colors: [Color(hex: 0x2A2A36), Color(hex: 0x15151C)], startPoint: .top, endPoint: .bottom))
+            if let flag = WallText.flag(code) {
+                Text(verbatim: flag).font(.system(size: size * 1.5)).fixedSize()
+            } else {
+                Text(verbatim: code).font(.system(size: size * 0.3, weight: .heavy, design: .rounded)).foregroundStyle(Theme.gold)
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .overlay(Circle().strokeBorder(.white.opacity(0.35), lineWidth: max(1, size * 0.04)))
+        .shadow(color: .black.opacity(0.35), radius: size * 0.08, y: size * 0.04)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Tabela de marcaj: echipele cu steaguri, scorul și minutul la care a ajuns meciul.
+struct WallScoreboard: View {
+    let match: WallMatch
+    let home: Int
+    let away: Int
+    /// nil = meci terminat (se arată nota de final în locul minutului).
+    let minute: Int?
+    var compact = false
+
+    private var flagSize: CGFloat { compact ? 38 : 46 }
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 8) {
+            side(match.home)
+            VStack(spacing: 4) {
+                HStack(spacing: 10) {
+                    Text(verbatim: "\(home)").contentTransition(.numericText())
+                    Text(verbatim: "–").foregroundStyle(Theme.muted)
+                    Text(verbatim: "\(away)").contentTransition(.numericText())
+                }
+                .font(Theme.display(compact ? 36 : 42)).foregroundStyle(Theme.ink)
+                .monospacedDigit()
+                if let minute {
+                    Text(verbatim: "\(minute)'").font(Theme.font(13, .bold)).foregroundStyle(Theme.gold)
+                        .contentTransition(.numericText())
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Theme.line)
+                            Capsule().fill(Theme.gold)
+                                .frame(width: geo.size.width * CGFloat(minute) / CGFloat(max(1, match.duration)))
+                        }
+                    }
+                    .frame(width: 84, height: 4)
+                } else {
+                    Text(WallText.note(match) ?? L("wb.fulltime"))
+                        .font(Theme.font(12, .bold)).foregroundStyle(Theme.gold)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2).minimumScaleFactor(0.7)
+                }
+            }
+            .frame(minWidth: 96)
+            .animation(.spring(response: 0.35), value: home + away)
+            side(match.away)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(WallText.team(match.home)) \(home) – \(away) \(WallText.team(match.away))"))
+    }
+
+    private func side(_ code: String) -> some View {
+        VStack(spacing: 6) {
+            WallFlag(code: code, size: flagSize)
+            Text(WallText.team(code)).font(Theme.font(compact ? 12 : 13, .bold)).foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(2).minimumScaleFactor(0.7)
+                .frame(height: compact ? 30 : 32, alignment: .top)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -73,8 +178,8 @@ final class WallGameModel: NSObject, ObservableObject {
     private var last: CFTimeInterval = 0
     private let frozen: Bool
 
-    init(level: Int, seed: UInt64? = nil, frozen: Bool = false) {
-        engine = WallEngine(level: level, seed: seed)
+    init(match: WallMatch, seed: UInt64? = nil, frozen: Bool = false) {
+        engine = WallEngine(match: match, seed: seed)
         self.frozen = frozen
         super.init()
     }
@@ -92,8 +197,8 @@ final class WallGameModel: NSObject, ObservableObject {
         last = 0
     }
 
-    func restart(level: Int) {
-        engine = WallEngine(level: level)
+    func restart(match: WallMatch) {
+        engine = WallEngine(match: match)
         phase = engine.phase
         aim = nil
         fast = false
@@ -115,7 +220,7 @@ final class WallGameModel: NSObject, ObservableObject {
         if engine.phase != phase {
             phase = engine.phase
             if phase != .flying { fast = false }
-            if phase == .won { WallProgress.record(level: engine.level, stars: engine.stars) }
+            if phase == .won { WallProgress.record(engine.match, stars: engine.stars) }
         }
         frame &+= 1
     }
@@ -123,17 +228,15 @@ final class WallGameModel: NSObject, ObservableObject {
 
 // MARK: - Meniul jocului
 
-private struct WallLevelRef: Identifiable {
-    let id: Int
-}
-
 struct WallMenuView: View {
     @State private var stars = WallProgress.stars
-    @State private var playing: WallLevelRef?
+    @State private var playing: WallMatch?
     @State private var showRules = false
+    @AppStorage("wall.lastEdition") private var lastEdition = 0
 
-    private var done: Int { stars.filter { $0 > 0 }.count }
-    private var nextLevel: Int { min(WallEngine.levelCount - 1, stars.firstIndex(of: 0) ?? 0) }
+    private var edition: Int { min(max(0, lastEdition), WallEdition.all.count - 1) }
+    private var upNext: WallMatch? { WallProgress.nextMatch(in: edition, stars: stars) }
+    private var won: Int { stars.values.filter { $0 > 0 }.count }
 
     var body: some View {
         ZStack {
@@ -160,29 +263,45 @@ struct WallMenuView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                     .padding(.top, 8)
 
-                    VStack(spacing: 12) {
-                        Button(L("wb.menu.play", String(WallEdition.all[nextLevel].year))) {
-                            playing = WallLevelRef(id: nextLevel)
+                    if let m = upNext {
+                        VStack(spacing: 12) {
+                            HStack(spacing: 10) {
+                                WallFlag(code: m.home, size: 30)
+                                VStack(spacing: 2) {
+                                    Text(verbatim: "\(WallText.team(m.home)) – \(WallText.team(m.away))")
+                                        .font(Theme.font(15, .bold)).foregroundStyle(Theme.ink)
+                                        .lineLimit(1).minimumScaleFactor(0.6)
+                                    Text(verbatim: "\(m.year) · \(WallText.stage(m))")
+                                        .font(Theme.font(12, .medium)).foregroundStyle(Theme.muted)
+                                        .lineLimit(1).minimumScaleFactor(0.7)
+                                }
+                                .frame(maxWidth: .infinity)
+                                WallFlag(code: m.away, size: 30)
+                            }
+                            Button(L("wb.menu.play")) { playing = m }.buttonStyle(PrimaryButtonStyle())
+                            Button(L("w.menu.rules")) { showRules = true }.buttonStyle(SecondaryButtonStyle())
                         }
-                        .buttonStyle(PrimaryButtonStyle())
-                        Button(L("w.menu.rules")) { showRules = true }.buttonStyle(SecondaryButtonStyle())
+                        .panel(padding: 16)
                     }
 
                     HStack(spacing: 12) {
-                        stat("\(done)/\(WallEngine.levelCount)", L("wb.stat.levels"))
-                        stat("\(stars.reduce(0, +))/\(WallEngine.levelCount * 3)", L("wb.stat.stars"))
+                        stat("\(won)/\(WallMatches.all.count)", L("wb.stat.levels"))
+                        stat("\(stars.values.reduce(0, +))", L("wb.stat.stars"))
                     }
 
                     VStack(alignment: .leading, spacing: 14) {
                         Text(L("wb.menu.editions")).font(Theme.display(22)).foregroundStyle(Theme.ink)
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                            ForEach(0..<WallEngine.levelCount, id: \.self) { i in
-                                let open = WallProgress.isUnlocked(i, in: stars)
-                                Button { playing = WallLevelRef(id: i) } label: {
-                                    WallLevelCell(edition: WallEdition.all[i], stars: stars[i], open: open)
+                            ForEach(0..<WallEdition.all.count, id: \.self) { i in
+                                NavigationLink {
+                                    WallEditionView(edition: i)
+                                } label: {
+                                    let list = WallMatches.byEdition[i]
+                                    WallEditionCell(edition: WallEdition.all[i],
+                                                    done: list.filter { (stars[$0.key] ?? 0) > 0 }.count,
+                                                    total: list.count)
                                 }
                                 .buttonStyle(.plain)
-                                .disabled(!open)
                             }
                         }
                     }
@@ -192,8 +311,9 @@ struct WallMenuView: View {
                 .padding(.horizontal, 20)
             }
         }
-        .fullScreenCover(item: $playing, onDismiss: { stars = WallProgress.stars }) { ref in
-            WallGameView(level: ref.id)
+        .onAppear { stars = WallProgress.stars }
+        .fullScreenCover(item: $playing, onDismiss: { stars = WallProgress.stars }) { m in
+            WallGameView(match: m)
         }
         .sheet(isPresented: $showRules) { WallRulesView() }
     }
@@ -201,6 +321,7 @@ struct WallMenuView: View {
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 4) {
             Text(value).font(Theme.display(30)).foregroundStyle(Theme.ink)
+                .lineLimit(1).minimumScaleFactor(0.6)
             Text(label.uppercased()).font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.muted)
                 .lineLimit(1).minimumScaleFactor(0.7)
         }
@@ -209,30 +330,145 @@ struct WallMenuView: View {
     }
 }
 
-private struct WallLevelCell: View {
+private struct WallEditionCell: View {
     let edition: WallEdition
+    let done: Int
+    let total: Int
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(verbatim: String(edition.year)).font(Theme.display(26)).foregroundStyle(Theme.ink)
+            Text(verbatim: WallText.hostFlags(edition)).font(.system(size: 16))
+                .lineLimit(1).minimumScaleFactor(0.6)
+            Text(verbatim: "\(done)/\(total)").font(Theme.font(12, .bold))
+                .foregroundStyle(done == total ? Theme.gold : Theme.muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.raised))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .strokeBorder(done > 0 ? Theme.gold.opacity(0.6) : Theme.line, lineWidth: 1))
+        .accessibilityLabel(Text(verbatim: "\(edition.year), \(WallText.hosts(edition)), \(done)/\(total)"))
+    }
+}
+
+// MARK: - Meciurile unei ediții
+
+struct WallEditionView: View {
+    let edition: Int
+    @State private var stars = WallProgress.stars
+    @State private var playing: WallMatch?
+    @AppStorage("wall.lastEdition") private var lastEdition = 0
+
+    private var info: WallEdition { WallEdition.all[edition] }
+    private var matches: [WallMatch] { WallMatches.byEdition[edition] }
+
+    /// Meciurile, împărțite pe faze, în ordinea în care s-au jucat.
+    private var sections: [WallSection] {
+        var out: [WallSection] = []
+        for m in matches {
+            let title = WallText.section(m)
+            if let last = out.last, last.title == title {
+                out[out.count - 1].matches.append(m)
+            } else {
+                out.append(WallSection(id: out.count, title: title, matches: [m]))
+            }
+        }
+        return out
+    }
+
+    var body: some View {
+        ZStack {
+            Theme.backdrop
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    VStack(spacing: 6) {
+                        Text(verbatim: String(info.year)).font(Theme.display(54)).foregroundStyle(Theme.ink)
+                        Text(verbatim: "\(WallText.hostFlags(info))  \(WallText.hosts(info))")
+                            .font(Theme.font(15, .semibold)).foregroundStyle(Theme.muted)
+                            .multilineTextAlignment(.center)
+                        Text(L("wb.ed.progress", matches.filter { (stars[$0.key] ?? 0) > 0 }.count, matches.count))
+                            .font(Theme.font(13, .bold)).foregroundStyle(Theme.gold)
+                    }
+                    .padding(.bottom, 8)
+
+                    ForEach(sections) { section in
+                        Text(section.title.uppercased())
+                            .font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.top, 10)
+                        ForEach(section.matches) { m in
+                            let open = WallProgress.isUnlocked(m, in: stars)
+                            Button {
+                                lastEdition = edition
+                                playing = m
+                            } label: {
+                                WallMatchRow(match: m, stars: stars[m.key] ?? 0, open: open)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!open)
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 24)
+            }
+        }
+        .navigationTitle("")
+        .onAppear { stars = WallProgress.stars }
+        .fullScreenCover(item: $playing, onDismiss: { stars = WallProgress.stars }) { m in
+            WallGameView(match: m)
+        }
+    }
+}
+
+private struct WallSection: Identifiable {
+    let id: Int
+    let title: String
+    var matches: [WallMatch]
+}
+
+/// Un meci în listă: steaguri, echipe și, după ce l-ai câștigat, scorul.
+private struct WallMatchRow: View {
+    let match: WallMatch
     let stars: Int
     let open: Bool
 
     var body: some View {
-        VStack(spacing: 4) {
-            Text(verbatim: String(edition.year)).font(Theme.display(26))
-                .foregroundStyle(open ? Theme.ink : Theme.muted)
-            Text(verbatim: WallText.hostFlags(edition)).font(.system(size: 16))
-                .lineLimit(1).minimumScaleFactor(0.6)
-                .opacity(open ? 1 : 0.4)
-            if open {
-                WallStars(count: stars, size: 11)
-            } else {
-                Image(systemName: "lock.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.muted)
+        HStack(spacing: 8) {
+            WallFlag(code: match.home, size: 30)
+            Text(WallText.team(match.home)).font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
+                .lineLimit(2).minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(spacing: 2) {
+                if match.stage == .group || match.stage == .secondGroup, !match.group.isEmpty {
+                    Text(verbatim: match.group).font(.system(size: 10, weight: .heavy)).foregroundStyle(Theme.muted)
+                }
+                if stars > 0 {
+                    Text(verbatim: "\(match.homeGoals) – \(match.awayGoals)")
+                        .font(Theme.display(22)).foregroundStyle(Theme.ink)
+                    WallStars(count: stars, size: 9)
+                } else if open {
+                    Image(systemName: "play.circle.fill").font(.system(size: 24)).foregroundStyle(Theme.primary)
+                } else {
+                    Image(systemName: "lock.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.muted)
+                        .frame(height: 24)
+                }
             }
+            .frame(width: 64)
+            Text(WallText.team(match.away)).font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.trailing)
+                .lineLimit(2).minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            WallFlag(code: match.away, size: 30)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(open ? Theme.raised : Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .strokeBorder(stars > 0 ? Theme.gold.opacity(0.6) : Theme.line, lineWidth: 1))
-        .accessibilityLabel(Text(verbatim: "\(edition.year), \(WallText.hosts(edition))"))
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .strokeBorder(stars > 0 ? Theme.gold.opacity(0.55) : Theme.line, lineWidth: 1))
+        .opacity(open ? 1 : 0.45)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(WallText.team(match.home)) – \(WallText.team(match.away))"))
     }
 }
 
@@ -256,7 +492,9 @@ struct WallRulesView: View {
             ("scope", L("wb.r.aim.t"), L("wb.r.aim.x")),
             ("square.grid.3x3.fill", L("wb.r.wall.t"), L("wb.r.wall.x")),
             ("plus.circle.fill", L("wb.r.bonus.t"), L("wb.r.bonus.x")),
+            ("sportscourt.fill", L("wb.r.match.t"), L("wb.r.match.x")),
             ("trophy.fill", L("wb.r.end.t"), L("wb.r.end.x")),
+            ("info.circle.fill", L("wb.r.data.t"), L("wb.r.data.x")),
         ])
     }
 }
@@ -316,35 +554,34 @@ enum WallPalette {
 struct WallGameView: View {
     @StateObject private var model: WallGameModel
     @Environment(\.dismiss) private var dismiss
-    @State private var level: Int
     @State private var confirmQuit = false
     @State private var showRules = false
 
-    init(level: Int) {
-        _level = State(initialValue: level)
-        _model = StateObject(wrappedValue: WallGameModel(level: level))
+    init(match: WallMatch) {
+        _model = StateObject(wrappedValue: WallGameModel(match: match))
     }
 
-    /// Pentru capturi: nivel cu sămânță fixă, oprit, cu linia de țintire desenată.
-    init(level: Int, seed: UInt64, aim: Double) {
-        _level = State(initialValue: level)
-        let m = WallGameModel(level: level, seed: seed, frozen: true)
+    /// Pentru capturi: meci cu sămânță fixă, oprit, cu linia de țintire desenată și o parte din zid deja spartă.
+    init(match: WallMatch, seed: UInt64, aim: Double, progress: Double) {
+        let m = WallGameModel(match: match, seed: seed, frozen: true)
+        m.engine.showProgress(progress)
         m.aim = aim
         _model = StateObject(wrappedValue: m)
     }
 
     private var engine: WallEngine { model.engine }
+    private var match: WallMatch { engine.match }
     private var finished: Bool { model.phase == .won || model.phase == .lost }
 
     var body: some View {
         ZStack {
             Theme.backdrop
-            VStack(spacing: 12) {
-                SimpleTopBar(title: String(engine.edition.year),
-                             subtitle: WallText.hosts(engine.edition),
-                             onClose: { if finished { dismiss() } else { confirmQuit = true } },
+            VStack(spacing: 10) {
+                SimpleTopBar(title: WallText.stage(match),
+                             subtitle: "\(match.year) · \(WallText.hosts(engine.edition))",
+                             onClose: { if finished || engine.shots == 0 { dismiss() } else { confirmQuit = true } },
                              onRules: { showRules = true })
-                hud
+                scoreboard
                 GeometryReader { geo in
                     let w = min(geo.size.width, geo.size.height * WallEngine.width / WallEngine.height)
                     let h = w * WallEngine.height / WallEngine.width
@@ -358,10 +595,10 @@ struct WallGameView: View {
             .padding(.bottom, 8)
 
             if finished {
-                Color.black.opacity(0.55).ignoresSafeArea()
+                Color.black.opacity(0.6).ignoresSafeArea()
                 WallResultCard(engine: engine,
-                               onNext: engine.phase == .won && level + 1 < WallEngine.levelCount ? { play(level + 1) } : nil,
-                               onRetry: { play(level) },
+                               onNext: nextAction,
+                               onRetry: { model.restart(match: match) },
                                onMenu: { dismiss() })
                     .padding(.horizontal, 22)
                     .transition(.scale(scale: 0.92).combined(with: .opacity))
@@ -377,17 +614,36 @@ struct WallGameView: View {
         .sheet(isPresented: $showRules) { WallRulesView() }
     }
 
-    private func play(_ l: Int) {
-        level = l
-        model.restart(level: l)
+    /// Trecerea la meciul următor din ediție, doar după o victorie.
+    private var nextAction: (() -> Void)? {
+        guard engine.phase == .won, let m = WallMatches.next(after: match) else { return nil }
+        return { model.restart(match: m) }
     }
 
-    private var hud: some View {
-        HStack(spacing: 8) {
-            chip("soccerball", "×\(engine.nextBallCount)")
-            chip("square.stack.3d.up.fill", L("wb.hud.wave", engine.wavesSpawned, engine.totalWaves))
-            chip("square.grid.3x3.fill", "\(engine.bricksLeft)")
+    private var scoreboard: some View {
+        let score = engine.score
+        let minute = engine.minute
+        return VStack(spacing: 6) {
+            WallScoreboard(match: match, home: score.home, away: score.away, minute: minute, compact: true)
+            // ultimul gol, ca pe o tabelă de stadion
+            Group {
+                if let g = match.lastGoal(atMinute: minute) {
+                    Label {
+                        Text(verbatim: "\(g.minute)'  \(WallText.team(g.home ? match.home : match.away))")
+                    } icon: {
+                        Image(systemName: "soccerball")
+                    }
+                } else {
+                    Text(L("wb.kickoff"))
+                }
+            }
+            .font(Theme.font(12, .semibold)).foregroundStyle(Theme.muted)
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .frame(height: 16)
         }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Theme.surface))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.line, lineWidth: 1))
     }
 
     private func chip(_ icon: String, _ text: String) -> some View {
@@ -395,27 +651,35 @@ struct WallGameView: View {
             .font(Theme.font(13, .bold)).foregroundStyle(Theme.ink)
             .lineLimit(1).minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
+            .padding(.vertical, 9)
             .background(Capsule().fill(Theme.raised))
             .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
     }
 
-    @ViewBuilder
     private var footer: some View {
-        if model.phase == .flying {
-            Button { model.fast.toggle() } label: {
-                Label(L("wb.fast"), systemImage: model.fast ? "forward.fill" : "forward")
-                    .font(Theme.font(14, .bold))
-                    .foregroundStyle(model.fast ? Theme.onPrimary : Theme.ink)
-                    .padding(.horizontal, 18).padding(.vertical, 10)
-                    .background(Capsule().fill(model.fast ? Theme.primary : Theme.raised))
+        VStack(spacing: 6) {
+            if engine.shots == 0, model.phase == .aiming {
+                Text(L("wb.hint")).font(Theme.font(12, .medium)).foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.8)
             }
-            .buttonStyle(.plain)
-            .frame(height: 40)
-        } else {
-            Text(L("wb.hint")).font(Theme.font(13, .medium)).foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-                .frame(height: 40)
+            HStack(spacing: 8) {
+                chip("soccerball", "×\(engine.nextBallCount)")
+                chip("square.stack.3d.up.fill", L("wb.hud.wave", engine.wavesSpawned, engine.totalWaves))
+                Button { model.fast.toggle() } label: {
+                    Label(L("wb.fast"), systemImage: model.fast ? "forward.fill" : "forward")
+                        .font(Theme.font(13, .bold))
+                        .foregroundStyle(model.fast ? Theme.onPrimary : Theme.ink)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                        .background(Capsule().fill(model.fast ? Theme.primary : Theme.raised))
+                        .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .disabled(model.phase != .flying)
+                .opacity(model.phase == .flying ? 1 : 0.45)
+            }
         }
     }
 }
@@ -554,19 +818,33 @@ private struct WallResultCard: View {
     let onMenu: () -> Void
 
     private var won: Bool { engine.phase == .won }
+    private var match: WallMatch { engine.match }
 
     var body: some View {
-        VStack(spacing: 14) {
+        let score = engine.score
+        return VStack(spacing: 14) {
             if won {
-                WallStars(count: engine.stars, size: 30)
-                Text(L("wb.won.title")).font(Theme.display(40)).foregroundStyle(Theme.ink)
-                fact
+                WallStars(count: engine.stars, size: 28)
+                Text(L("wb.won.title")).font(Theme.display(38)).foregroundStyle(Theme.ink)
             } else {
-                Image(systemName: "shield.lefthalf.filled").font(.system(size: 34, weight: .bold)).foregroundStyle(Theme.red)
-                Text(L("wb.lost.title")).font(Theme.display(40)).foregroundStyle(Theme.ink)
-                Text(L("wb.lost.text")).font(Theme.font(15, .medium)).foregroundStyle(Theme.muted)
+                Image(systemName: "shield.lefthalf.filled").font(.system(size: 32, weight: .bold)).foregroundStyle(Theme.red)
+                Text(L("wb.lost.title")).font(Theme.display(34)).foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
             }
+
+            VStack(spacing: 8) {
+                GoldTag(text: "\(match.year) · \(WallText.stage(match))")
+                WallScoreboard(match: match, home: score.home, away: score.away, minute: won ? nil : engine.minute)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.raised))
+
+            if !won {
+                Text(L("wb.lost.text")).font(Theme.font(14, .medium)).foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+            }
+
             VStack(spacing: 10) {
                 if let onNext {
                     Button(L("wb.next"), action: onNext).buttonStyle(PrimaryButtonStyle())
@@ -578,29 +856,8 @@ private struct WallResultCard: View {
                     .font(Theme.font(15, .bold)).foregroundStyle(Theme.muted)
                     .padding(.top, 2)
             }
-            .padding(.top, 4)
         }
         .frame(maxWidth: 420)
-        .panel(padding: 22)
-    }
-
-    /// Cartonașul de istorie: finala ediției pe care tocmai ai câștigat-o.
-    private var fact: some View {
-        let e = engine.edition
-        return VStack(spacing: 6) {
-            GoldTag(text: L("wb.fact.final", String(e.year)))
-            Text(verbatim: "\(WallText.flag(e.champion)) \(WallText.finalLine(e)) \(WallText.flag(e.runnerUp))")
-                .font(Theme.font(19, .bold)).foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .lineLimit(2).minimumScaleFactor(0.7)
-            if let note = WallText.finalNote(e) {
-                Text(note).font(Theme.font(14, .medium)).foregroundStyle(Theme.muted)
-            }
-            Text(L("wb.fact.host", WallText.hosts(e))).font(Theme.font(14, .medium)).foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.raised))
+        .panel(padding: 20)
     }
 }

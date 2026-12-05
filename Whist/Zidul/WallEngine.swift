@@ -1,7 +1,7 @@
 import Foundation
 
-/// „Sparge zidul” — joc de îndemânare cu mingi și cărămizi, câte un nivel pentru fiecare turneu final
-/// de fotbal din 1930 până în 2026. Tragi o salvă de mingi, fiecare lovitură scade un punct din cărămidă,
+/// „Sparge zidul” — joc de îndemânare cu mingi și cărămizi, câte un nivel pentru fiecare meci
+/// al turneelor finale de fotbal din 1930 până în 2026. Scorul meciului înaintează odată cu zidul spart. Tragi o salvă de mingi, fiecare lovitură scade un punct din cărămidă,
 /// iar după fiecare salvă zidul coboară un rând. Câștigi când ai spart tot zidul; pierzi dacă ajunge jos.
 ///
 /// Motorul e separat de ecran: lucrează în „unități de teren” (o cărămidă = 1 × 1) și nu știe de SwiftUI,
@@ -10,40 +10,23 @@ import Foundation
 // MARK: - Edițiile (date istorice)
 
 struct WallEdition {
-    enum Extra { case none, extraTime, penalties(String), finalGroup }
-
     let year: Int
-    /// Coduri de țară ISO (sau ENG / FRG / TCH pentru echipele fără cod de țară actual).
+    /// Țările-gazdă: coduri de țară ISO (sau ENG / FRG pentru echipele fără cod de țară actual).
     let hosts: [String]
-    let champion: String
-    let runnerUp: String
-    let score: String
-    let extra: Extra
 
     static let all: [WallEdition] = [
-        WallEdition(year: 1930, hosts: ["UY"], champion: "UY", runnerUp: "AR", score: "4–2", extra: .none),
-        WallEdition(year: 1934, hosts: ["IT"], champion: "IT", runnerUp: "TCH", score: "2–1", extra: .extraTime),
-        WallEdition(year: 1938, hosts: ["FR"], champion: "IT", runnerUp: "HU", score: "4–2", extra: .none),
-        WallEdition(year: 1950, hosts: ["BR"], champion: "UY", runnerUp: "BR", score: "2–1", extra: .finalGroup),
-        WallEdition(year: 1954, hosts: ["CH"], champion: "FRG", runnerUp: "HU", score: "3–2", extra: .none),
-        WallEdition(year: 1958, hosts: ["SE"], champion: "BR", runnerUp: "SE", score: "5–2", extra: .none),
-        WallEdition(year: 1962, hosts: ["CL"], champion: "BR", runnerUp: "TCH", score: "3–1", extra: .none),
-        WallEdition(year: 1966, hosts: ["ENG"], champion: "ENG", runnerUp: "FRG", score: "4–2", extra: .extraTime),
-        WallEdition(year: 1970, hosts: ["MX"], champion: "BR", runnerUp: "IT", score: "4–1", extra: .none),
-        WallEdition(year: 1974, hosts: ["FRG"], champion: "FRG", runnerUp: "NL", score: "2–1", extra: .none),
-        WallEdition(year: 1978, hosts: ["AR"], champion: "AR", runnerUp: "NL", score: "3–1", extra: .extraTime),
-        WallEdition(year: 1982, hosts: ["ES"], champion: "IT", runnerUp: "FRG", score: "3–1", extra: .none),
-        WallEdition(year: 1986, hosts: ["MX"], champion: "AR", runnerUp: "FRG", score: "3–2", extra: .none),
-        WallEdition(year: 1990, hosts: ["IT"], champion: "FRG", runnerUp: "AR", score: "1–0", extra: .none),
-        WallEdition(year: 1994, hosts: ["US"], champion: "BR", runnerUp: "IT", score: "0–0", extra: .penalties("3–2")),
-        WallEdition(year: 1998, hosts: ["FR"], champion: "FR", runnerUp: "BR", score: "3–0", extra: .none),
-        WallEdition(year: 2002, hosts: ["KR", "JP"], champion: "BR", runnerUp: "DE", score: "2–0", extra: .none),
-        WallEdition(year: 2006, hosts: ["DE"], champion: "IT", runnerUp: "FR", score: "1–1", extra: .penalties("5–3")),
-        WallEdition(year: 2010, hosts: ["ZA"], champion: "ES", runnerUp: "NL", score: "1–0", extra: .extraTime),
-        WallEdition(year: 2014, hosts: ["BR"], champion: "DE", runnerUp: "AR", score: "1–0", extra: .extraTime),
-        WallEdition(year: 2018, hosts: ["RU"], champion: "FR", runnerUp: "HR", score: "4–2", extra: .none),
-        WallEdition(year: 2022, hosts: ["QA"], champion: "AR", runnerUp: "FR", score: "3–3", extra: .penalties("4–2")),
-        WallEdition(year: 2026, hosts: ["CA", "MX", "US"], champion: "ES", runnerUp: "AR", score: "1–0", extra: .extraTime),
+        WallEdition(year: 1930, hosts: ["UY"]), WallEdition(year: 1934, hosts: ["IT"]),
+        WallEdition(year: 1938, hosts: ["FR"]), WallEdition(year: 1950, hosts: ["BR"]),
+        WallEdition(year: 1954, hosts: ["CH"]), WallEdition(year: 1958, hosts: ["SE"]),
+        WallEdition(year: 1962, hosts: ["CL"]), WallEdition(year: 1966, hosts: ["ENG"]),
+        WallEdition(year: 1970, hosts: ["MX"]), WallEdition(year: 1974, hosts: ["FRG"]),
+        WallEdition(year: 1978, hosts: ["AR"]), WallEdition(year: 1982, hosts: ["ES"]),
+        WallEdition(year: 1986, hosts: ["MX"]), WallEdition(year: 1990, hosts: ["IT"]),
+        WallEdition(year: 1994, hosts: ["US"]), WallEdition(year: 1998, hosts: ["FR"]),
+        WallEdition(year: 2002, hosts: ["KR", "JP"]), WallEdition(year: 2006, hosts: ["DE"]),
+        WallEdition(year: 2010, hosts: ["ZA"]), WallEdition(year: 2014, hosts: ["BR"]),
+        WallEdition(year: 2018, hosts: ["RU"]), WallEdition(year: 2022, hosts: ["QA"]),
+        WallEdition(year: 2026, hosts: ["CA", "MX", "US"]),
     ]
 }
 
@@ -108,8 +91,9 @@ final class WallEngine {
     static let launchGap = 0.075
     /// Unghiul minim față de orizontală, ca mingea să nu rămână la nesfârșit între pereți.
     static let minAngle = 0.16
-    static let levelCount = WallEdition.all.count
 
+    let match: WallMatch
+    /// Indexul ediției (0 = 1930): dă greutatea de bază a nivelului.
     let level: Int
     let edition: WallEdition
     let totalWaves: Int
@@ -129,6 +113,11 @@ final class WallEngine {
     /// Câte mingi mai sunt de lansat în salva curentă.
     private(set) var toLaunch = 0
 
+    /// Punctele de cărămidă apărute și cele deja lovite, pentru cât din meci „s-a jucat”.
+    private var hpSpawned = 0
+    private var hpDone = 0
+    private var bestProgress = 0.0
+
     private var rng: WallRandom
     private var nextId = 1
     private var pendingBalls = 0
@@ -141,11 +130,12 @@ final class WallEngine {
     /// Indexul cărămizii din fiecare căsuță (-1 = liber), refăcut când se schimbă zidul.
     private var grid = [Int](repeating: -1, count: WallEngine.cols * WallEngine.rows)
 
-    init(level: Int, seed: UInt64? = nil) {
-        let l = max(0, min(WallEngine.levelCount - 1, level))
-        self.level = l
+    init(match: WallMatch, seed: UInt64? = nil) {
+        self.match = match
+        let l = max(0, min(WallEdition.all.count - 1, match.edition))
+        level = l
         edition = WallEdition.all[l]
-        totalWaves = WallEngine.waves(for: l)
+        totalWaves = WallEngine.waves(for: match)
         ballCount = WallEngine.startBalls(for: l)
         rng = WallRandom(seed: seed ?? UInt64.random(in: 1...UInt64.max))
         // zidul pornește cu trei rânduri
@@ -154,7 +144,8 @@ final class WallEngine {
 
     // MARK: Dificultate
 
-    static func waves(for level: Int) -> Int { 8 + level / 2 }
+    /// Meciurile de grupă sunt scurte; fazele eliminatorii și edițiile noi au ziduri mai lungi.
+    static func waves(for match: WallMatch) -> Int { 5 + match.stage.weight + match.edition / 5 }
     static func startBalls(for level: Int) -> Int { 5 + level * 2 }
 
     /// Stelele câștigate: cu cât zidul a coborât mai puțin, cu atât mai multe.
@@ -163,6 +154,17 @@ final class WallEngine {
         if lowestRow <= WallEngine.rows - 4 { return 3 }
         if lowestRow <= WallEngine.rows - 3 { return 2 }
         return 1
+    }
+
+    /// Cât din zid a fost spart, între 0 și 1 (nu scade niciodată).
+    var progress: Double { phase == .won ? 1 : bestProgress }
+
+    /// Minutul de joc la care a ajuns meciul.
+    var minute: Int { min(match.duration, Int(progress * Double(match.duration))) }
+
+    /// Scorul meciului la minutul curent.
+    var score: (home: Int, away: Int) {
+        phase == .won ? (match.homeGoals, match.awayGoals) : match.score(atMinute: minute)
     }
 
     var bricksLeft: Int { blocks.reduce(0) { $0 + ($1.kind == .extraBall ? 0 : 1) } }
@@ -212,6 +214,11 @@ final class WallEngine {
             tick()
         }
         trimBursts()
+    }
+
+    /// Pentru capturi: arată meciul ca și cum o parte din zid ar fi fost deja spartă.
+    func showProgress(_ p: Double) {
+        bestProgress = min(0.99, max(0, p))
     }
 
     /// Duce salva curentă până la capăt, fără animație (test de anduranță).
@@ -336,6 +343,8 @@ final class WallEngine {
 
                 blocks[idx].hp -= 1
                 blocks[idx].hitAt = time
+                hpDone += 1
+                updateProgress()
                 if blocks[idx].hp <= 0 {
                     bricksBroken += 1
                     addBurst(x: Double(col) + 0.5, y: Double(row) + 0.5, gold: block.kind == .keeper)
@@ -400,6 +409,7 @@ final class WallEngine {
             }
             blocks.append(WallBlock(id: nextId, col: col, row: 1, hp: hp, maxHp: hp, kind: kind))
             nextId += 1
+            hpSpawned += hp
         }
         // o minge în plus, într-o căsuță liberă (nu pe ultimul rând: n-ai mai avea când s-o folosești)
         let free = filled.indices.filter({ !filled[$0] })
@@ -410,6 +420,14 @@ final class WallEngine {
     }
 
     // MARK: Utilitare
+
+    /// Punctele lovite din totalul estimat al zidului (rândurile care încă n-au apărut se socotesc la media de până acum).
+    private func updateProgress() {
+        guard wavesSpawned > 0, hpSpawned > 0 else { return }
+        let expected = Double(hpSpawned) * Double(totalWaves) / Double(wavesSpawned)
+        let p = min(0.99, Double(hpDone) / max(1, expected))
+        if p > bestProgress { bestProgress = p }
+    }
 
     private func remove(at index: Int) {
         blocks.remove(at: index)
@@ -436,21 +454,40 @@ final class WallEngine {
 // MARK: - Progresul salvat
 
 enum WallProgress {
-    private static let key = "wall.stars"
+    private static let key = "wall.match.stars"
+    private static let oldKey = "wall.stars"
 
-    static var stars: [Int] {
-        let saved = UserDefaults.standard.array(forKey: key) as? [Int] ?? []
-        return (0..<WallEngine.levelCount).map { $0 < saved.count ? saved[$0] : 0 }
+    /// Stelele câștigate, pe cheia meciului („1930-0”).
+    static var stars: [String: Int] {
+        var all = UserDefaults.standard.dictionary(forKey: key) as? [String: Int] ?? [:]
+        // versiunea 2.6 ținea o singură notă pe ediție: o trecem la finala ediției
+        if let old = UserDefaults.standard.array(forKey: oldKey) as? [Int] {
+            for (i, s) in old.enumerated() where s > 0 && i < WallMatches.byEdition.count {
+                if let last = WallMatches.byEdition[i].last, all[last.key] == nil { all[last.key] = s }
+            }
+            UserDefaults.standard.removeObject(forKey: oldKey)
+            UserDefaults.standard.set(all, forKey: key)
+        }
+        return all
     }
 
-    static func record(level: Int, stars new: Int) {
+    static func record(_ match: WallMatch, stars new: Int) {
         var all = stars
-        guard all.indices.contains(level), new > all[level] else { return }
-        all[level] = new
+        guard new > (all[match.key] ?? 0) else { return }
+        all[match.key] = new
         UserDefaults.standard.set(all, forKey: key)
     }
 
-    static func isUnlocked(_ level: Int, in stars: [Int]) -> Bool {
-        level == 0 || (stars.indices.contains(level - 1) && stars[level - 1] > 0)
+    /// Primul meci al fiecărei ediții e deschis; următoarele se deschid pe rând, după o victorie.
+    static func isUnlocked(_ match: WallMatch, in stars: [String: Int]) -> Bool {
+        if match.number == 0 || (stars[match.key] ?? 0) > 0 { return true }
+        let previous = WallMatches.byEdition[match.edition][match.number - 1]
+        return (stars[previous.key] ?? 0) > 0
+    }
+
+    /// Primul meci deschis și încă necâștigat dintr-o ediție (sau ultimul, dacă sunt toate câștigate).
+    static func nextMatch(in edition: Int, stars: [String: Int]) -> WallMatch? {
+        let list = WallMatches.byEdition[edition]
+        return list.first { (stars[$0.key] ?? 0) == 0 } ?? list.last
     }
 }
