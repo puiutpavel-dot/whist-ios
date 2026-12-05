@@ -1,3 +1,4 @@
 Nouveautés de la 2.7 — deux nouveaux jeux :
 • Morpion : contre l'ordinateur sur trois niveaux, ou à deux sur le même téléphone.
 • Moulin : neuf pions, alignez-en trois et prenez un pion adverse.
+• Casse-mur : chaque match de 1930 à 2026 est désormais un niveau, avec les drapeaux et un score qui évolue pendant la partie.

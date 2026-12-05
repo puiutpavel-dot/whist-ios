@@ -3,7 +3,7 @@ import SwiftUI
 /// Capturile din App Store (`-shot N -AppleLanguages "(de)"`) și testul de anduranță (`-stress`).
 /// 1 meniul · 2 Whist: licitația cu sfat · 3 Whist: levată · 4 Remi: masa · 5 Remi: etalare sugerată
 /// 6 Renț: alegerea jocului · 7 Renț: levată la Dame · 8 Renț: rândurile din Renț
-/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică · 33 Sparge zidul · 34 meniul Sparge zidul · 35 X și 0 · 36 meniul X și 0 · 37 Țintar · 38 meniul Țintar
+/// 9 Avioane: hangarul · 10 Avioane: bătălia · 13, 14 Castelul · 17 Macao: masa · 18 Macao: cărți alese · 19 meniul Macao · 20 Canasta: masa · 21 meniul Canasta · 22 Kems: masa · 23 meniul Kems · 24 Șeptică · 25 Război · 26 Păcălici · 27 meniul Șeptică · 33 Sparge zidul · 34 meniul Sparge zidul · 35 X și 0 · 36 meniul X și 0 · 37 Țintar · 38 meniul Țintar · 39 Sparge zidul: meciurile unei ediții
 @MainActor
 enum AppShots {
     static var shot: Int? { WhistShots.shot }
@@ -50,14 +50,20 @@ enum AppShots {
         case 30: S66GameView(engine: s66Engine())
         case 31: CruceGameView(engine: cruceEngine(bidding: true))
         case 32: GoldenGoalRootView()           // meciul zilei, luat de pe internet
-        case 33: WallGameView(level: 9, seed: 1974, aim: 1.15)   // Sparge zidul: țintire
+        case 33: WallGameView(match: wallDemoMatch(), seed: 1986, aim: 1.15, progress: 0.66)   // Sparge zidul: meci în desfășurare
         case 34: WallMenuView()                 // doar pentru verificări
         case 35: XOGameView(engine: XOEngine.demo())   // X și 0: mijloc de rundă
         case 36: XOMenuView()                   // doar pentru verificări
         case 37: TintarGameView(engine: TintarEngine.demo())   // Țintar: mijloc de partidă
         case 38: TintarMenuView()               // doar pentru verificări
+        case 39: WallEditionView(edition: 12)   // Sparge zidul: meciurile din 1986
         default: HubView()
         }
+    }
+
+    /// Sparge zidul: sfertul de finală Argentina – Anglia din 1986.
+    static func wallDemoMatch() -> WallMatch {
+        WallMatches.all.first { $0.year == 1986 && $0.home == "AR" && $0.away == "ENG" } ?? WallMatches.all[0]
     }
 
     /// Castelul la mijlocul rundei: tu la rând, cu o minge în mână și castele pe jumătate ridicate.
@@ -587,29 +593,54 @@ enum AppShots {
                               : "X SI 0 FAIL: \(games) runde\n" + errors.joined(separator: "\n")
     }
 
-    /// Sparge zidul: un robot trage la întâmplare; fiecare salvă și fiecare partidă trebuie să se termine.
+    /// Sparge zidul: datele tuturor meciurilor trebuie să fie întregi, iar un robot care trage la întâmplare
+    /// trebuie să poată termina fiecare salvă și fiecare partidă.
     private static func wallStress() -> String {
         var games = 0, won = 0, shots = 0
         var errors: [String] = []
         func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
-        for level in [0, 6, 12, 18, WallEngine.levelCount - 1] {
-            for k in 0..<2 {
-                let e = WallEngine(level: level, seed: UInt64(level * 10 + k + 1))
-                var rng = WallRandom(seed: UInt64(1000 + level * 10 + k))
-                let start = e.ballCount
-                while e.phase == .aiming, e.shots < 300 {
-                    e.shoot(angle: Double.random(in: 0.35...(Double.pi - 0.35), using: &rng))
-                    if !e.finishTurn() { fail("salvă neterminată: nivelul \(level)"); break }
-                }
-                games += 1; shots += e.shots
-                if e.phase == .won { won += 1 }
-                else if e.phase != .lost { fail("partidă neterminată: nivelul \(level), faza \(e.phase)") }
-                if e.phase == .won, e.stars < 1 { fail("fără stele la victorie: nivelul \(level)") }
-                if e.ballCount < start { fail("mingi pierdute: nivelul \(level)") }
-                if e.wavesSpawned > e.totalWaves { fail("prea multe rânduri: nivelul \(level)") }
-            }
+
+        let all = WallMatches.all
+        if all.count != WallMatchData.count { fail("meciuri citite: \(all.count) din \(WallMatchData.count)") }
+        if WallMatches.byEdition.contains(where: { $0.isEmpty }) { fail("ediție fără meciuri") }
+        for m in all {
+            let final = m.score(atMinute: 200)
+            if final.home != m.homeGoals || final.away != m.awayGoals { fail("golurile nu dau scorul: \(m.key)") }
+            if m.goals.contains(where: { $0.minute > m.duration }), m.extra == 0 { fail("gol după minutul 90 fără prelungiri: \(m.key)") }
+            if m.hasShootout, m.homePens == m.awayPens { fail("departajare fără câștigător: \(m.key)") }
+            if WallText.team(m.home).isEmpty || WallText.team(m.away).isEmpty { fail("echipă fără nume: \(m.key)") }
         }
-        return errors.isEmpty ? "ZIDUL OK: \(games) partide, \(won) câștigate, \(shots) salve"
+
+        // câte un meci de grupă și finala din cinci ediții
+        var picks: [WallMatch] = []
+        for e in [0, 6, 12, 18, WallEdition.all.count - 1] where e < WallMatches.byEdition.count {
+            let list = WallMatches.byEdition[e]
+            if let first = list.first { picks.append(first) }
+            if let last = list.last { picks.append(last) }
+        }
+        for (k, match) in picks.enumerated() {
+            let e = WallEngine(match: match, seed: UInt64(k + 1))
+            var rng = WallRandom(seed: UInt64(1000 + k))
+            let start = e.ballCount
+            var lastProgress = 0.0
+            while e.phase == .aiming, e.shots < 300 {
+                e.shoot(angle: Double.random(in: 0.35...(Double.pi - 0.35), using: &rng))
+                if !e.finishTurn() { fail("salvă neterminată: \(match.key)"); break }
+                if e.progress < lastProgress { fail("progresul a scăzut: \(match.key)") }
+                lastProgress = e.progress
+            }
+            games += 1; shots += e.shots
+            if e.phase == .won {
+                won += 1
+                if e.stars < 1 { fail("fără stele la victorie: \(match.key)") }
+                if e.score.home != match.homeGoals || e.score.away != match.awayGoals { fail("scor final greșit: \(match.key)") }
+            } else if e.phase != .lost {
+                fail("partidă neterminată: \(match.key), faza \(e.phase)")
+            }
+            if e.ballCount < start { fail("mingi pierdute: \(match.key)") }
+            if e.wavesSpawned > e.totalWaves { fail("prea multe rânduri: \(match.key)") }
+        }
+        return errors.isEmpty ? "ZIDUL OK: \(all.count) meciuri verificate, \(games) partide, \(won) câștigate, \(shots) salve"
                               : "ZIDUL FAIL: \(games) partide\n" + errors.joined(separator: "\n")
     }
 

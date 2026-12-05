@@ -13825,43 +13825,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tragi cu mingile în zid, câte un nivel pentru fiecare turneu final din 1930 până în 2026."
+            "value": "Spargi zidul meci cu meci: peste 1.000 de meciuri ale turneelor finale, din 1930 până în 2026."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fire footballs at the wall, one level for every finals tournament from 1930 to 2026."
+            "value": "Break the wall match by match: over 1,000 finals-tournament matches from 1930 to 2026."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schieß Bälle auf die Mauer, ein Level für jede Endrunde von 1930 bis 2026."
+            "value": "Brich die Mauer Spiel für Spiel: über 1.000 Endrunden-Spiele von 1930 bis 2026."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tirez des ballons sur le mur, un niveau pour chaque phase finale de 1930 à 2026."
+            "value": "Cassez le mur match après match : plus de 1 000 matchs de phases finales, de 1930 à 2026."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tira i palloni contro il muro, un livello per ogni fase finale dal 1930 al 2026."
+            "value": "Rompi il muro partita dopo partita: oltre 1.000 partite delle fasi finali dal 1930 al 2026."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dispara balones contra el muro, un nivel por cada fase final de 1930 a 2026."
+            "value": "Rompe el muro partido a partido: más de 1.000 partidos de fases finales de 1930 a 2026."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lődd a labdákat a falra, egy pálya minden döntő tornához 1930-tól 2026-ig."
+            "value": "Törd át a falat meccsről meccsre: több mint 1000 döntő tornás mérkőzés 1930-tól 2026-ig."
           }
         }
       }
@@ -41502,6 +41502,53 @@
         }
       }
     },
+    "wb.ed.progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld din %2$ld meciuri câștigate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld of %2$ld matches won"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld von %2$ld Spielen gewonnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld matchs gagnés sur %2$ld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld partite vinte su %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld de %2$ld partidos ganados"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megnyert meccsek: %1$ld / %2$ld"
+          }
+        }
+      }
+    },
     "wb.fact.aet": {
       "extractionState": "manual",
       "localizations": {
@@ -41784,6 +41831,53 @@
         }
       }
     },
+    "wb.fulltime": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final de meci"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full time"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abpfiff"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin du match"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine partita"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final del partido"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vége"
+          }
+        }
+      }
+    },
     "wb.hint": {
       "extractionState": "manual",
       "localizations": {
@@ -41874,6 +41968,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sor %1$ld/%2$ld"
+          }
+        }
+      }
+    },
+    "wb.kickoff": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meciul a început. Sparge zidul ca să treacă timpul."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-off. Break the wall to run the clock."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpfiff. Brich die Mauer, damit die Uhr läuft."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup d'envoi. Cassez le mur pour faire tourner le chrono."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcio d'inizio. Abbatti il muro per far scorrere il tempo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saque inicial. Rompe el muro para que corra el reloj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kezdőrúgás. Törd a falat, hogy teljen az idő."
           }
         }
       }
@@ -41978,43 +42119,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Înapoi la ediții"
+            "value": "Înapoi la meciuri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to editions"
+            "value": "Back to matches"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zurück zu den Turnieren"
+            "value": "Zurück zu den Spielen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour aux éditions"
+            "value": "Retour aux matchs"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Torna alle edizioni"
+            "value": "Torna alle partite"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volver a las ediciones"
+            "value": "Volver a los partidos"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vissza a tornákhoz"
+            "value": "Vissza a meccsekhez"
           }
         }
       }
@@ -42072,43 +42213,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Joacă %@"
+            "value": "Joacă meciul"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play %@"
+            "value": "Play the match"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ spielen"
+            "value": "Spiel starten"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jouer %@"
+            "value": "Jouer le match"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gioca %@"
+            "value": "Gioca la partita"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jugar %@"
+            "value": "Jugar el partido"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ indítása"
+            "value": "Meccs indítása"
           }
         }
       }
@@ -42119,43 +42260,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 de ediții, 23 de ziduri. După fiecare, afli cum s-a terminat finala."
+            "value": "Fiecare meci e un nivel. Scorul urcă pe măsură ce spargi zidul."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 editions, 23 walls. After each one you learn how the final ended."
+            "value": "Every match is a level. The score ticks up as you break the wall."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 Turniere, 23 Mauern. Nach jeder erfährst du, wie das Finale ausging."
+            "value": "Jedes Spiel ist ein Level. Der Spielstand läuft mit, während du die Mauer brichst."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 éditions, 23 murs. Après chacun, découvrez l'issue de la finale."
+            "value": "Chaque match est un niveau. Le score évolue à mesure que vous cassez le mur."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 edizioni, 23 muri. Dopo ognuno scopri com'è finita la finale."
+            "value": "Ogni partita è un livello. Il punteggio avanza mentre abbatti il muro."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 ediciones, 23 muros. Tras cada uno descubres cómo acabó la final."
+            "value": "Cada partido es un nivel. El marcador avanza mientras rompes el muro."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "23 torna, 23 fal. Mindegyik után megtudod, hogyan végződött a döntő."
+            "value": "Minden meccs egy pálya. Az eredmény úgy alakul, ahogy töröd a falat."
           }
         }
       }
@@ -42166,43 +42307,43 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ediția următoare"
+            "value": "Meciul următor"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next edition"
+            "value": "Next match"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächstes Turnier"
+            "value": "Nächstes Spiel"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Édition suivante"
+            "value": "Match suivant"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edizione successiva"
+            "value": "Partita successiva"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siguiente edición"
+            "value": "Siguiente partido"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Következő torna"
+            "value": "Következő meccs"
           }
         }
       }
@@ -42395,6 +42536,100 @@
         }
       }
     },
+    "wb.r.data.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sursa datelor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data source"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenquelle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source des données"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonte dei dati"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuente de los datos"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adatforrás"
+          }
+        }
+      }
+    },
+    "wb.r.data.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezultatele și minutele golurilor din 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licență CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), cu date selectate și reordonate. 2026: openfootball, domeniu public."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results and goal minutes for 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licence (github.com/jfjelstul/worldcup), with data selected and reordered. 2026: openfootball, public domain."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse und Torminuten 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., Lizenz CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), Daten ausgewählt und neu geordnet. 2026: openfootball, gemeinfrei."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultats et minutes des buts 1930–2022 : Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licence CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), données sélectionnées et réordonnées. 2026 : openfootball, domaine public."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risultati e minuti dei gol 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licenza CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), dati selezionati e riordinati. 2026: openfootball, pubblico dominio."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultados y minutos de los goles 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licencia CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), datos seleccionados y reordenados. 2026: openfootball, dominio público."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eredmények és gólpercek 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licenc (github.com/jfjelstul/worldcup), válogatott és átrendezett adatok. 2026: openfootball, közkincs."
+          }
+        }
+      }
+    },
     "wb.r.end.t": {
       "extractionState": "manual",
       "localizations": {
@@ -42448,43 +42683,137 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Câștigi când ai spart tot zidul și pierzi dacă o cărămidă atinge linia roșie. Primești până la trei stele: cu cât zidul a coborât mai puțin, cu atât mai multe. Fiecare victorie deschide ediția următoare."
+            "value": "Câștigi când ai spart tot zidul și pierzi dacă o cărămidă atinge linia roșie. Primești până la trei stele: cu cât zidul a coborât mai puțin, cu atât mai multe. Fiecare victorie deschide meciul următor din ediție; toate edițiile sunt deschise de la început."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You win when the whole wall is broken and lose if a brick reaches the red line. You earn up to three stars: the less the wall came down, the more you get. Every win unlocks the next edition."
+            "value": "You win when the whole wall is broken and lose if a brick reaches the red line. You earn up to three stars: the less the wall came down, the more you get. Every win unlocks the next match of that edition; all editions are open from the start."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du gewinnst, wenn die ganze Mauer zerstört ist, und verlierst, wenn ein Stein die rote Linie erreicht. Es gibt bis zu drei Sterne: je weniger die Mauer heruntergekommen ist, desto mehr. Jeder Sieg schaltet das nächste Turnier frei."
+            "value": "Du gewinnst, wenn die ganze Mauer zerstört ist, und verlierst, wenn ein Stein die rote Linie erreicht. Es gibt bis zu drei Sterne: je weniger die Mauer heruntergekommen ist, desto mehr. Jeder Sieg schaltet das nächste Spiel des Turniers frei; alle Turniere sind von Anfang an offen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous gagnez quand tout le mur est brisé et perdez si une brique atteint la ligne rouge. Vous obtenez jusqu'à trois étoiles : moins le mur est descendu, plus vous en gagnez. Chaque victoire débloque l'édition suivante."
+            "value": "Vous gagnez quand tout le mur est brisé et perdez si une brique atteint la ligne rouge. Vous obtenez jusqu'à trois étoiles : moins le mur est descendu, plus vous en gagnez. Chaque victoire débloque le match suivant de l'édition ; toutes les éditions sont ouvertes dès le départ."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vinci quando tutto il muro è abbattuto e perdi se un mattone raggiunge la linea rossa. Ottieni fino a tre stelle: meno il muro è sceso, più ne ricevi. Ogni vittoria sblocca l'edizione successiva."
+            "value": "Vinci quando tutto il muro è abbattuto e perdi se un mattone raggiunge la linea rossa. Ottieni fino a tre stelle: meno il muro è sceso, più ne ricevi. Ogni vittoria sblocca la partita successiva dell'edizione; tutte le edizioni sono aperte fin dall'inizio."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ganas cuando todo el muro está roto y pierdes si un ladrillo llega a la línea roja. Consigues hasta tres estrellas: cuanto menos haya bajado el muro, más recibes. Cada victoria desbloquea la siguiente edición."
+            "value": "Ganas cuando todo el muro está roto y pierdes si un ladrillo llega a la línea roja. Consigues hasta tres estrellas: cuanto menos haya bajado el muro, más recibes. Cada victoria desbloquea el siguiente partido de la edición; todas las ediciones están abiertas desde el principio."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akkor nyersz, ha az egész falat áttörted, és veszítesz, ha egy tégla eléri a piros vonalat. Legfeljebb három csillagot kapsz: minél kevésbé jött le a fal, annál többet. Minden győzelem megnyitja a következő tornát."
+            "value": "Akkor nyersz, ha az egész falat áttörted, és veszítesz, ha egy tégla eléri a piros vonalat. Legfeljebb három csillagot kapsz: minél kevésbé jött le a fal, annál többet. Minden győzelem megnyitja a torna következő meccsét; minden torna kezdettől elérhető."
+          }
+        }
+      }
+    },
+    "wb.r.match.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meciul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The match"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Spiel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le match"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La partita"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El partido"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A meccs"
+          }
+        }
+      }
+    },
+    "wb.r.match.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare nivel e un meci adevărat. Cu cât spargi mai mult din zid, cu atât trece timpul de joc, iar golurile apar pe tabelă la minutul lor. Scorul final îl vezi când ai spart tot zidul."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every level is a real match. The more of the wall you break, the further the match clock runs, and the goals appear on the scoreboard at their minute. You see the final score once the whole wall is down."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Level ist ein echtes Spiel. Je mehr Mauer du brichst, desto weiter läuft die Spieluhr, und die Tore erscheinen zu ihrer Minute auf der Anzeigetafel. Das Endergebnis siehst du, wenn die ganze Mauer weg ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque niveau est un vrai match. Plus vous cassez le mur, plus le chrono avance, et les buts s'affichent à leur minute. Le score final apparaît une fois tout le mur brisé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni livello è una partita vera. Più muro abbatti, più avanza il cronometro, e i gol compaiono sul tabellone al loro minuto. Il risultato finale lo vedi quando hai abbattuto tutto il muro."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada nivel es un partido real. Cuanto más muro rompes, más avanza el reloj, y los goles aparecen en el marcador en su minuto. El resultado final lo ves cuando has roto todo el muro."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden pálya egy valódi mérkőzés. Minél többet törsz le a falból, annál tovább halad a játékidő, és a gólok a saját percükben jelennek meg az eredményjelzőn. A végeredményt akkor látod, ha az egész falat áttörted."
           }
         }
       }
@@ -42630,49 +42959,613 @@
         }
       }
     },
+    "wb.stage.f": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finala"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döntő"
+          }
+        }
+      }
+    },
+    "wb.stage.fr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa finală"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final group"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalrunde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poule finale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girone finale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liguilla final"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döntő csoport"
+          }
+        }
+      }
+    },
+    "wb.stage.g": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girone %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ csoport"
+          }
+        }
+      }
+    },
+    "wb.stage.g2": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faza a doua · Grupa %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second stage · Group %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweite Runde · Gruppe %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième phase · Groupe %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda fase · Girone %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segunda fase · Grupo %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Második kör · %@ csoport"
+          }
+        }
+      }
+    },
+    "wb.stage.g2s": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A doua fază a grupelor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second group stage"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweite Gruppenphase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième phase de groupes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda fase a gironi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segunda fase de grupos"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Második csoportkör"
+          }
+        }
+      }
+    },
+    "wb.stage.groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faza grupelor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group stage"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppenphase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phase de groupes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase a gironi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase de grupos"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csoportkör"
+          }
+        }
+      }
+    },
+    "wb.stage.p3": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finala mică"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third-place match"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiel um Platz 3"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match pour la 3e place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finale per il 3º posto"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partido por el tercer puesto"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bronzmérkőzés"
+          }
+        }
+      }
+    },
+    "wb.stage.qf": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sferturi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarter-finals"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viertelfinale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarts de finale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarti di finale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuartos de final"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negyeddöntő"
+          }
+        }
+      }
+    },
+    "wb.stage.r16": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optimi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round of 16"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtelfinale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huitièmes de finale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottavi di finale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Octavos de final"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyolcaddöntő"
+          }
+        }
+      }
+    },
+    "wb.stage.r32": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șaisprezecimi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round of 32"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sechzehntelfinale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seizièmes de finale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedicesimi di finale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieciseisavos de final"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legjobb 32"
+          }
+        }
+      }
+    },
+    "wb.stage.replay": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · rejucare"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · replay"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Wiederholungsspiel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · match rejoué"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ripetizione"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · desempate"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · megismételt mérkőzés"
+          }
+        }
+      }
+    },
+    "wb.stage.sf": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semifinale"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semi-finals"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halbfinale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demi-finales"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semifinali"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semifinales"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elődöntő"
+          }
+        }
+      }
+    },
     "wb.stat.levels": {
       "extractionState": "manual",
       "localizations": {
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ediții câștigate"
+            "value": "Meciuri câștigate"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editions won"
+            "value": "Matches won"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gewonnene Turniere"
+            "value": "Gewonnene Spiele"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Éditions gagnées"
+            "value": "Matchs gagnés"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edizioni vinte"
+            "value": "Partite vinte"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ediciones ganadas"
+            "value": "Partidos ganados"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Megnyert tornák"
+            "value": "Megnyert meccsek"
           }
         }
       }
@@ -42720,6 +43613,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Csillagok"
+          }
+        }
+      }
+    },
+    "wb.team.dei": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiile Olandeze de Est"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dutch East Indies"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niederländisch-Indien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indes néerlandaises"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indie orientali olandesi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indias Orientales Neerlandesas"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holland Kelet-India"
           }
         }
       }
@@ -42818,6 +43758,194 @@
         }
       }
     },
+    "wb.team.gdr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RDG"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "East Germany"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DDR"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RDA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Germania Est"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RDA"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NDK"
+          }
+        }
+      }
+    },
+    "wb.team.nir": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irlanda de Nord"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Northern Ireland"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nordirland"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irlande du Nord"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irlanda del Nord"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irlanda del Norte"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Észak-Írország"
+          }
+        }
+      }
+    },
+    "wb.team.scg": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbia și Muntenegru"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbia and Montenegro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbien und Montenegro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbie-et-Monténégro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbia e Montenegro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbia y Montenegro"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szerbia és Montenegró"
+          }
+        }
+      }
+    },
+    "wb.team.sco": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoția"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scotland"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schottland"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écosse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scozia"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escocia"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skócia"
+          }
+        }
+      }
+    },
     "wb.team.tch": {
       "extractionState": "manual",
       "localizations": {
@@ -42861,6 +43989,194 @@
           "stringUnit": {
             "state": "translated",
             "value": "Csehszlovákia"
+          }
+        }
+      }
+    },
+    "wb.team.urs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URSS"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soviet Union"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sowjetunion"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URSS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URSS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URSS"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szovjetunió"
+          }
+        }
+      }
+    },
+    "wb.team.wal": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Țara Galilor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wales"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pays de Galles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gales"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wales"
+          }
+        }
+      }
+    },
+    "wb.team.yug": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iugoslavia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yugoslavia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugoslawien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yougoslavie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugoslavia"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yugoslavia"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugoszlávia"
+          }
+        }
+      }
+    },
+    "wb.team.zai": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zair"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaire"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaire"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaïre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaire"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaire"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaire"
           }
         }
       }

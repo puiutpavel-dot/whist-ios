@@ -1,3 +1,4 @@
 Neu in 2.7 – zwei neue Spiele:
 • Tic-Tac-Toe: gegen den Computer auf drei Stufen oder zu zweit an einem Handy.
 • Mühle: neun Steine, drei in einer Reihe, und du nimmst einen gegnerischen Stein.
+• Mauerbrecher: Jedes Spiel von 1930–2026 ist jetzt ein Level, mit Flaggen und einem Spielstand, der mitläuft.

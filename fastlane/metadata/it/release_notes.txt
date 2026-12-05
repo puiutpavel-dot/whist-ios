@@ -1,3 +1,4 @@
 Novità della 2.7 — due nuovi giochi:
 • Tris: contro il computer su tre livelli, o in due sullo stesso telefono.
 • Mulino: nove pedine, tre in fila e ne togli una all'avversario.
+• Rompi il muro: ogni partita dal 1930 al 2026 è ora un livello, con le bandiere e il punteggio che avanza mentre giochi.
