@@ -120,6 +120,9 @@ def modern(path):
             sys.exit(f"2026: golurile nu se potrivesc cu scorul: {m['team1']} – {m['team2']}")
         pens = score.get("p")
         extra = 2 if pens else (1 if "et" in score else 0)
+        # sursa notează uneori golurile din prelungirile reprizei cu minutul trecut de 90 („92”): le ținem în minutul 90
+        limit = 120 if extra else 90
+        gs = [(min(g[0], limit), g[1], g[2]) for g in gs]
         knockout = m["round"] in STAGE_2026
         out.append((
             2026, STAGE_2026[m["round"]] if knockout else "G", "" if knockout else m["group"].replace("Group ", ""),
