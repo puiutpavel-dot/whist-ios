@@ -1,0 +1,24 @@
+A Football Wall Breaker arcade játékká változtatja a futball történetét. Minden pálya egy valódi mérkőzés az 1930 és 2026 közötti döntő tornákról. Célozz, lőj ki egy sorozat labdát, és törd át a számozott téglákból álló falat. Ahogy a fal omlik, telik a játékidő, és a valódi gólok megjelennek az eredményjelzőn.
+
+HOGYAN KELL JÁTSZANI
+• Húzással célzol, elengedéssel lősz. Minden labda ugyanazon az úton halad.
+• Minden találat csökkenti a téglán lévő számot. Minden sorozat után a fal egy sorral lejjebb kerül.
+• Az arany +1 karikák extra labdát adnak. Veszítesz, ha egy tégla eléri a piros vonalat.
+
+1068 VALÓDI MECCS
+• A két csapat a zászlójával, az eredmény percről percre és minden gólszerző neve.
+• A végeredményt csak akkor látod, ha az egész falat áttörted.
+• A csoportmeccsek rövidek; a kieséses körök és a döntők nehezebbek.
+
+VISSZA AZ IDŐBEN
+• 2026-ban kezdesz. Nyerd meg egy torna döntőjét, hogy megnyíljon az előző, egészen 1930-ig.
+• Meccsenként legfeljebb három csillag.
+
+A NAP MECCSE
+• Minden nap egy meccs bármelyik tornáról, amelyet bárhol tartasz is, lejátszhatsz.
+• Nyerj napról napra, hogy nőjön a sorozatod.
+
+REKLÁM ÉS VÁSÁRLÁS NÉLKÜL
+• Ingyenes, offline, fiók nélkül. Az alkalmazás nem gyűjt adatot.
+
+A mérkőzésadatok forrásai az alkalmazásban szerepelnek. Az alkalmazás nem áll kapcsolatban egyetlen futballszervezettel vagy versennyel sem, és egyik sem támogatja.

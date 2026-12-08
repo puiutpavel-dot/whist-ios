@@ -1,0 +1,11 @@
+Football Wall Breaker is an offline, single-player arcade game: the player drags to aim and launches a volley of balls at a wall of numbered bricks; each hit lowers a brick's number, and after every volley the wall moves down one row.
+
+Each level is one historical football match from the finals tournaments of 1930 to 2026 (1,068 in total). The screen shows the two national teams with their flags and the real score and goal scorers, which appear as the wall is broken. No official names, logos, emblems or imagery of any competition or organisation are used; team names are country names provided by the system. Match data comes from the Fjelstul World Cup Database (CC-BY-SA 4.0) and openfootball (public domain), both credited in the game's rules.
+
+There are no purchases, ads, accounts, bets or money of any kind. Nothing is wagered. All data (stars per match, daily streak) is stored on the device only; the app collects no user data and makes no network requests.
+
+How to test: on the main screen tap "Play the match". Drag on the pitch toward the bricks and lift your finger to launch. The "Match of the day" card starts a different match each day. Only the 2026 edition is open at first; winning an edition's final unlocks the edition before it. The book icon opens the rules and data credits.
+
+For transparency: a simpler version of this game exists as one mode inside our card games app (Jocuri de Carti Romanesti). This standalone app is the full football edition and adds goal scorers, the match of the day with a streak, a reverse-chronological campaign from 2026 back to 1930 and its own design.
+
+The app is localized in English, Romanian, German, French, Italian, Spanish and Hungarian and follows the device language.

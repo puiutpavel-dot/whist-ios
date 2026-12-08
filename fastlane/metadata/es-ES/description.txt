@@ -1,0 +1,24 @@
+Football Wall Breaker convierte la historia del fútbol en un juego arcade. Cada nivel es un partido real de las fases finales de 1930 a 2026. Apunta, lanza una ráfaga de balones y rompe el muro de ladrillos numerados. A medida que cae el muro, el reloj avanza y los goles reales aparecen en el marcador.
+
+CÓMO SE JUEGA
+• Arrastra para apuntar y suelta para lanzar. Todos los balones siguen el mismo camino.
+• Cada golpe baja el número del ladrillo. Tras cada ráfaga el muro baja una fila.
+• Los anillos dorados +1 dan balones extra. Pierdes si un ladrillo llega a la línea roja.
+
+1.068 PARTIDOS REALES
+• Los dos equipos con sus banderas, el marcador minuto a minuto y el nombre de cada goleador.
+• El resultado final solo aparece cuando has roto todo el muro.
+• Los partidos de grupo son cortos; las eliminatorias y las finales son más duras.
+
+ATRÁS EN EL TIEMPO
+• Empiezas en 2026. Gana la final de una edición para desbloquear la anterior, hasta 1930.
+• Hasta tres estrellas por partido.
+
+PARTIDO DEL DÍA
+• Un partido cada día, elegido de cualquier edición, jugable estés donde estés.
+• Gana día tras día para alargar tu racha.
+
+SIN ANUNCIOS, SIN COMPRAS
+• Gratis, sin conexión, sin cuenta. La app no recopila datos.
+
+Las fuentes de los datos de los partidos se citan en la app. La app no está afiliada a ninguna organización o competición de fútbol ni cuenta con su respaldo.

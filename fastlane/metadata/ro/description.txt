@@ -1,0 +1,24 @@
+Sparge Zidul transformă istoria fotbalului într-un joc arcade. Fiecare nivel e un meci adevărat din turneele finale din 1930 până în 2026. Țintești, lansezi o salvă de mingi și spargi zidul de cărămizi numerotate, iar pe măsură ce zidul cade, timpul de joc trece și golurile adevărate apar pe tabelă.
+
+CUM SE JOACĂ
+• Tragi cu degetul ca să țintești și îl ridici ca să lansezi. Toate mingile merg pe același drum.
+• Fiecare lovitură scade numărul de pe cărămidă. După fiecare salvă, zidul coboară un rând.
+• Cercurile aurii +1 îți dau mingi în plus. Pierzi dacă o cărămidă atinge linia roșie.
+
+1.068 DE MECIURI ADEVĂRATE
+• Cele două echipe cu steagurile lor, scorul minut cu minut și numele fiecărui marcator.
+• Scorul final îl afli abia când ai spart tot zidul.
+• Meciurile de grupă sunt scurte; fazele eliminatorii și finalele sunt mai grele.
+
+ÎNAPOI ÎN TIMP
+• Pornești din 2026. Câștigi finala unei ediții și se deschide cea dinaintea ei, până în 1930.
+• Până la trei stele pentru fiecare meci.
+
+MECIUL ZILEI
+• Un meci în fiecare zi, ales din orice ediție, pe care îl poți juca indiferent unde ai ajuns.
+• Câștigă zi de zi ca să-ți crească seria.
+
+FĂRĂ RECLAME, FĂRĂ CUMPĂRĂTURI
+• Gratuit, fără internet, fără cont. Aplicația nu colectează date.
+
+Sursele datelor despre meciuri sunt menționate în aplicație. Aplicația nu este afiliată cu nicio organizație sau competiție de fotbal și nu este susținută de vreuna.

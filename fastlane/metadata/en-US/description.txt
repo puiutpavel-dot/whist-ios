@@ -1,0 +1,24 @@
+Football Wall Breaker turns football history into an arcade game. Every level is a real match from the finals tournaments of 1930 to 2026. Aim, launch a volley of balls and break the wall of numbered bricks. As the wall comes down, the match clock runs and the real goals appear on the scoreboard.
+
+HOW IT PLAYS
+• Drag to aim, lift your finger to launch. All the balls follow the same path.
+• Each hit lowers a brick's number. After every volley the wall moves down one row.
+• Gold +1 rings give you extra balls. You lose if a brick reaches the red line.
+
+1,068 REAL MATCHES
+• Both teams with their flags, the score minute by minute and the name of every scorer.
+• The final score is revealed only when the whole wall is down.
+• Group matches are short; knockout rounds and finals are tougher.
+
+BACK IN TIME
+• You start in 2026. Win an edition's final to unlock the one before it, all the way back to 1930.
+• Up to three stars for every match.
+
+MATCH OF THE DAY
+• One match every day, picked from any edition, playable wherever you are in the journey.
+• Win day after day to grow your streak.
+
+NO ADS, NO PURCHASES
+• Free, offline, no account. The app collects no data.
+
+Match data sources are credited in the app. The app is not affiliated with or endorsed by any football organisation or competition.

@@ -14,6 +14,8 @@ Joc de îndemânare cu mingi și cărămizi: fiecare nivel e un meci adevărat d
 - `tools/strings.py` – textele în 7 limbi → `Sources/Localizable.xcstrings`.
 - `tools/build_matches.py` – datele despre meciuri → `Sources/WallMatchData.swift`.
 - `tools/icon.py` – iconița.
+- `tools/listing.py` – textele din App Store în 7 limbi → `fastlane/metadata/`, cu verificarea limitelor Apple.
+- `docs/index.html` – politica de confidențialitate și pagina de suport (GitHub Pages).
 - `scripts/` – build, test de anduranță, capturi, semnare în cloud și fișa din App Store.
 
 ## Build (fără Mac)
@@ -30,6 +32,11 @@ GitHub → Actions → „iOS” → Run workflow:
 ## De făcut în App Store Connect
 
 - Creează aplicația „Football Wall Breaker” cu Bundle ID-ul `ro.draghicioiu.wallbreaker`.
+- Completează chestionarul de vârstă (fără jocuri de noroc, fără conținut sensibil) și declară că aplicația nu colectează date.
+
+## De făcut în GitHub
+
+- Settings → Pages → Deploy from a branch → `main` / `docs`, ca pagina de confidențialitate să fie la adresa din `fastlane/metadata/*/privacy_url.txt` (presupune că repo-ul se numește `wall-breaker-ios`).
 
 ## Sursa datelor despre meciuri
 
