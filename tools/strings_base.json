@@ -1,0 +1,560 @@
+{
+ "w.done": [
+  "Gata",
+  "Done",
+  "Fertig",
+  "OK",
+  "Fine",
+  "Listo",
+  "Kész"
+ ],
+ "w.menu.rules": [
+  "Reguli",
+  "Rules",
+  "Regeln",
+  "Règles",
+  "Regole",
+  "Reglas",
+  "Szabályok"
+ ],
+ "w.quit.no": [
+  "Continuă jocul",
+  "Keep playing",
+  "Weiterspielen",
+  "Continuer",
+  "Continua a giocare",
+  "Seguir jugando",
+  "Játék folytatása"
+ ],
+ "w.quit.title": [
+  "Abandonezi jocul?",
+  "Quit the game?",
+  "Spiel abbrechen?",
+  "Abandonner la partie ?",
+  "Abbandonare la partita?",
+  "¿Abandonar la partida?",
+  "Feladod a játékot?"
+ ],
+ "w.quit.yes": [
+  "Abandonează",
+  "Quit",
+  "Abbrechen",
+  "Abandonner",
+  "Abbandona",
+  "Abandonar",
+  "Feladás"
+ ],
+ "wb.again": [
+  "Joacă din nou",
+  "Play again",
+  "Nochmal spielen",
+  "Rejouer",
+  "Gioca ancora",
+  "Jugar otra vez",
+  "Újra"
+ ],
+ "wb.ed.progress": [
+  "%1$ld din %2$ld meciuri câștigate",
+  "%1$ld of %2$ld matches won",
+  "%1$ld von %2$ld Spielen gewonnen",
+  "%1$ld matchs gagnés sur %2$ld",
+  "%1$ld partite vinte su %2$ld",
+  "%1$ld de %2$ld partidos ganados",
+  "Megnyert meccsek: %1$ld / %2$ld"
+ ],
+ "wb.fact.aet": [
+  "după prelungiri",
+  "after extra time",
+  "nach Verlängerung",
+  "après prolongation",
+  "dopo i tempi supplementari",
+  "tras la prórroga",
+  "hosszabbítás után"
+ ],
+ "wb.fact.pens": [
+  "%@ la loviturile de departajare",
+  "%@ on penalties",
+  "%@ im Elfmeterschießen",
+  "%@ aux tirs au but",
+  "%@ ai rigori",
+  "%@ en los penaltis",
+  "%@ tizenegyesekkel"
+ ],
+ "wb.fast": [
+  "Mai repede",
+  "Faster",
+  "Schneller",
+  "Plus vite",
+  "Più veloce",
+  "Más rápido",
+  "Gyorsabban"
+ ],
+ "wb.fulltime": [
+  "Final de meci",
+  "Full time",
+  "Abpfiff",
+  "Fin du match",
+  "Fine partita",
+  "Final del partido",
+  "Vége"
+ ],
+ "wb.hint": [
+  "Trage cu degetul spre zid și ridică-l ca să lansezi mingile.",
+  "Drag toward the wall and lift your finger to launch the balls.",
+  "Ziehe zur Mauer und lass los, um die Bälle zu schießen.",
+  "Faites glisser vers le mur et relâchez pour lancer les ballons.",
+  "Trascina verso il muro e solleva il dito per lanciare i palloni.",
+  "Arrastra hacia el muro y suelta para lanzar los balones.",
+  "Húzd az ujjad a fal felé, és engedd el a labdák kilövéséhez."
+ ],
+ "wb.hud.wave": [
+  "Rând %1$ld/%2$ld",
+  "Row %1$ld/%2$ld",
+  "Reihe %1$ld/%2$ld",
+  "Rang %1$ld/%2$ld",
+  "Fila %1$ld/%2$ld",
+  "Fila %1$ld/%2$ld",
+  "Sor %1$ld/%2$ld"
+ ],
+ "wb.kickoff": [
+  "Meciul a început. Sparge zidul ca să treacă timpul.",
+  "Kick-off. Break the wall to run the clock.",
+  "Anpfiff. Brich die Mauer, damit die Uhr läuft.",
+  "Coup d'envoi. Cassez le mur pour faire tourner le chrono.",
+  "Calcio d'inizio. Abbatti il muro per far scorrere il tempo.",
+  "Saque inicial. Rompe el muro para que corra el reloj.",
+  "Kezdőrúgás. Törd a falat, hogy teljen az idő."
+ ],
+ "wb.lost.text": [
+  "O cărămidă a atins linia roșie. Încearcă unghiuri mai joase, ca mingile să ricoșeze mai mult.",
+  "A brick reached the red line. Try lower angles so the balls bounce around more.",
+  "Ein Stein hat die rote Linie erreicht. Versuche flachere Winkel, damit die Bälle öfter abprallen.",
+  "Une brique a atteint la ligne rouge. Essayez des angles plus bas pour que les ballons rebondissent davantage.",
+  "Un mattone ha raggiunto la linea rossa. Prova angoli più bassi, così i palloni rimbalzano di più.",
+  "Un ladrillo llegó a la línea roja. Prueba ángulos más bajos para que los balones reboten más.",
+  "Egy tégla elérte a piros vonalat. Próbálj laposabb szöget, hogy a labdák többször pattanjanak."
+ ],
+ "wb.lost.title": [
+  "Zidul a ajuns jos",
+  "The wall got through",
+  "Die Mauer ist unten",
+  "Le mur est passé",
+  "Il muro è arrivato",
+  "El muro ha llegado",
+  "A fal leért"
+ ],
+ "wb.menu": [
+  "Înapoi la meciuri",
+  "Back to matches",
+  "Zurück zu den Spielen",
+  "Retour aux matchs",
+  "Torna alle partite",
+  "Volver a los partidos",
+  "Vissza a meccsekhez"
+ ],
+ "wb.menu.editions": [
+  "Ediții",
+  "Editions",
+  "Turniere",
+  "Éditions",
+  "Edizioni",
+  "Ediciones",
+  "Tornák"
+ ],
+ "wb.menu.play": [
+  "Joacă meciul",
+  "Play the match",
+  "Spiel starten",
+  "Jouer le match",
+  "Gioca la partita",
+  "Jugar el partido",
+  "Meccs indítása"
+ ],
+ "wb.menu.tagline": [
+  "Fiecare meci e un nivel. Scorul urcă pe măsură ce spargi zidul.",
+  "Every match is a level. The score ticks up as you break the wall.",
+  "Jedes Spiel ist ein Level. Der Spielstand läuft mit, während du die Mauer brichst.",
+  "Chaque match est un niveau. Le score évolue à mesure que vous cassez le mur.",
+  "Ogni partita è un livello. Il punteggio avanza mentre abbatti il muro.",
+  "Cada partido es un nivel. El marcador avanza mientras rompes el muro.",
+  "Minden meccs egy pálya. Az eredmény úgy alakul, ahogy töröd a falat."
+ ],
+ "wb.next": [
+  "Meciul următor",
+  "Next match",
+  "Nächstes Spiel",
+  "Match suivant",
+  "Partita successiva",
+  "Siguiente partido",
+  "Következő meccs"
+ ],
+ "wb.r.aim.t": [
+  "Țintește și lansează",
+  "Aim and launch",
+  "Zielen und schießen",
+  "Visez et lancez",
+  "Mira e lancia",
+  "Apunta y lanza",
+  "Célozz és lőj"
+ ],
+ "wb.r.aim.x": [
+  "Trage cu degetul pe teren ca să alegi direcția, apoi ridică degetul. Toate mingile pleacă una după alta pe același drum.",
+  "Drag on the pitch to choose a direction, then lift your finger. All the balls follow one another along the same path.",
+  "Ziehe über das Feld, um die Richtung zu wählen, und lass dann los. Alle Bälle fliegen nacheinander denselben Weg.",
+  "Faites glisser sur le terrain pour choisir la direction, puis relâchez. Tous les ballons partent l'un après l'autre sur la même trajectoire.",
+  "Trascina sul campo per scegliere la direzione, poi solleva il dito. Tutti i palloni partono uno dopo l'altro sulla stessa traiettoria.",
+  "Arrastra sobre el campo para elegir la dirección y suelta. Todos los balones salen uno tras otro por el mismo camino.",
+  "Húzd az ujjad a pályán az irány kiválasztásához, majd engedd el. A labdák egymás után, ugyanazon az úton indulnak."
+ ],
+ "wb.r.bonus.t": [
+  "Mingi în plus",
+  "Extra balls",
+  "Zusätzliche Bälle",
+  "Ballons en plus",
+  "Palloni in più",
+  "Balones extra",
+  "Extra labdák"
+ ],
+ "wb.r.bonus.x": [
+  "Cercurile aurii cu +1 îți dau o minge în plus de la salva următoare. Cărămida aurie din ultimul rând e portarul: rezistă de două ori mai mult.",
+  "The gold +1 rings give you one more ball from the next volley on. The gold brick in the last row is the goalkeeper: it takes twice as many hits.",
+  "Die goldenen +1-Ringe geben dir ab der nächsten Salve einen Ball mehr. Der goldene Stein in der letzten Reihe ist der Torwart: Er hält doppelt so viel aus.",
+  "Les anneaux dorés +1 vous donnent un ballon de plus dès la salve suivante. La brique dorée du dernier rang est le gardien : elle résiste deux fois plus.",
+  "Gli anelli dorati +1 ti danno un pallone in più dalla raffica successiva. Il mattone dorato dell'ultima fila è il portiere: resiste il doppio.",
+  "Los anillos dorados +1 te dan un balón más desde la siguiente ráfaga. El ladrillo dorado de la última fila es el portero: aguanta el doble.",
+  "Az arany +1 karikák a következő sorozattól egy labdával többet adnak. Az utolsó sor arany téglája a kapus: kétszer annyit bír."
+ ],
+ "wb.r.data.t": [
+  "Sursa datelor",
+  "Data source",
+  "Datenquelle",
+  "Source des données",
+  "Fonte dei dati",
+  "Fuente de los datos",
+  "Adatforrás"
+ ],
+ "wb.r.data.x": [
+  "Rezultatele și minutele golurilor din 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licență CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), cu date selectate și reordonate. 2026: openfootball, domeniu public.",
+  "Results and goal minutes for 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licence (github.com/jfjelstul/worldcup), with data selected and reordered. 2026: openfootball, public domain.",
+  "Ergebnisse und Torminuten 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., Lizenz CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), Daten ausgewählt und neu geordnet. 2026: openfootball, gemeinfrei.",
+  "Résultats et minutes des buts 1930–2022 : Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licence CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), données sélectionnées et réordonnées. 2026 : openfootball, domaine public.",
+  "Risultati e minuti dei gol 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licenza CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), dati selezionati e riordinati. 2026: openfootball, pubblico dominio.",
+  "Resultados y minutos de los goles 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., licencia CC-BY-SA 4.0 (github.com/jfjelstul/worldcup), datos seleccionados y reordenados. 2026: openfootball, dominio público.",
+  "Eredmények és gólpercek 1930–2022: Fjelstul World Cup Database, © 2023 Joshua C. Fjelstul, Ph.D., CC-BY-SA 4.0 licenc (github.com/jfjelstul/worldcup), válogatott és átrendezett adatok. 2026: openfootball, közkincs."
+ ],
+ "wb.r.end.t": [
+  "Victorie și stele",
+  "Winning and stars",
+  "Sieg und Sterne",
+  "Victoire et étoiles",
+  "Vittoria e stelle",
+  "Victoria y estrellas",
+  "Győzelem és csillagok"
+ ],
+ "wb.r.end.x": [
+  "Câștigi când ai spart tot zidul și pierzi dacă o cărămidă atinge linia roșie. Primești până la trei stele: cu cât zidul a coborât mai puțin, cu atât mai multe. Fiecare victorie deschide meciul următor din ediție; toate edițiile sunt deschise de la început.",
+  "You win when the whole wall is broken and lose if a brick reaches the red line. You earn up to three stars: the less the wall came down, the more you get. Every win unlocks the next match of that edition; all editions are open from the start.",
+  "Du gewinnst, wenn die ganze Mauer zerstört ist, und verlierst, wenn ein Stein die rote Linie erreicht. Es gibt bis zu drei Sterne: je weniger die Mauer heruntergekommen ist, desto mehr. Jeder Sieg schaltet das nächste Spiel des Turniers frei; alle Turniere sind von Anfang an offen.",
+  "Vous gagnez quand tout le mur est brisé et perdez si une brique atteint la ligne rouge. Vous obtenez jusqu'à trois étoiles : moins le mur est descendu, plus vous en gagnez. Chaque victoire débloque le match suivant de l'édition ; toutes les éditions sont ouvertes dès le départ.",
+  "Vinci quando tutto il muro è abbattuto e perdi se un mattone raggiunge la linea rossa. Ottieni fino a tre stelle: meno il muro è sceso, più ne ricevi. Ogni vittoria sblocca la partita successiva dell'edizione; tutte le edizioni sono aperte fin dall'inizio.",
+  "Ganas cuando todo el muro está roto y pierdes si un ladrillo llega a la línea roja. Consigues hasta tres estrellas: cuanto menos haya bajado el muro, más recibes. Cada victoria desbloquea el siguiente partido de la edición; todas las ediciones están abiertas desde el principio.",
+  "Akkor nyersz, ha az egész falat áttörted, és veszítesz, ha egy tégla eléri a piros vonalat. Legfeljebb három csillagot kapsz: minél kevésbé jött le a fal, annál többet. Minden győzelem megnyitja a torna következő meccsét; minden torna kezdettől elérhető."
+ ],
+ "wb.r.match.t": [
+  "Meciul",
+  "The match",
+  "Das Spiel",
+  "Le match",
+  "La partita",
+  "El partido",
+  "A meccs"
+ ],
+ "wb.r.match.x": [
+  "Fiecare nivel e un meci adevărat. Cu cât spargi mai mult din zid, cu atât trece timpul de joc, iar golurile apar pe tabelă la minutul lor. Scorul final îl vezi când ai spart tot zidul.",
+  "Every level is a real match. The more of the wall you break, the further the match clock runs, and the goals appear on the scoreboard at their minute. You see the final score once the whole wall is down.",
+  "Jedes Level ist ein echtes Spiel. Je mehr Mauer du brichst, desto weiter läuft die Spieluhr, und die Tore erscheinen zu ihrer Minute auf der Anzeigetafel. Das Endergebnis siehst du, wenn die ganze Mauer weg ist.",
+  "Chaque niveau est un vrai match. Plus vous cassez le mur, plus le chrono avance, et les buts s'affichent à leur minute. Le score final apparaît une fois tout le mur brisé.",
+  "Ogni livello è una partita vera. Più muro abbatti, più avanza il cronometro, e i gol compaiono sul tabellone al loro minuto. Il risultato finale lo vedi quando hai abbattuto tutto il muro.",
+  "Cada nivel es un partido real. Cuanto más muro rompes, más avanza el reloj, y los goles aparecen en el marcador en su minuto. El resultado final lo ves cuando has roto todo el muro.",
+  "Minden pálya egy valódi mérkőzés. Minél többet törsz le a falból, annál tovább halad a játékidő, és a gólok a saját percükben jelennek meg az eredményjelzőn. A végeredményt akkor látod, ha az egész falat áttörted."
+ ],
+ "wb.r.title": [
+  "Cum se joacă",
+  "How to play",
+  "So wird gespielt",
+  "Comment jouer",
+  "Come si gioca",
+  "Cómo se juega",
+  "Hogyan kell játszani"
+ ],
+ "wb.r.wall.t": [
+  "Zidul",
+  "The wall",
+  "Die Mauer",
+  "Le mur",
+  "Il muro",
+  "El muro",
+  "A fal"
+ ],
+ "wb.r.wall.x": [
+  "Numărul de pe cărămidă arată câte lovituri mai rezistă. După fiecare salvă, zidul coboară un rând și apare unul nou sus.",
+  "The number on a brick shows how many more hits it can take. After every volley the wall moves down one row and a new row appears on top.",
+  "Die Zahl auf einem Stein zeigt, wie viele Treffer er noch aushält. Nach jeder Salve rückt die Mauer eine Reihe tiefer und oben kommt eine neue dazu.",
+  "Le nombre sur une brique indique combien de coups elle encaisse encore. Après chaque salve, le mur descend d'un rang et un nouveau rang apparaît en haut.",
+  "Il numero sul mattone indica quanti colpi regge ancora. Dopo ogni raffica il muro scende di una fila e in alto ne compare una nuova.",
+  "El número del ladrillo indica cuántos golpes aguanta todavía. Tras cada ráfaga el muro baja una fila y aparece otra arriba.",
+  "A téglán lévő szám mutatja, hány találatot bír még ki. Minden sorozat után a fal egy sorral lejjebb kerül, felül pedig új sor jelenik meg."
+ ],
+ "wb.stage.f": [
+  "Finala",
+  "Final",
+  "Finale",
+  "Finale",
+  "Finale",
+  "Final",
+  "Döntő"
+ ],
+ "wb.stage.fr": [
+  "Grupa finală",
+  "Final group",
+  "Finalrunde",
+  "Poule finale",
+  "Girone finale",
+  "Liguilla final",
+  "Döntő csoport"
+ ],
+ "wb.stage.g": [
+  "Grupa %@",
+  "Group %@",
+  "Gruppe %@",
+  "Groupe %@",
+  "Girone %@",
+  "Grupo %@",
+  "%@ csoport"
+ ],
+ "wb.stage.g2": [
+  "Faza a doua · Grupa %@",
+  "Second stage · Group %@",
+  "Zweite Runde · Gruppe %@",
+  "Deuxième phase · Groupe %@",
+  "Seconda fase · Girone %@",
+  "Segunda fase · Grupo %@",
+  "Második kör · %@ csoport"
+ ],
+ "wb.stage.g2s": [
+  "A doua fază a grupelor",
+  "Second group stage",
+  "Zweite Gruppenphase",
+  "Deuxième phase de groupes",
+  "Seconda fase a gironi",
+  "Segunda fase de grupos",
+  "Második csoportkör"
+ ],
+ "wb.stage.groups": [
+  "Faza grupelor",
+  "Group stage",
+  "Gruppenphase",
+  "Phase de groupes",
+  "Fase a gironi",
+  "Fase de grupos",
+  "Csoportkör"
+ ],
+ "wb.stage.p3": [
+  "Finala mică",
+  "Third-place match",
+  "Spiel um Platz 3",
+  "Match pour la 3e place",
+  "Finale per il 3º posto",
+  "Partido por el tercer puesto",
+  "Bronzmérkőzés"
+ ],
+ "wb.stage.qf": [
+  "Sferturi",
+  "Quarter-finals",
+  "Viertelfinale",
+  "Quarts de finale",
+  "Quarti di finale",
+  "Cuartos de final",
+  "Negyeddöntő"
+ ],
+ "wb.stage.r16": [
+  "Optimi",
+  "Round of 16",
+  "Achtelfinale",
+  "Huitièmes de finale",
+  "Ottavi di finale",
+  "Octavos de final",
+  "Nyolcaddöntő"
+ ],
+ "wb.stage.r32": [
+  "Șaisprezecimi",
+  "Round of 32",
+  "Sechzehntelfinale",
+  "Seizièmes de finale",
+  "Sedicesimi di finale",
+  "Dieciseisavos de final",
+  "Legjobb 32"
+ ],
+ "wb.stage.replay": [
+  "%@ · rejucare",
+  "%@ · replay",
+  "%@ · Wiederholungsspiel",
+  "%@ · match rejoué",
+  "%@ · ripetizione",
+  "%@ · desempate",
+  "%@ · megismételt mérkőzés"
+ ],
+ "wb.stage.sf": [
+  "Semifinale",
+  "Semi-finals",
+  "Halbfinale",
+  "Demi-finales",
+  "Semifinali",
+  "Semifinales",
+  "Elődöntő"
+ ],
+ "wb.stat.levels": [
+  "Meciuri câștigate",
+  "Matches won",
+  "Gewonnene Spiele",
+  "Matchs gagnés",
+  "Partite vinte",
+  "Partidos ganados",
+  "Megnyert meccsek"
+ ],
+ "wb.stat.stars": [
+  "Stele",
+  "Stars",
+  "Sterne",
+  "Étoiles",
+  "Stelle",
+  "Estrellas",
+  "Csillagok"
+ ],
+ "wb.team.dei": [
+  "Indiile Olandeze de Est",
+  "Dutch East Indies",
+  "Niederländisch-Indien",
+  "Indes néerlandaises",
+  "Indie orientali olandesi",
+  "Indias Orientales Neerlandesas",
+  "Holland Kelet-India"
+ ],
+ "wb.team.eng": [
+  "Anglia",
+  "England",
+  "England",
+  "Angleterre",
+  "Inghilterra",
+  "Inglaterra",
+  "Anglia"
+ ],
+ "wb.team.frg": [
+  "RFG",
+  "West Germany",
+  "BR Deutschland",
+  "RFA",
+  "Germania Ovest",
+  "RFA",
+  "NSZK"
+ ],
+ "wb.team.gdr": [
+  "RDG",
+  "East Germany",
+  "DDR",
+  "RDA",
+  "Germania Est",
+  "RDA",
+  "NDK"
+ ],
+ "wb.team.nir": [
+  "Irlanda de Nord",
+  "Northern Ireland",
+  "Nordirland",
+  "Irlande du Nord",
+  "Irlanda del Nord",
+  "Irlanda del Norte",
+  "Észak-Írország"
+ ],
+ "wb.team.scg": [
+  "Serbia și Muntenegru",
+  "Serbia and Montenegro",
+  "Serbien und Montenegro",
+  "Serbie-et-Monténégro",
+  "Serbia e Montenegro",
+  "Serbia y Montenegro",
+  "Szerbia és Montenegró"
+ ],
+ "wb.team.sco": [
+  "Scoția",
+  "Scotland",
+  "Schottland",
+  "Écosse",
+  "Scozia",
+  "Escocia",
+  "Skócia"
+ ],
+ "wb.team.tch": [
+  "Cehoslovacia",
+  "Czechoslovakia",
+  "Tschechoslowakei",
+  "Tchécoslovaquie",
+  "Cecoslovacchia",
+  "Checoslovaquia",
+  "Csehszlovákia"
+ ],
+ "wb.team.urs": [
+  "URSS",
+  "Soviet Union",
+  "Sowjetunion",
+  "URSS",
+  "URSS",
+  "URSS",
+  "Szovjetunió"
+ ],
+ "wb.team.wal": [
+  "Țara Galilor",
+  "Wales",
+  "Wales",
+  "Pays de Galles",
+  "Galles",
+  "Gales",
+  "Wales"
+ ],
+ "wb.team.yug": [
+  "Iugoslavia",
+  "Yugoslavia",
+  "Jugoslawien",
+  "Yougoslavie",
+  "Jugoslavia",
+  "Yugoslavia",
+  "Jugoszlávia"
+ ],
+ "wb.team.zai": [
+  "Zair",
+  "Zaire",
+  "Zaire",
+  "Zaïre",
+  "Zaire",
+  "Zaire",
+  "Zaire"
+ ],
+ "wb.title": [
+  "SPARGE ZIDUL",
+  "WALL BREAKER",
+  "MAUERBRECHER",
+  "CASSE-MUR",
+  "ROMPI IL MURO",
+  "ROMPE EL MURO",
+  "FALTÖRŐ"
+ ],
+ "wb.won.title": [
+  "Zid spart!",
+  "Wall broken!",
+  "Mauer gebrochen!",
+  "Mur brisé !",
+  "Muro abbattuto!",
+  "¡Muro roto!",
+  "Áttörted a falat!"
+ ]
+}

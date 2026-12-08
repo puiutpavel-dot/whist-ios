@@ -1,0 +1,9 @@
+.DS_Store
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+dd/
+ci-out/
+__pycache__/
+fastlane/screenshots/

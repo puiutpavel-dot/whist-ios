@@ -1,0 +1,124 @@
+# Build iOS pe GitHub Actions, fără Mac.
+# Pornire: GitHub → Actions → „iOS” → Run workflow → alegi acțiunea.
+#   verificare  – generează proiectul, compilează pentru simulator și rulează testul de anduranță (fără secrete)
+#   capturi     – verificare + capturi din simulator în română și engleză (se văd în jurnal și în „Artifacts”)
+#   testflight  – verificare + build semnat urcat în TestFlight
+#   app-store   – testflight + capturi în 7 limbi + fișa din App Store (texte, categorie, capturi)
+#   fisa        – doar capturile în 7 limbi + fișa din App Store, fără build nou
+# Trimiterea la App Review rămâne manuală (sau o face Claude, după confirmare).
+#
+# Secrete necesare, în afară de verificare și capturi (Settings → Secrets and variables → Actions):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (conținutul fișierului AuthKey_XXXX.p8, cheie cu rol Admin)
+name: iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      actiune:
+        description: Ce rulez
+        type: choice
+        options: [verificare, capturi, testflight, app-store, fisa]
+        default: verificare
+  push:
+    branches: [main]
+    paths: ["Sources/**", "project.yml", "scripts/**", ".github/workflows/ios.yml"]
+
+concurrency:
+  group: ios
+  cancel-in-progress: false
+
+env:
+  BUNDLE_ID: ro.draghicioiu.wallbreaker
+  APP_NAME: WallBreaker
+  APP_VERSION: "1.0"
+  OUT_DIR: ${{ github.workspace }}/ci-out
+  ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+  ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+  APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
+  APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+  APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode (cea mai nouă versiune de pe mașină)
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+
+      - name: Verifică secretele
+        if: inputs.actiune == 'testflight' || inputs.actiune == 'app-store' || inputs.actiune == 'fisa'
+        run: |
+          missing=""
+          [ -n "$ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_PRIVATE_KEY" ] || missing="$missing ASC_PRIVATE_KEY"
+          [ -z "$missing" ] || { echo "::error::Lipsesc secretele:$missing"; exit 1; }
+
+      - name: Generează proiectul Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build pentru simulator
+        run: bash scripts/ci/sim_build.sh
+
+      - name: Test de anduranță
+        run: bash scripts/ci/stress.sh
+
+      - name: Capturi App Store (4 ecrane × 7 limbi)
+        if: inputs.actiune == 'app-store' || inputs.actiune == 'capturi' || inputs.actiune == 'fisa'
+        env:
+          # la „capturi” doar română și engleză, ca să consume mai puține minute
+          SPECS: ${{ inputs.actiune == 'capturi' && 'ro:ro:ro_RO en-US:en:en_US' || '' }}
+        run: bash scripts/ci/screenshots.sh
+
+      - name: Miniaturi în jurnal (previzualizare)
+        if: inputs.actiune == 'app-store' || inputs.actiune == 'capturi' || inputs.actiune == 'fisa'
+        run: |
+          mkdir -p /tmp/thumbs
+          ls -l ci-out/screenshots | awk '{print $5, $9}'
+          for f in ci-out/screenshots/ro_*.png ci-out/screenshots/en-US_*.png; do
+            n=$(basename "$f" .png)
+            sips -s format jpeg -s formatOptions 55 --resampleWidth 300 "$f" --out "/tmp/thumbs/$n.jpg" >/dev/null
+            echo "THUMB:$n:$(base64 -i "/tmp/thumbs/$n.jpg" | tr -d '\n')"
+          done
+
+      - uses: actions/setup-python@v5
+        if: inputs.actiune == 'testflight' || inputs.actiune == 'app-store' || inputs.actiune == 'fisa'
+        with:
+          python-version: "3.12"
+
+      - name: App Store Connect — Bundle ID, echipă, Game Center, număr de build
+        if: inputs.actiune == 'testflight' || inputs.actiune == 'app-store'
+        run: |
+          pip install -q pyjwt cryptography
+          python scripts/asc_prepare.py
+
+      - name: Arhivă semnată + urcare în TestFlight
+        if: inputs.actiune == 'testflight' || inputs.actiune == 'app-store'
+        run: bash scripts/ci/archive_upload.sh
+
+      - name: Fișa din App Store (texte + categorie + capturi)
+        if: inputs.actiune == 'app-store' || inputs.actiune == 'fisa'
+        run: |
+          pip install -q pyjwt cryptography
+          python scripts/asc_listing.py
+          python scripts/asc_status.py
+
+      - name: Capturi și jurnale
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rezultate-${{ inputs.actiune || 'push' }}-${{ github.run_number }}
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            ci-out/screenshots/*.png
+            ci-out/*.log
