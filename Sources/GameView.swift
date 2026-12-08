@@ -250,6 +250,12 @@ private struct WallResultCard: View {
             VStack(spacing: 10) {
                 GoldTag(text: "\(match.year) · \(WallText.stage(match))")
                 WallScoreboard(match: match, home: score.home, away: score.away, minute: won ? nil : engine.minute)
+                // prelungiri sau lovituri de departajare, pe un rând întreg
+                if won, let note = WallText.note(match) {
+                    Text(note).font(Theme.font(13, .bold)).foregroundStyle(Theme.gold)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if !goals.isEmpty { WallGoalList(match: match, goals: goals) }
             }
             .frame(maxWidth: .infinity)

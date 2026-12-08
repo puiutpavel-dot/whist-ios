@@ -139,10 +139,9 @@ struct WallScoreboard: View {
                     }
                     .frame(width: 84, height: 4)
                 } else {
-                    Text(WallText.note(match) ?? L("wb.fulltime"))
+                    Text(L("wb.fulltime"))
                         .font(Theme.font(12, .bold)).foregroundStyle(Theme.gold)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2).minimumScaleFactor(0.7)
+                        .lineLimit(1).minimumScaleFactor(0.7)
                 }
             }
             .frame(minWidth: 96)
