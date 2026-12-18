@@ -57,6 +57,8 @@ enum AppShots {
         case 37: TintarGameView(engine: TintarEngine.demo())   // Țintar: mijloc de partidă
         case 38: TintarMenuView()               // doar pentru verificări
         case 39: WallEditionView(edition: 12)   // Sparge zidul: meciurile din 1986
+        case 40: PaperGameView(engine: PaperEngine.demo())   // Fotbal pe hârtie: partidă în desfășurare
+        case 41: PaperMenuView()                // doar pentru verificări
         default: HubView()
         }
     }
@@ -262,7 +264,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress(), xoStress(), tintarStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress(), xoStress(), tintarStress(), paperStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -564,6 +566,65 @@ enum AppShots {
     }
 
     /// X și 0: robotul de la fiecare nivel joacă împotriva unor mutări la întâmplare; cel greu nu are voie să piardă.
+    /// Fotbal pe hârtie: roboții joacă între ei și cu un jucător la întâmplare; fiecare mutare trebuie să fie
+    /// permisă, nicio linie nu se trage de două ori și fiecare partidă se termină.
+    private static func paperStress() -> String {
+        var games = 0, goals = 0, stuck = 0, hardWins = 0, hardGames = 0, longest = 0
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        var rng = WallRandom(seed: 1986)
+        // terenul: din centru sunt opt mutări, din colț una singură, iar în poartă se intră doar din gura porții
+        if PaperState().moves.count != 8 { fail("din centru nu sunt 8 mutări") }
+        var corner = PaperState(); corner.ball = PaperField.node(0, 0)
+        if corner.moves.count != 1 { fail("din colț sunt \(corner.moves.count) mutări") }
+        var mouth = PaperState(); mouth.ball = PaperField.node(PaperField.w / 2, 0)
+        if mouth.moves.filter({ PaperField.scorer(PaperField.neighbor[mouth.ball][$0]) == 0 }).count != 3 { fail("gura porții nu are 3 intrări") }
+        var post = PaperState(); post.ball = PaperField.node(PaperField.goalMin, 0)
+        if post.moves.filter({ PaperField.scorer(PaperField.neighbor[post.ball][$0]) == 0 }).count != 1 { fail("de la stâlp nu e o singură intrare") }
+        for (a, b) in [(2, 0), (0, 2), (2, 1), (1, 2), (1, 1), (2, 2), (0, 0), (1, 0)] {
+            for g in 0..<6 {
+                var s = PaperState()
+                s.turn = g % 2
+                var segments = 0
+                var seen = Set<Int>()
+                play: while s.winner == nil {
+                    let level = s.turn == 0 ? a : b
+                    let mover = s.turn
+                    let plan = PaperBot.plan(s, level: level, using: &rng)
+                    if plan.isEmpty { fail("plan gol: nivelul \(level)"); break }
+                    for d in plan {
+                        guard s.winner == nil, s.turn == mover else { fail("plan prea lung: nivelul \(level)"); break play }
+                        guard s.canPlay(d) else { fail("mutare nepermisă: nivelul \(level)"); break play }
+                        let from = s.ball, to = PaperField.neighbor[from][d]
+                        let key = min(from, to) * 1000 + max(from, to)
+                        if !seen.insert(key).inserted { fail("linie trasă de două ori") ; break play }
+                        s.play(d)
+                        segments += 1
+                    }
+                    if segments > 400 { fail("partidă fără sfârșit: \(a) – \(b)"); break }
+                }
+                games += 1
+                longest = max(longest, segments)
+                guard let w = s.winner else { continue }
+                if s.byGoal {
+                    goals += 1
+                    if PaperField.scorer(s.ball) != w { fail("gol dat celui greșit") }
+                } else {
+                    stuck += 1
+                    if !s.moves.isEmpty && s.winner == nil { fail("blocaj fals") }
+                }
+                if (a == 2 && b == 0) || (a == 0 && b == 2) {
+                    hardGames += 1
+                    if w == (a == 2 ? 0 : 1) { hardWins += 1 }
+                }
+            }
+        }
+        if hardWins * 2 < hardGames { fail("robotul greu a câștigat doar \(hardWins) din \(hardGames) cu cel ușor") }
+        return errors.isEmpty
+            ? "FOTBAL PE HARTIE OK: \(games) partide, \(goals) goluri, \(stuck) blocaje, greu–ușor \(hardWins)/\(hardGames), cea mai lungă \(longest) linii"
+            : "FOTBAL PE HARTIE FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
     private static func xoStress() -> String {
         var games = 0, botWins = 0, draws = 0
         var errors: [String] = []

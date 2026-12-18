@@ -31,7 +31,7 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul, xo, tintar
+    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul, xo, tintar, paper
     var id: String { rawValue }
 }
 
@@ -92,6 +92,7 @@ struct HubView: View {
                     case .zidul: WallMenuView()
                     case .xo: XOMenuView()
                     case .tintar: TintarMenuView()
+                    case .paper: PaperMenuView()
                     case .cruce: CruceMenuView()
                     case .tabinet: TabinetMenuView()
                     case .s66: S66MenuView()
@@ -133,6 +134,7 @@ private struct GameTile: View {
         case .zidul: return Theme.wallGradient
         case .xo: return Theme.xoGradient
         case .tintar: return Theme.tintarGradient
+        case .paper: return Theme.paperGradient
         case .cruce: return Theme.cruceGradient
         case .tabinet: return Theme.tabinetGradient
         case .s66: return Theme.s66Gradient
@@ -155,6 +157,7 @@ private struct GameTile: View {
         case .zidul: return L("wb.title")
         case .xo: return L("xo.title")
         case .tintar: return L("tn.title")
+        case .paper: return L("ps.title")
         case .cruce: return L("u.title")
         case .tabinet: return L("t.title")
         case .s66: return "66"
@@ -168,7 +171,7 @@ private struct GameTile: View {
         switch game {
         case .whist, .rentz: return "3–6"
         case .remi: return "2–4"
-        case .avioane, .xo, .tintar: return "1–2"
+        case .avioane, .xo, .tintar, .paper: return "1–2"
         case .castel, .macao, .canasta, .septica, .razboi, .pacalici, .tabinet: return "2–4"
         case .cruce: return "4"
         case .s66: return "2"
@@ -187,6 +190,7 @@ private struct GameTile: View {
                 .padding(.trailing, 6).padding(.top, 14)
             VStack(alignment: .leading, spacing: 6) {
                 Text(verbatim: title).font(Theme.display(48)).foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.55)
                     .shadow(color: .black.opacity(0.3), radius: 5, y: 2)
                 Text(desc).font(Theme.font(14, .semibold)).foregroundStyle(.white.opacity(0.88))
                     .fixedSize(horizontal: false, vertical: true)
@@ -272,6 +276,8 @@ private struct GameTile: View {
             XOArt(cell: 40).offset(x: -12, y: 12)
         case .tintar:
             TintarArt(size: 132).offset(x: -8, y: 6)
+        case .paper:
+            PaperArt(size: 116).offset(x: -14, y: 10)
         case .kems:
             KemsArt(cardWidth: 50).offset(x: -16, y: 8)
         case .canasta:

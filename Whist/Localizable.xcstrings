@@ -13208,6 +13208,53 @@
         }
       }
     },
+    "hub.paper.desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jocul de pe caietul de matematică: linie cu linie până în poarta adversă."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The squared-paper classic: line by line into the opponent's goal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Klassiker vom Karopapier: Strich für Strich ins gegnerische Tor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le classique du papier quadrillé : trait après trait jusqu'au but adverse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il classico del foglio a quadretti: linea dopo linea fino alla porta avversaria."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El clásico del papel cuadriculado: línea a línea hasta la portería rival."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kockás füzet klasszikusa: vonalról vonalra az ellenfél kapujáig."
+          }
+        }
+      }
+    },
     "hub.play": {
       "extractionState": "manual",
       "localizations": {
@@ -24390,6 +24437,1181 @@
           "stringUnit": {
             "state": "translated",
             "value": "PĂCĂLICI"
+          }
+        }
+      }
+    },
+    "ps.blue": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albastru"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blau"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azul"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kék"
+          }
+        }
+      }
+    },
+    "ps.end.goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gol!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tor!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "But !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gol!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gol!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gól!"
+          }
+        }
+      }
+    },
+    "ps.end.stuck": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mingea e blocată."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ball is stuck."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ball steckt fest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le ballon est bloqué."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pallone è bloccato."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El balón está bloqueado."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A labda beszorult."
+          }
+        }
+      }
+    },
+    "ps.menu.botText": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ești albastru și ataci poarta de sus. Cine începe se schimbă la fiecare rundă. La nivelul greu, calculatorul se gândește și la răspunsul tău."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are blue and attack the top goal. The first move alternates every round. On hard, the computer also weighs your reply."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist Blau und greifst das obere Tor an. Wer beginnt, wechselt jede Runde. Auf Schwer bedenkt der Computer auch deine Antwort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous êtes les bleus et attaquez le but du haut. Le premier coup alterne à chaque manche. En difficile, l'ordinateur pense aussi à votre réponse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei il blu e attacchi la porta in alto. Chi inizia cambia a ogni round. A livello difficile il computer considera anche la tua risposta."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eres el azul y atacas la portería de arriba. Quien empieza cambia en cada ronda. En difícil, el ordenador también piensa en tu respuesta."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te vagy a kék, és a felső kaput támadod. A kezdő körönként változik. Nehéz szinten a gép a válaszodra is gondol."
+          }
+        }
+      }
+    },
+    "ps.menu.tagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muți mingea cu câte o linie. Unde a mai fost trasă o linie, mingea ricoșează și mai muți o dată."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the ball one line at a time. Where a line already passes, the ball bounces and you move again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewege den Ball Strich für Strich. Wo schon ein Strich liegt, prallt der Ball ab und du ziehst noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacez le ballon d'un trait à la fois. Là où passe déjà un trait, le ballon rebondit et vous rejouez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muovi il pallone una linea alla volta. Dove passa già una linea, il pallone rimbalza e muovi ancora."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve el balón una línea cada vez. Donde ya pasa una línea, el balón rebota y mueves otra vez."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vonalanként mozgatod a labdát. Ahol már van vonal, a labda visszapattan, és újra te lépsz."
+          }
+        }
+      }
+    },
+    "ps.menu.twoText": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dați telefonul de la unul la altul. Albastrul atacă poarta de sus, roșul pe cea de jos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass the phone back and forth. Blue attacks the top goal, red the bottom one."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebt das Handy hin und her. Blau greift das obere Tor an, Rot das untere."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passez-vous le téléphone. Les bleus attaquent le but du haut, les rouges celui du bas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passatevi il telefono. Il blu attacca la porta in alto, il rosso quella in basso."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasaos el teléfono. El azul ataca la portería de arriba, el rojo la de abajo."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adogassátok a telefont. A kék a felső, a piros az alsó kaput támadja."
+          }
+        }
+      }
+    },
+    "ps.r.bounce.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricoșeul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bounce"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Abpraller"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rebond"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il rimbalzo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El rebote"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A visszapattanás"
+          }
+        }
+      }
+    },
+    "ps.r.bounce.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă mingea ajunge într-un punct prin care trece deja o linie sau pe marginea terenului, ricoșează: același jucător mai mută o dată. Cu ricoșeuri legate poți traversa tot terenul dintr-un singur rând."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the ball lands on a point that already has a line through it, or on the edge of the pitch, it bounces: the same player moves again. By chaining bounces you can cross the whole pitch in a single turn."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landet der Ball auf einem Punkt, durch den schon ein Strich führt, oder am Spielfeldrand, prallt er ab: Derselbe Spieler zieht noch einmal. Mit mehreren Abprallern kannst du in einem Zug das ganze Feld überqueren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si le ballon arrive sur un point déjà traversé par un trait, ou sur le bord du terrain, il rebondit : le même joueur rejoue. En enchaînant les rebonds, vous pouvez traverser tout le terrain en un seul tour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se il pallone arriva su un punto già attraversato da una linea, o sul bordo del campo, rimbalza: lo stesso giocatore muove ancora. Concatenando i rimbalzi puoi attraversare tutto il campo in un solo turno."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el balón llega a un punto por el que ya pasa una línea, o al borde del campo, rebota: el mismo jugador mueve otra vez. Encadenando rebotes puedes cruzar todo el campo en un solo turno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha a labda olyan pontra ér, amelyen már átmegy egy vonal, vagy a pálya szélére, visszapattan: ugyanaz a játékos lép újra. Több visszapattanással egyetlen körben átszelheted az egész pályát."
+          }
+        }
+      }
+    },
+    "ps.r.goal.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopul"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The goal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo scopo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El objetivo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cél"
+          }
+        }
+      }
+    },
+    "ps.r.goal.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duci mingea în poarta adversă. Albastrul atacă poarta de sus, roșul pe cea de jos. Dacă mingea intră în propria poartă, golul e al adversarului."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the ball into the opponent's goal. Blue attacks the top goal, red the bottom one. If the ball enters your own goal, the goal goes to your opponent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring den Ball ins gegnerische Tor. Blau greift das obere Tor an, Rot das untere. Geht der Ball ins eigene Tor, zählt das Tor für den Gegner."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amenez le ballon dans le but adverse. Les bleus attaquent le but du haut, les rouges celui du bas. Si le ballon entre dans votre propre but, le but est pour l'adversaire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porta il pallone nella porta avversaria. Il blu attacca la porta in alto, il rosso quella in basso. Se il pallone entra nella tua porta, il gol è dell'avversario."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lleva el balón a la portería rival. El azul ataca la de arriba, el rojo la de abajo. Si el balón entra en tu propia portería, el gol es del rival."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juttasd a labdát az ellenfél kapujába. A kék a felső, a piros az alsó kaput támadja. Ha a labda a saját kapudba kerül, a gól az ellenfélé."
+          }
+        }
+      }
+    },
+    "ps.r.modes.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runde și niveluri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rounds and levels"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runden und Stufen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manches et niveaux"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round e livelli"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rondas y niveles"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Körök és szintek"
+          }
+        }
+      }
+    },
+    "ps.r.modes.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O rundă se termină la primul gol. Jucați câte runde vreți; scorul se ține sus, iar cine începe se schimbă la fiecare rundă. Cu calculatorul alegi nivelul: ușor, mediu sau greu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A round ends with the first goal. Play as many rounds as you like; the score is kept at the top and the first move alternates. Against the computer you pick a level: easy, medium or hard."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Runde endet mit dem ersten Tor. Spielt so viele Runden, wie ihr wollt; der Spielstand steht oben, und der Anziehende wechselt. Gegen den Computer wählst du die Stufe: leicht, mittel oder schwer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une manche se termine au premier but. Jouez autant de manches que vous voulez ; le score s'affiche en haut et le premier coup alterne. Contre l'ordinateur, choisissez le niveau : facile, moyen ou difficile."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un round finisce al primo gol. Giocate quanti round volete; il punteggio è in alto e chi inizia cambia ogni volta. Contro il computer scegli il livello: facile, medio o difficile."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ronda termina con el primer gol. Jugad las rondas que queráis; el marcador está arriba y quien empieza va cambiando. Contra el ordenador eliges el nivel: fácil, medio o difícil."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy kör az első gólig tart. Annyi kört játszotok, amennyit szeretnétek; az állás felül látszik, a kezdő körönként változik. A gép ellen szintet választasz: könnyű, közepes vagy nehéz."
+          }
+        }
+      }
+    },
+    "ps.r.move.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutarea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zug"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le coup"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mossa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La jugada"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A lépés"
+          }
+        }
+      }
+    },
+    "ps.r.move.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mingea pornește din centru. Pe rând, fiecare o mută cu o linie până la un punct vecin: în sus, în jos, în lateral sau pe diagonală. Atingi unul dintre punctele marcate. O linie nu se trage de două ori, iar de-a lungul marginii terenului nu se merge."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ball starts in the centre. Players take turns moving it one line to a neighbouring point: up, down, sideways or diagonally. Tap one of the marked points. A line is never drawn twice, and you cannot move along the edge of the pitch."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ball startet in der Mitte. Abwechselnd bewegt ihn jeder um einen Strich zu einem Nachbarpunkt: hoch, runter, seitlich oder diagonal. Tippe auf einen der markierten Punkte. Kein Strich wird zweimal gezogen, und entlang des Spielfeldrands darf man nicht ziehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le ballon part du centre. Chacun à son tour le déplace d'un trait vers un point voisin : en haut, en bas, sur le côté ou en diagonale. Touchez l'un des points marqués. Un trait ne se trace jamais deux fois, et on ne peut pas longer le bord du terrain."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pallone parte dal centro. A turno ognuno lo muove di una linea fino a un punto vicino: su, giù, di lato o in diagonale. Tocca uno dei punti segnati. Una linea non si traccia due volte e non ci si muove lungo il bordo del campo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El balón sale del centro. Por turnos, cada uno lo mueve una línea hasta un punto vecino: arriba, abajo, a un lado o en diagonal. Toca uno de los puntos marcados. Una línea no se traza dos veces y no se puede ir por el borde del campo."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A labda középről indul. Felváltva mindenki egy vonallal egy szomszédos pontra viszi: fel, le, oldalra vagy átlósan. Koppints az egyik megjelölt pontra. Egy vonalat nem lehet kétszer meghúzni, és a pálya széle mentén nem lehet haladni."
+          }
+        }
+      }
+    },
+    "ps.r.stuck.t": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minge blocată"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuck ball"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ball steckt fest"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ballon bloqué"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pallone bloccato"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balón bloqueado"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beszorult labda"
+          }
+        }
+      }
+    },
+    "ps.r.stuck.x": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă cel care trebuie să mute nu mai are nicio linie liberă din punctul mingii, pierde runda. Ai grijă mai ales la colțuri."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the player who has to move has no free line left from the ball's point, they lose the round. Be especially careful in the corners."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hat der Spieler am Zug vom Ballpunkt aus keinen freien Strich mehr, verliert er die Runde. Pass vor allem in den Ecken auf."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si le joueur qui doit jouer n'a plus aucun trait libre depuis le point du ballon, il perd la manche. Attention surtout aux coins."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se chi deve muovere non ha più linee libere dal punto del pallone, perde il round. Attenzione soprattutto agli angoli."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si quien debe mover no tiene ninguna línea libre desde el punto del balón, pierde la ronda. Cuidado sobre todo en las esquinas."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha a soron következő játékosnak a labda pontjából nincs több szabad vonala, elveszíti a kört. Főleg a sarkokban vigyázz."
+          }
+        }
+      }
+    },
+    "ps.r.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reguli Fotbal pe hârtie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paper soccer rules"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papierfußball-Regeln"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles du foot sur papier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regole del calcio su carta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas del fútbol de papel"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A papírfoci szabályai"
+          }
+        }
+      }
+    },
+    "ps.red": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roșu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouge"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rosso"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rojo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piros"
+          }
+        }
+      }
+    },
+    "ps.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOTBAL PE HÂRTIE"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAPER SOCCER"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAPIERFUSSBALL"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FOOT SUR PAPIER"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALCIO SU CARTA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FÚTBOL DE PAPEL"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAPÍRFOCI"
+          }
+        }
+      }
+    },
+    "ps.turn.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricoșeu! Mai muți o dată."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bounce! Move again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abpraller! Zieh noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebond ! Rejouez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimbalzo! Muovi ancora."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Rebote! Mueve otra vez."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visszapattant! Lépj újra."
+          }
+        }
+      }
+    },
+    "ps.turn.again.p": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricoșeu! Mai mută o dată %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bounce! %@ moves again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abpraller! %@ zieht noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebond ! %@ rejoue."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimbalzo! %@ muove ancora."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Rebote! %@ mueve otra vez."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visszapattant! %@ újra lép."
+          }
+        }
+      }
+    },
+    "ps.turn.p": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to move."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist dran."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au tour de %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca a %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le toca a %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ következik."
+          }
+        }
+      }
+    },
+    "ps.win.bot": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculatorul a câștigat runda."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer won the round."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Computer hat die Runde gewonnen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'ordinateur gagne la manche."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il computer ha vinto il round."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador ha ganado la ronda."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gép nyerte a kört."
+          }
+        }
+      }
+    },
+    "ps.win.p": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a câștigat runda!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ won the round!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat die Runde gewonnen!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gagne la manche !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha vinto il round!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡%@ ha ganado la ronda!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nyerte a kört!"
+          }
+        }
+      }
+    },
+    "ps.win.you": {
+      "extractionState": "manual",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai câștigat runda!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You won the round!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast die Runde gewonnen!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous gagnez la manche !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai vinto il round!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Has ganado la ronda!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megnyerted a kört!"
           }
         }
       }
