@@ -1,4 +1,4 @@
-New in 2.7 — two new games:
-• Tic-tac-toe: against the computer on three levels, or two players on one phone.
-• Mill (Nine Men's Morris): nine pieces each, line up three and take one of your opponent's.
-• Wall Breaker: every match from 1930–2026 is now a level, with team flags and a score that ticks up as you break the wall.
+New in 2.8 — a new game, suggested by a player:
+• Paper Soccer: the squared-paper classic. Move the ball line by line, bounce off points already touched and score in the opponent's goal.
+• Play against the computer on three levels, or two players on one phone.
+Got a game idea of your own? Send it to us from the app.

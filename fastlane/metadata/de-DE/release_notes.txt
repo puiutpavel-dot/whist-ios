@@ -1,4 +1,4 @@
-Neu in 2.7 – zwei neue Spiele:
-• Tic-Tac-Toe: gegen den Computer auf drei Stufen oder zu zweit an einem Handy.
-• Mühle: neun Steine, drei in einer Reihe, und du nimmst einen gegnerischen Stein.
-• Mauerbrecher: Jedes Spiel von 1930–2026 ist jetzt ein Level, mit Flaggen und einem Spielstand, der mitläuft.
+Neu in 2.8 – ein neues Spiel, vorgeschlagen von einem Spieler:
+• Papierfußball: der Klassiker vom Karopapier. Bewege den Ball Strich für Strich, pralle von bereits berührten Punkten ab und triff ins gegnerische Tor.
+• Gegen den Computer auf drei Stufen oder zu zweit an einem Handy.
+Hast du auch eine Spielidee? Schick sie uns aus der App.

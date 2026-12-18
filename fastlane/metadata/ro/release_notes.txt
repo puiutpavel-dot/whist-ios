@@ -1,4 +1,4 @@
-Noutăți în 2.7 — două jocuri noi:
-• X și 0: cu calculatorul, pe trei niveluri, sau în doi pe același telefon.
-• Țintar (Moară): nouă piese, trei în linie și iei o piesă adversarului.
-• Sparge zidul: fiecare meci din 1930–2026 e acum un nivel, cu steagurile echipelor și scorul care urcă pe măsură ce spargi zidul.
+Noutăți în 2.8 — un joc nou, la sugestia unui jucător:
+• Fotbal pe hârtie: jocul de pe caietul de matematică. Muți mingea linie cu linie, ricoșezi din punctele deja atinse și dai gol în poarta adversă.
+• Îl joci cu calculatorul, pe trei niveluri, sau în doi pe același telefon.
+Ai și tu o idee de joc? Trimite-ne-o din aplicație.

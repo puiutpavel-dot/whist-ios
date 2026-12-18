@@ -1,4 +1,4 @@
-Nouveautés de la 2.7 — deux nouveaux jeux :
-• Morpion : contre l'ordinateur sur trois niveaux, ou à deux sur le même téléphone.
-• Moulin : neuf pions, alignez-en trois et prenez un pion adverse.
-• Casse-mur : chaque match de 1930 à 2026 est désormais un niveau, avec les drapeaux et un score qui évolue pendant la partie.
+Nouveautés de la 2.8 — un nouveau jeu, suggéré par un joueur :
+• Foot sur papier : le classique du papier quadrillé. Déplacez le ballon trait après trait, rebondissez sur les points déjà touchés et marquez dans le but adverse.
+• Contre l'ordinateur sur trois niveaux, ou à deux sur le même téléphone.
+Vous avez aussi une idée de jeu ? Envoyez-la-nous depuis l'application.
