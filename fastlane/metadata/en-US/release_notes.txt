@@ -1,4 +1,4 @@
-New in 2.8 — a new game, suggested by a player:
-• Paper Soccer: the squared-paper classic. Move the ball line by line, bounce off points already touched and score in the opponent's goal.
-• Play against the computer on three levels, or two players on one phone.
-Got a game idea of your own? Send it to us from the app.
+New in 2.9 — a new menu that's easier to browse:
+• Games now sit in rows: Card games, Football and Pen and paper. Swipe left and right to get to your game faster.
+• All 19 games at a glance, with no long list to scroll through.
+Got a game idea? Send it to us from the app.
