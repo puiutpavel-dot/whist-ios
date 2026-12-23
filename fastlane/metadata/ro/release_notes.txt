@@ -1,4 +1,4 @@
-Noutăți în 2.8 — un joc nou, la sugestia unui jucător:
-• Fotbal pe hârtie: jocul de pe caietul de matematică. Muți mingea linie cu linie, ricoșezi din punctele deja atinse și dai gol în poarta adversă.
-• Îl joci cu calculatorul, pe trei niveluri, sau în doi pe același telefon.
-Ai și tu o idee de joc? Trimite-ne-o din aplicație.
+Noutăți în 2.9 — un meniu nou, mai ușor de răsfoit:
+• Jocurile stau acum pe rânduri: Jocuri de cărți, Fotbal și Creion și hârtie. Glisezi la stânga și la dreapta și ajungi mai repede la jocul tău.
+• Toate cele 19 jocuri se văd dintr-o privire, fără să mai derulezi o listă lungă.
+Ai o idee de joc? Trimite-ne-o din aplicație.

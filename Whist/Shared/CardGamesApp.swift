@@ -35,6 +35,27 @@ enum CardGame: String, Hashable, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+/// Rândurile din meniu: fiecare categorie e o linie de cărți care se derulează orizontal.
+enum GameShelf: String, CaseIterable, Identifiable {
+    case cards, football, board
+    var id: String { rawValue }
+    var title: String { L("hub.sec.\(rawValue)") }
+    var icon: String {
+        switch self {
+        case .cards: return "suit.spade.fill"
+        case .football: return "soccerball"
+        case .board: return "square.grid.3x3.fill"
+        }
+    }
+    var games: [CardGame] {
+        switch self {
+        case .cards: return [.whist, .remi, .rentz, .septica, .cruce, .macao, .canasta, .tabinet, .s66, .kems, .pacalici, .razboi, .castel]
+        case .football: return [.goldengoal, .zidul, .paper]
+        case .board: return [.avioane, .xo, .tintar]
+        }
+    }
+}
+
 struct HubView: View {
     @State private var path: [CardGame] = []
     @State private var showIdea = false
@@ -44,30 +65,52 @@ struct HubView: View {
             ZStack {
                 Theme.backdrop
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 18) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L("hub.title")).font(Theme.display(46)).foregroundStyle(Theme.ink)
                             Text(L("hub.subtitle")).font(Theme.font(15, .semibold)).foregroundStyle(Theme.muted)
                         }
                         .padding(.top, 12)
-                        .padding(.bottom, 4)
+                        .padding(.horizontal, 20)
 
-                        ForEach(CardGame.allCases) { g in
-                            Button { path.append(g) } label: { GameTile(game: g) }
-                                .buttonStyle(TileButtonStyle())
+                        ForEach(GameShelf.allCases) { shelf in
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 7) {
+                                    Image(systemName: shelf.icon).font(.system(size: 12, weight: .bold))
+                                    Text(shelf.title.uppercased()).font(Theme.font(13, .heavy)).tracking(1.2)
+                                    Text(verbatim: "\(shelf.games.count)")
+                                        .font(Theme.font(12, .bold)).foregroundStyle(Theme.muted)
+                                    Spacer(minLength: 0)
+                                }
+                                .foregroundStyle(Theme.gold)
+                                .padding(.horizontal, 20)
+
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 12) {
+                                        ForEach(shelf.games) { g in
+                                            Button { path.append(g) } label: { GameTile(game: g) }
+                                                .buttonStyle(TileButtonStyle())
+                                        }
+                                    }
+                                    .scrollTargetLayout()
+                                }
+                                .contentMargins(.horizontal, 20, for: .scrollContent)
+                                .scrollTargetBehavior(.viewAligned)
+                            }
                         }
 
                         Button { showIdea = true } label: { IdeaTile() }
                             .buttonStyle(TileButtonStyle())
-                            .padding(.top, 4)
+                            .padding(.top, 2)
+                            .padding(.horizontal, 20)
 
                         Text(L("hub.footer"))
                             .font(Theme.font(12, .medium)).foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .multilineTextAlignment(.center)
-                            .padding(.top, 6).padding(.bottom, 24)
+                            .padding(.top, 4).padding(.bottom, 24)
+                            .padding(.horizontal, 20)
                     }
-                    .padding(.horizontal, 20)
                 }
             }
             .navigationTitle(L("hub.back"))
@@ -180,38 +223,48 @@ private struct GameTile: View {
         }
     }
 
+    static let size = CGSize(width: 200, height: 280)
+
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(LinearGradient(colors: colors, startPoint: .topTrailing, endPoint: .bottomLeading))
+            // desenul jocului, micșorat, în colțul de sus
             art
                 .frame(width: 150, height: 150)
+                .scaleEffect(0.78, anchor: .topTrailing)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                .padding(.trailing, 6).padding(.top, 14)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: title).font(Theme.display(48)).foregroundStyle(.white)
+                .padding(.trailing, 6).padding(.top, 10)
+            // umbră sub text, ca titlul să se citească peste desen
+            LinearGradient(colors: [.clear, .black.opacity(0.45)], startPoint: .center, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(verbatim: title).font(Theme.display(32)).foregroundStyle(.white)
                     .lineLimit(1).minimumScaleFactor(0.55)
-                    .shadow(color: .black.opacity(0.3), radius: 5, y: 2)
-                Text(desc).font(Theme.font(14, .semibold)).foregroundStyle(.white.opacity(0.88))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: 230, alignment: .leading)
+                    .shadow(color: .black.opacity(0.35), radius: 5, y: 2)
+                Text(desc).font(Theme.font(12, .semibold)).foregroundStyle(.white.opacity(0.9))
+                    .lineLimit(4).minimumScaleFactor(0.85)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60, alignment: .topLeading)
                 HStack(spacing: 8) {
-                    Label(L("hub.play"), systemImage: "play.fill")
-                        .font(Theme.font(14, .bold)).foregroundStyle(Theme.onPrimary)
-                        .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Capsule().fill(Theme.primary))
                     Label(players, systemImage: "person.2.fill")
-                        .font(Theme.font(13, .bold)).foregroundStyle(.white)
+                        .font(Theme.font(12, .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).padding(.vertical, 7)
-                        .background(Capsule().fill(.black.opacity(0.25)))
+                        .background(Capsule().fill(.black.opacity(0.3)))
+                    Spacer(minLength: 0)
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.onPrimary)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.primary))
+                        .accessibilityLabel(L("hub.play"))
                 }
-                .padding(.top, 4)
+                .padding(.top, 3)
             }
-            .padding(18)
+            .padding(14)
         }
-        .frame(height: 210)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 1))
+        .frame(width: Self.size.width, height: Self.size.height)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     @ViewBuilder
