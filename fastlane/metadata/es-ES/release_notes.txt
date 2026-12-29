@@ -1,4 +1,4 @@
-Novedades de la 2.8 — un juego nuevo, sugerido por un jugador:
-• Fútbol de papel: el clásico del papel cuadriculado. Mueve el balón línea a línea, rebota en los puntos ya tocados y marca en la portería rival.
-• Contra el ordenador en tres niveles, o dos jugadores en el mismo teléfono.
-¿Tienes tú también una idea de juego? Envíanosla desde la app.
+Novedades de la 2.9 — un menú nuevo, más fácil de recorrer:
+• Los juegos están ahora en filas: Juegos de cartas, Fútbol y Lápiz y papel. Desliza a izquierda y derecha y llega antes a tu juego.
+• Los 19 juegos de un vistazo, sin una lista larga que recorrer.
+¿Tienes una idea de juego? Envíanosla desde la app.

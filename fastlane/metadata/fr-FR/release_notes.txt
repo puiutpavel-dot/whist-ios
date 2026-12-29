@@ -1,4 +1,4 @@
-Nouveautés de la 2.8 — un nouveau jeu, suggéré par un joueur :
-• Foot sur papier : le classique du papier quadrillé. Déplacez le ballon trait après trait, rebondissez sur les points déjà touchés et marquez dans le but adverse.
-• Contre l'ordinateur sur trois niveaux, ou à deux sur le même téléphone.
-Vous avez aussi une idée de jeu ? Envoyez-la-nous depuis l'application.
+Nouveautés de la 2.9 — un nouveau menu, plus facile à parcourir :
+• Les jeux sont maintenant rangés par lignes : Jeux de cartes, Football et Papier et crayon. Faites glisser à gauche et à droite pour retrouver votre jeu plus vite.
+• Les 19 jeux d'un seul coup d'œil, sans longue liste à faire défiler.
+Vous avez une idée de jeu ? Envoyez-la-nous depuis l'application.

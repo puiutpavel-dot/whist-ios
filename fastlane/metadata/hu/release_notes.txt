@@ -1,4 +1,4 @@
-Újdonságok a 2.8-ban — egy új játék, egy játékos javaslatára:
-• Papírfoci: a kockás füzet klasszikusa. Vonalról vonalra viszed a labdát, visszapattansz a már érintett pontokról, és gólt lősz az ellenfél kapujába.
-• A gép ellen három szinten, vagy ketten egy telefonon.
-Neked is van játékötleted? Küldd el nekünk az alkalmazásból.
+Újdonságok a 2.9-ben — új, könnyebben áttekinthető menü:
+• A játékok mostantól sorokban állnak: Kártyajátékok, Foci, valamint Papír és ceruza. Húzd balra és jobbra, és hamarabb megtalálod a játékodat.
+• Mind a 19 játék egy pillantásra, hosszú lista nélkül.
+Van egy játékötleted? Küldd el nekünk az alkalmazásból.
