@@ -59,6 +59,10 @@ enum AppShots {
         case 39: WallEditionView(edition: 12)   // Sparge zidul: meciurile din 1986
         case 40: PaperGameView(engine: PaperEngine.demo())   // Fotbal pe hârtie: partidă în desfășurare
         case 41: PaperMenuView()                // doar pentru verificări
+        case 42: DraculaGameView(engine: DraculaEngine.demo())   // Dracula: sala mare, cu felinarul aprins
+        case 43: DraculaMenuView()              // doar pentru verificări
+        case 44: DraculaGameView(engine: DraculaEngine.demo(room: .courtyard))   // Dracula: curtea
+        case 45: DraculaGameView(engine: DraculaEngine.demo(room: .library))     // Dracula: biblioteca
         default: HubView()
         }
     }
@@ -264,7 +268,7 @@ enum AppShots {
     // MARK: Test de anduranță
 
     static func runStress() {
-        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress(), xoStress(), tintarStress(), paperStress()]
+        var lines = [WhistShots.runStress(), rentzStress(), remiStress(), avioaneStress(), castelStress(), macaoStress(), canastaStress(), kemsStress(), septicaStress(), razboiStress(), pacaliciStress(), cruceStress(), tabinetStress(), s66Stress(), wallStress(), xoStress(), tintarStress(), paperStress(), draculaStress()]
         let ok = lines.allSatisfy { $0.contains(" OK") }
         lines.insert(ok ? "STRESS OK" : "STRESS FAIL", at: 0)
         let text = lines.joined(separator: "\n")
@@ -623,6 +627,47 @@ enum AppShots {
         return errors.isEmpty
             ? "FOTBAL PE HARTIE OK: \(games) partide, \(goals) goluri, \(stuck) blocaje, greu–ușor \(hardWins)/\(hardGames), cea mai lungă \(longest) linii"
             : "FOTBAL PE HARTIE FAIL: \(games) partide\n" + errors.joined(separator: "\n")
+    }
+
+    /// Dracula: drumul complet trebuie să ducă la final, iar atingerile la întâmplare nu au voie să strice starea.
+    private static func draculaStress() -> String {
+        var errors: [String] = []
+        func fail(_ s: String) { if errors.count < 20 { errors.append(s) } }
+        var walk = DRGame()
+        if !walk.playThrough() { fail("drumul complet nu ajunge la final: \(walk.hint)") }
+        for spot in DRSpot.allCases where DRScene.rect(of: spot).isEmpty { fail("loc fără dreptunghi: \(spot.rawValue)") }
+
+        var rng = WallRandom(seed: 1377)
+        var runs = 0, finished = 0, taps = 0
+        for _ in 0..<300 {
+            var g = DRGame()
+            var n = 0
+            while !g.finished, n < 4000 {
+                n += 1
+                guard let spot = g.spots.randomElement(using: &rng) else { fail("cameră fără locuri: \(g.state.room.rawValue)"); break }
+                let before = g.state.room
+                let out = g.tap(spot)
+                taps += 1
+                if out.text.isEmpty { fail("fără text: \(spot.rawValue)") }
+                if g.state.room != before, DRGame.destination(of: spot) == nil, spot != .fireplace { fail("mutare neașteptată: \(spot.rawValue)") }
+                if out.puzzle == .code {
+                    if g.tryCode([1, 2, 3, 4]) != nil { fail("sertarul s-a deschis cu un cod greșit") }
+                    if Int.random(in: 0..<3, using: &rng) == 0, g.tryCode(DRGame.code) == nil { fail("codul bun nu deschide sertarul") }
+                }
+                if out.puzzle == .emblems {
+                    for _ in 0..<Int.random(in: 1...6, using: &rng) { _ = g.rotate(Int.random(in: 0..<3, using: &rng)) }
+                }
+                if Set(g.state.items).count != g.state.items.count { fail("obiect dublat după \(spot.rawValue)") }
+                if g.state.discs.count != 3 || g.state.discs.contains(where: { $0 < 0 || $0 >= DRGame.symbols }) { fail("peceți stricate") }
+                if g.state.room == .stair, !g.flag(.fireplaceOpen) { fail("pe scară fără șemineul deschis") }
+                if g.state.room != .courtyard, g.state.room != .guardRoom, !g.flag(.lanternLit) { fail("în întuneric fără felinar") }
+            }
+            runs += 1
+            if g.finished { finished += 1 }
+        }
+        if finished == 0 { fail("nicio partidă la întâmplare nu s-a terminat") }
+        return errors.isEmpty ? "DRACULA OK: drum complet, \(runs) partide la întâmplare, \(finished) terminate, \(taps) atingeri"
+                              : "DRACULA FAIL\n" + errors.joined(separator: "\n")
     }
 
     private static func xoStress() -> String {

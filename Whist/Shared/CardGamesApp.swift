@@ -31,13 +31,13 @@ struct CardGamesApp: App {
 // MARK: - Meniul principal
 
 enum CardGame: String, Hashable, CaseIterable, Identifiable {
-    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul, xo, tintar, paper
+    case whist, remi, rentz, septica, cruce, macao, canasta, tabinet, s66, kems, pacalici, razboi, avioane, castel, goldengoal, zidul, xo, tintar, paper, dracula
     var id: String { rawValue }
 }
 
 /// Rândurile din meniu: fiecare categorie e o linie de cărți care se derulează orizontal.
 enum GameShelf: String, CaseIterable, Identifiable {
-    case cards, football, board
+    case cards, football, board, adventure
     var id: String { rawValue }
     var title: String { L("hub.sec.\(rawValue)") }
     var icon: String {
@@ -45,6 +45,7 @@ enum GameShelf: String, CaseIterable, Identifiable {
         case .cards: return "suit.spade.fill"
         case .football: return "soccerball"
         case .board: return "square.grid.3x3.fill"
+        case .adventure: return "moon.stars.fill"
         }
     }
     var games: [CardGame] {
@@ -52,6 +53,7 @@ enum GameShelf: String, CaseIterable, Identifiable {
         case .cards: return [.whist, .remi, .rentz, .septica, .cruce, .macao, .canasta, .tabinet, .s66, .kems, .pacalici, .razboi, .castel]
         case .football: return [.goldengoal, .zidul, .paper]
         case .board: return [.avioane, .xo, .tintar]
+        case .adventure: return [.dracula]
         }
     }
 }
@@ -142,6 +144,7 @@ struct HubView: View {
                     case .septica: SepticaMenuView()
                     case .razboi: RazboiMenuView()
                     case .pacalici: PacaliciMenuView()
+                    case .dracula: DraculaMenuView()
                     }
                 }
                 .navigationBarTitleDisplayMode(.inline)
@@ -184,6 +187,7 @@ private struct GameTile: View {
         case .septica: return Theme.septicaGradient
         case .razboi: return Theme.razboiGradient
         case .pacalici: return Theme.pacaliciGradient
+        case .dracula: return Theme.draculaGradient
         }
     }
     private var title: String {
@@ -207,6 +211,7 @@ private struct GameTile: View {
         case .septica: return L("s.title")
         case .razboi: return L("z.title")
         case .pacalici: return L("p.title")
+        case .dracula: return L("dr.title")
         }
     }
     private var desc: String { L("hub.\(game.rawValue).desc") }
@@ -218,7 +223,7 @@ private struct GameTile: View {
         case .castel, .macao, .canasta, .septica, .razboi, .pacalici, .tabinet: return "2–4"
         case .cruce: return "4"
         case .s66: return "2"
-        case .goldengoal, .zidul: return "1"
+        case .goldengoal, .zidul, .dracula: return "1"
         case .kems: return "2–6"
         }
     }
@@ -337,6 +342,8 @@ private struct GameTile: View {
             CanastaArt(cardWidth: 44).offset(x: -6, y: 10)
         case .macao:
             MacaoFanArt(cardWidth: 50).offset(x: -10, y: 8)
+        case .dracula:
+            DraculaArt(size: 150)
         }
     }
 }

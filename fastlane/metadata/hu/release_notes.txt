@@ -1,4 +1,5 @@
 Újdonságok a 2.9-ben — új, könnyebben áttekinthető menü:
+• Új játék: Drakula – Éjszaka Törcsváron. Rejtélyes kaland: éjszakára bezárva a kastélyban szobáról szobára haladsz, nyomokat gyűjtesz, és megtudod, mi történt 1931-ben. 1. fejezet, román és angol nyelven.
 • A játékok mostantól sorokban állnak: Kártyajátékok, Foci, valamint Papír és ceruza. Húzd balra és jobbra, és hamarabb megtalálod a játékodat.
-• Mind a 19 játék egy pillantásra, hosszú lista nélkül.
+• Mind a 20 játék egy pillantásra, hosszú lista nélkül.
 Van egy játékötleted? Küldd el nekünk az alkalmazásból.

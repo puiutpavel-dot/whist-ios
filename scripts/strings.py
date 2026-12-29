@@ -23,6 +23,7 @@ from strings_wall import WB  # noqa: E402
 from strings_xo import XO  # noqa: E402
 from strings_tintar import TN  # noqa: E402
 from strings_paper import PS  # noqa: E402
+from strings_dracula import DR  # noqa: E402
 
 LANGS = ["ro", "en", "de", "fr", "it", "es", "hu"]
 
@@ -706,7 +707,7 @@ S = {
 
 
 def main():
-    for extra in (W, R, H, C, M, K, Q, SIMPLE, TRICK, GG, WB, XO, TN, PS):
+    for extra in (W, R, H, C, M, K, Q, SIMPLE, TRICK, GG, WB, XO, TN, PS, DR):
         dup = set(extra) & set(S)
         assert not dup, dup
         S.update(extra)
