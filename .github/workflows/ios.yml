@@ -68,8 +68,8 @@ jobs:
         env:
           # la „capturi” doar română și engleză, ca să consume mai puține minute
           SPECS: ${{ inputs.actiune == 'capturi' && 'ro:ro:ro_RO en-US:en:en_US' || '' }}
-          # la „capturi” doar ecranele de verificat (meniul principal și un joc)
-          SHOTS: ${{ inputs.actiune == 'capturi' && '1 2' || '' }}
+          # la „capturi” doar ecranele de verificat (meniul principal și jocul Dracula)
+          SHOTS: ${{ inputs.actiune == 'capturi' && '1 42 43 44 45' || '' }}
         run: bash scripts/ci/screenshots.sh
 
       - name: Miniaturi în jurnal (previzualizare)

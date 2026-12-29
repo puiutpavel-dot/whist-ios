@@ -1,4 +1,5 @@
 Nouveautés de la 2.9 — un nouveau menu, plus facile à parcourir :
+• Nouveau jeu : Dracula – La nuit à Bran. Une aventure à mystère : enfermé pour la nuit dans le château, vous explorez pièce par pièce, réunissez des indices et découvrez ce qui s'est passé en 1931. Chapitre 1, en roumain et en anglais.
 • Les jeux sont maintenant rangés par lignes : Jeux de cartes, Football et Papier et crayon. Faites glisser à gauche et à droite pour retrouver votre jeu plus vite.
-• Les 19 jeux d'un seul coup d'œil, sans longue liste à faire défiler.
+• Les 20 jeux d'un seul coup d'œil, sans longue liste à faire défiler.
 Vous avez une idée de jeu ? Envoyez-la-nous depuis l'application.

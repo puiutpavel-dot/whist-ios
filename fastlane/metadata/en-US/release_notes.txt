@@ -1,4 +1,5 @@
 New in 2.9 — a new menu that's easier to browse:
+• New game: Dracula – The Night at Bran. A mystery adventure: locked in the castle overnight, you explore room by room, gather clues and learn what happened in 1931. Chapter 1, in Romanian and English.
 • Games now sit in rows: Card games, Football and Pen and paper. Swipe left and right to get to your game faster.
-• All 19 games at a glance, with no long list to scroll through.
+• All 20 games at a glance, with no long list to scroll through.
 Got a game idea? Send it to us from the app.
