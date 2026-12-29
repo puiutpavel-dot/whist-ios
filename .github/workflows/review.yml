@@ -8,7 +8,7 @@ on:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 55
     env:
       BUNDLE_ID: ro.draghicioiu.whist
       APP_VERSION: "2.9"
@@ -20,7 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Trimite la App Review
+      - name: Fișa din App Store (texte + Ce e nou; capturile rămân cele existente)
         run: |
           pip install -q pyjwt cryptography
-          python scripts/asc_submit.py
+          python scripts/asc_listing.py
+      - name: Trimite la App Review (așteaptă procesarea build-ului, cel mult 40 de minute)
+        run: |
+          for i in 1 2 3 4 5 6 7 8; do
+            if python scripts/asc_submit.py; then exit 0; fi
+            echo "Încercarea $i n-a reușit; mai aștept 5 minute"
+            sleep 300
+          done
+          exit 1
