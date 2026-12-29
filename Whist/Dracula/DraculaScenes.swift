@@ -133,12 +133,12 @@ enum DRScene {
     }
 
     /// Întunericul din jurul felinarului: lumină caldă jos, la mijloc, beznă spre margini.
-    private static func lantern(_ c: inout GraphicsContext, _ t: Double, strength: Double = 0.82) {
+    private static func lantern(_ c: inout GraphicsContext, _ t: Double, strength: Double = 0.64) {
         let flicker = CGFloat(sin(t * 7) * 6 + sin(t * 13) * 3)
         let center = P(180, 290)
         c.fill(Path(R(0, 0, 360, 400)),
                with: .radialGradient(Gradient(colors: [.clear, .black.opacity(strength)]),
-                                     center: center, startRadius: 70, endRadius: 300 + flicker))
+                                     center: center, startRadius: 95, endRadius: 320 + flicker))
         glow(&c, center, 150 + flicker, Color(hex: 0xF2A441).opacity(0.10))
     }
 
@@ -322,11 +322,11 @@ enum DRScene {
         // cana de ceai
         box(&c, R(150, 238, 12, 12), Color(hex: 0xCFC8BE), 2)
 
-        lantern(&c, t, strength: 0.62)
+        lantern(&c, t, strength: 0.5)
     }
 
     private static func hall(_ c: inout GraphicsContext, _ g: DRGame, _ t: Double) {
-        box(&c, R(0, 0, 360, 320), Color(hex: 0x2E2522))
+        box(&c, R(0, 0, 360, 320), Color(hex: 0x3A2F2B))
         for i in 0..<5 {
             line(&c, P(0, 60 + CGFloat(i) * 56), P(360, 60 + CGFloat(i) * 56), .black.opacity(0.14), 1)
         }
