@@ -19,6 +19,11 @@ on:
         type: choice
         options: [verificare, capturi, testflight, app-store, fisa]
         default: verificare
+      masina:
+        description: Mașina de build (xcode-27 pentru App Store; macos-latest dacă xcode-27 nu pornește)
+        type: choice
+        options: [xcode-27, macos-latest, macos-15]
+        default: xcode-27
 
 concurrency:
   group: ios
@@ -37,7 +42,7 @@ env:
 
 jobs:
   ios:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.masina || 'xcode-27' }}
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
