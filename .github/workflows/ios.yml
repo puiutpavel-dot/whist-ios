@@ -24,6 +24,10 @@ on:
         type: choice
         options: [xcode-27, macos-latest, macos-15]
         default: xcode-27
+      rapid:
+        description: Rapid — sare peste build-ul de simulator și testul de anduranță (doar pentru cod deja verificat)
+        type: boolean
+        default: false
 
 concurrency:
   group: ios
@@ -63,9 +67,11 @@ jobs:
           [ -z "$missing" ] || { echo "::error::Lipsesc secretele:$missing"; exit 1; }
 
       - name: Build pentru simulator
+        if: ${{ !inputs.rapid }}
         run: bash scripts/ci/sim_build.sh
 
       - name: Test de anduranță
+        if: ${{ !inputs.rapid }}
         run: bash scripts/ci/stress.sh
 
       - name: Capturi App Store (10 ecrane × 7 limbi)
